@@ -1,0 +1,23 @@
+$ node --test --test-concurrency=1 "e2e/*.e2e.ts"
+▶ signed-out pages
+  ✔ the start page and the protected pages lead to the sign-in form (2151.2147ms)
+  ✔ the interface is served in Hungarian and in English, and the switch changes it in place (1104.2161ms)
+  ✔ the sign-in form refuses an empty form, a malformed address and a wrong password (1278.1544ms)
+  ✔ the registration form names its required fields and the password length, and sends nothing while they are missing (1624.6191ms)
+  ✔ the public context endpoint answers a question with numbered passages and their sources (244.3513ms)
+  ✔ the public context endpoint refuses a request without a question as a problem document (55.1149ms)
+  ✔ the documentation of the public interface is published as a page, as llms.txt and as an OpenAPI description (2655.0733ms)
+  ✔ an unknown address answers 404 with a page that leads back (1844.3207ms)
+  ✔ the sign-in page is operable by keyboard alone, in reading order, with the focus shown at every stop (911.471ms)
+  ✔ no signed-out page scrolls sideways on a 360-pixel phone, in either language (3221.3074ms)
+  ✔ axe-core finds no WCAG 2.1 A or AA violation on a signed-out page, on a phone or on a desktop (5974.6355ms)
+✔ signed-out pages (21522.1633ms)
+﹣ signed-in flows (0.3054ms) # E2E_EMAIL and E2E_PASSWORD are not set
+ℹ tests 11
+ℹ suites 2
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22279.9145

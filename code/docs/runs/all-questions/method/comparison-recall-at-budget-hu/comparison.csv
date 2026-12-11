@@ -1,0 +1,7 @@
+configuration,mean,leader,difference,lower,upper,interval_method,standard_error,degenerate_resamples,better,worse,tied,sign_p,distinguished
+fixed-384-0-e5_large-bm25,0.6666666666666666,false,-0.13333333333333333,-0.30699092727587185,0.004977239475262629,paired cluster bootstrap-t,0.0755566824346887,8,1,6,23,0.125,false
+fixed-384-0-e5_large-bm25-rerank512,0.75,false,-0.05,-0.20215466363758505,0.05856327578184459,paired cluster bootstrap-t,0.06041047332504788,156,1,3,26,0.625,false
+fixed-384-0-e5_large-dense,0.7,false,-0.1,-0.351432676485372,-0.018350341907227424,paired cluster bootstrap-t,0.05028653529707437,123,0,4,26,0.125,false
+fixed-384-0-e5_large-dense-rerank512,0.7166666666666667,false,-0.08333333333333333,-Infinity,-0.00946473272453606,paired cluster bootstrap-t,0.04844319658134832,445,0,3,27,0.25,false
+fixed-384-0-e5_large-hybrid,0.7833333333333333,false,-0.016666666666666666,-Infinity,0.0032783881745722353,paired cluster bootstrap-t,0.016666666666666653,3626,0,1,29,1,false
+fixed-384-0-e5_large-hybrid-rerank512,0.8,true,,,,,,,0,0,0,,false

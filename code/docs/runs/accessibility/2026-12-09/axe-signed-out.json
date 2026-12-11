@@ -1,0 +1,1292 @@
+{
+  "takenAt": "2026-12-09T09:52:11.277Z",
+  "baseUrl": "https://uni-context-agent.iditechs.com",
+  "browser": "Chrome 156.0.8078.80",
+  "axeTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "best-practice"
+  ],
+  "signedIn": false,
+  "widths": [
+    360,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "locales": [
+    "hu",
+    "en"
+  ],
+  "summary": {
+    "pageStates": 80,
+    "statesWithViolations": 0,
+    "violations": 0,
+    "statesScrollingSideways": 0,
+    "stopsWithoutShownFocus": 0
+  },
+  "violations": [],
+  "states": [
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 360,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 360,
+      "title": "Nyilvános API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 360,
+      "title": "Az oldal nem található: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 768,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 768,
+      "title": "Nyilvános API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 768,
+      "title": "Az oldal nem található: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Nyilvános API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 1024,
+      "title": "Az oldal nem található: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Nyilvános API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 1440,
+      "title": "Az oldal nem található: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Uni Context Agent: Az Óbudai Egyetem tanulmányi asszisztense",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Nyilvános API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 1920,
+      "title": "Az oldal nem található: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 360,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 360,
+      "title": "Public API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 360,
+      "title": "Page not found: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 768,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 768,
+      "title": "Public API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 768,
+      "title": "Page not found: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 1024,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 1024,
+      "title": "Public API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 1024,
+      "title": "Page not found: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 1440,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 1440,
+      "title": "Public API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 1440,
+      "title": "Page not found: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=credentials",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=expired",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?error=limited",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/login?deleted=1",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 1920,
+      "title": "Uni Context Agent: Óbuda University study assistant",
+      "overflowPx": 0,
+      "rulesPassed": 42,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 1920,
+      "title": "Public API: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 47,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 1920,
+      "title": "Page not found: Uni Context Agent",
+      "overflowPx": 0,
+      "rulesPassed": 34,
+      "incomplete": [],
+      "violations": []
+    }
+  ],
+  "keyboard": [
+    {
+      "state": "/login",
+      "locale": "hu",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Ugrás a fő tartalomra",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "E-mail-cím",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Jelszó",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Bejelentkezés",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Regisztráció",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Nyilvános API MI-modellek számára",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/register",
+      "locale": "hu",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Ugrás a fő tartalomra",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "E-mail-cím",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "JelszóLegalább 12 karakter.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Teljes név",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "SzakÍrd be a szakod nevét. Ha az asszisztensnek nincsenek forrásai a szakodhoz, úgy őrizzük meg, ahogy beírtad, és ilyenkor a válaszokat nem szűkítjük egy szakra.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Szakirány (nem kötelező)A szakirányt a komplex szakmai vizsga után választod; addig hagyd üresen.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Jelenlegi félév",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Fiók létrehozása",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Bejelentkezés",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Nyilvános API MI-modellek számára",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/developers",
+      "locale": "hu",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Ugrás a fő tartalomra",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Uni Context Agent",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "llms.txt",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "openapi.json",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Bejelentkezés",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/tags",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/llms.txt",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/openapi.json",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/sources",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/tags",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Vissza az asszisztenshez",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "hu",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Ugrás a fő tartalomra",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Tovább a csevegéshez",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Bejelentkezés",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Nyilvános API MI-modellek számára",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/login",
+      "locale": "en",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Skip to the main content",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "E-mail",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Password",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Log in",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Register",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Public API for AI models",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/register",
+      "locale": "en",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Skip to the main content",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "E-mail",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "PasswordAt least 12 characters.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Full name",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "ProgrammeType the name of your programme. A programme the assistant has no sources for is kept as you typed it, and then answers are not narrowed to one programme.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Specialisation (optional)Students choose it after the comprehensive professional exam; until then leave it empty.",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Current semester",
+          "shown": true
+        },
+        {
+          "tag": "input",
+          "name": "Hungarian",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Create account",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Log in",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Public API for AI models",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/developers",
+      "locale": "en",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Skip to the main content",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Uni Context Agent",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "llms.txt",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "openapi.json",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Log in",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/tags",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/llms.txt",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/openapi.json",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/sources",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "/api/v1/tags",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Back to the assistant",
+          "shown": true
+        }
+      ]
+    },
+    {
+      "state": "/no-such-page",
+      "locale": "en",
+      "width": 1440,
+      "stops": [
+        {
+          "tag": "a",
+          "name": "Skip to the main content",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "Magyar",
+          "shown": true
+        },
+        {
+          "tag": "button",
+          "name": "English",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Go to the chat",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Log in",
+          "shown": true
+        },
+        {
+          "tag": "a",
+          "name": "Public API for AI models",
+          "shown": true
+        }
+      ]
+    }
+  ]
+}

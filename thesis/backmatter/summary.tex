@@ -1,0 +1,13 @@
+%% Summary and conclusions in English (mandatory); the completed text
+%% corresponds to the Hungarian summary.
+\unnumberedchapter{Summary}
+
+The students of the John von Neumann Faculty of Informatics of Óbuda University find the rules of their studies in long official documents in Hungarian and English, and their own data are held in Neptun. The aim of the thesis was a web-based assistant built on retrieval-augmented generation that answers in both languages from the official public documents, cites its sources and reads the student's own Neptun record through read-only tools.
+
+The delivered system builds its knowledge base from a frozen bilingual snapshot of 103 documents. It supports several chunk configurations, three embedding models, and lexical, dense and hybrid retrieval with optional reranking. An evidence gate refuses questions that the documents do not support. The web application runs on one server.
+
+The search for the best configuration used all 80 questions, 30 Hungarian and English pairs and 20 unanswerable questions, both to find the configuration and to score it. It varied one factor at a time on a common base and named a winner for each. The semantic chunks won under dense and hybrid retrieval. Qwen3-Embedding-4B won the model comparison and was distinguished from multilingual-e5-large on the English questions and on those answered only in the other language. Dense retrieval with reranking won the method comparison, hybrid retrieval did not outperform it, and the keyword method found none of the 18 questions whose answer exists only in the other language.
+
+The search then paired Qwen3-Embedding-4B with every chunk configuration, and the overall winner became the production configuration: semantic chunks with the curriculum rows read as records, Qwen3-Embedding-4B, dense retrieval and reranking. It reaches a Recall@budget of 0.900 over the 60 answerable questions, and 48 of them were answered correctly. Its evidence gate on the reranker score lets 2 of the 20 unanswerable questions through and refuses 12 of the 60 answerable ones, where a cosine gate refused 51. Retrieval met its limit of 2\,s at the 95th percentile. Of the 27 traced requirements, 22 are covered by automated tests, several only in part.
+
+This configuration runs in the deployed assistant, and all eight tasks of the acceptance test passed on it. The next step of the evaluation is a larger benchmark, with questions written by several people.

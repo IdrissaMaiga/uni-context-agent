@@ -1,0 +1,69 @@
+%% main.tex: BSc thesis, Obuda University, John von Neumann Faculty of Informatics
+%% Design and Implementation of a RAG-Based Intelligent University Assistant System
+%%
+%% Build:  latexmk -pdf main.tex        (pdflatex + biber; see latexmkrc)
+%% All formatting is defined in thesis.sty; keep this file to structure only.
+
+% Write PDF 1.7: scanned signed pages (worksheet, declaration, consultation
+% log) from phone or office scanners are usually PDF 1.6/1.7, and pdfTeX
+% warns when it includes a PDF newer than the one it writes.
+\ifdefined\pdfminorversion\pdfminorversion=7\fi
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[final,allowunsigned]{thesis}
+% \finalversiontrue            % hide every \tbw marker (the option [final] does the same)
+% refs.bib holds the entries of the library of the literature review; the
+% bibliography prints the entries that the chapters cite.
+\addbibresource{refs.bib}
+% \nocite{*}                   % show every entry of refs.bib in the bibliography
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+%  Front matter (unnumbered pages; the page counter keeps running physically)
+% ---------------------------------------------------------------------------
+\frontmatterpages
+\input{frontmatter/cover}
+\signedpage[Thesis description (worksheet)]{frontmatter/worksheet-signed}{frontmatter/worksheet}
+\signedpage[Student declaration]{frontmatter/declaration-signed}{frontmatter/declaration}
+\signedpage[Consultation log]{frontmatter/consultation-log-signed}{frontmatter/consultation-log}
+\input{frontmatter/abstract-hu}
+\input{frontmatter/abstract-en}
+
+% ---------------------------------------------------------------------------
+%  Table of contents (page numbers appear from here on)
+% ---------------------------------------------------------------------------
+\mainmatterpages
+\pdfbookmark[0]{Table of Contents}{fm:toc}
+\tableofcontents
+% \listoffigures
+% \listoftables
+\input{frontmatter/abbreviations}
+
+% ---------------------------------------------------------------------------
+%  Chapters
+% ---------------------------------------------------------------------------
+\input{chapters/01-introduction}
+\input{chapters/02-problem-analysis}
+\input{chapters/03-literature-review}
+\input{chapters/04-solution-selection}
+\input{chapters/05-detailed-specification}
+\input{chapters/06-system-design}
+\input{chapters/07-implementation}
+\input{chapters/08-testing}
+\input{chapters/09-results}
+\input{chapters/10-conclusions}
+
+% ---------------------------------------------------------------------------
+%  Summaries, bibliography, appendices
+% ---------------------------------------------------------------------------
+\input{backmatter/osszefoglalas}
+\input{backmatter/summary}
+
+% The bibliography: the entries of refs.bib that a chapter cites (entries
+% that no chapter cites are not printed).
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+\appendix
+\input{appendices/a-interfaces}
+
+\end{document}

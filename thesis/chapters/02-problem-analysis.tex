@@ -1,0 +1,145 @@
+\chapter{Problem Analysis and Requirements Specification}\label{ch:requirements}
+
+This chapter analyses the information problem, describes the data sources and states the requirements within the agreed task. Chapter~\ref{ch:specification} turns them into a specification, and Chapter~\ref{ch:testing} traces them to tests.
+
+\section{Problem Analysis}\label{sec:req-analysis}
+
+\subsection{Current Sources of Information at the University}\label{sec:req-landscape}
+
+A student of the Computer Science Engineering BSc programme at Óbuda University finds the rules and dates of the studies in three places. The university website publishes the student requirements system and the academic calendar, and the faculty website the model curricula, subject descriptions, thesis guides and study administration pages. Neptun, the student information system, holds the personal record: registered subjects, grades, exams, the weekly timetable and messages.
+
+The documents are long and partly inconsistent. The Hungarian student requirements system has 289 pages and the English one 220, and the English version (November 2025) may lag behind the Hungarian one (June 2026). The curriculum PDF of March 2026 and the spreadsheet of January 2023 differ in some lecturers, subject codes and prerequisites and in at least one form of assessment. Two official pages give 7 September 2026 and, for first-year students, 8 September as the first teaching day. Class times exist only in Neptun. A question about the credits still missing before the final exam thus needs several websites, a long PDF, the student's own record and a judgement of which version is valid.
+
+\subsection{Stakeholders and Typical Information Needs}\label{sec:req-stakeholders}
+
+Students ask the questions, most of them in Hungarian and those of the English-language programmes in English. Administrators keep the knowledge base current. The faculty and its study office own the documents and procedures, and the assistant points back to them.
+
+The agreed description names four kinds of question: courses, requirements, deadlines and administrative processes. A fifth kind concerns the student's own record: the week's lessons, grades and credits, open exam dates and deadlines announced in Neptun messages. The first four are answered from public documents that are the same for every student, the fifth from personal data that only the student may see.
+
+\section{Data Sources and Their Characteristics}\label{sec:req-datasources}
+
+The public sources cover the full-time Computer Science Engineering BSc programme of the F curriculum. A snapshot frozen for the evaluation (Table~\ref{tab:req-sources}) holds 103 documents: 14 general documents and 89 subject description pages covering 88 subject codes. The 14 general documents are 8 PDF files (577 pages), 1 spreadsheet (2 sheets) and 5 HTML pages, with 165,021 words (93,258 Hungarian, 71,763 English).
+
+\begin{table}[!htbp]
+\centering
+\caption{Public documents of the frozen snapshot by kind}\label{tab:req-sources}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Documents & Format & Language & Date or validity \\
+\midrule
+Student requirements system & PDF & Hungarian, English & Hungarian June 2026, English November 2025 \\
+Academic calendar, two semesters & PDF & Hungarian & Academic year 2026/27 \\
+Model curriculum and equivalence table & PDF, XLSX & Hungarian & Curriculum PDF March 2026, spreadsheet January 2023 \\
+Thesis guides & PDF & Hungarian, English & From the semester 2025/2026/1 \\
+Pages for new students & HTML & Hungarian, English & Autumn 2026 intake \\
+Study administration and internship pages & HTML & Hungarian, English & Undated \\
+Subject descriptions (89 pages) & HTML & Hungarian, one English & Undated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The fee and deadline tables of the regulations carry meaning in their columns. Fourteen PDF pages have no text layer in their body, among them the closing clause of the Hungarian requirements system with its dates of adoption and entry into force. The spreadsheet holds one subject per row, and the annexes of the requirements system are published as DOCX, outside the snapshot. Documents change on the websites without notice, so every version must be dated and identified by its content. Neptun, by contrast, is personal and live: it is read at answer time for the logged-in student only and never ingested.
+
+\section{Use Cases}\label{sec:req-usecases}
+
+Table~\ref{tab:req-usecases} lists the use cases of the two actors, student and administrator.
+
+\begin{table}[!htbp]
+\centering
+\caption{Use cases}\label{tab:req-usecases}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Actor & Use case & Main flow \\
+\midrule
+UC1 & Student & Register and sign in & Creates an account with name, programme, semester and preferred language, then signs in. \\
+UC2 & Student & Ask a question about the documents & Asks in Hungarian or English about courses, requirements, deadlines or processes and receives an answer with numbered citations. \\
+UC3 & Student & Ask a follow-up question & Asks a question that depends on the previous turns and receives an answer in context. \\
+UC4 & Student & Check a cited source & Opens the cited passage and the document at its page from the answer. \\
+UC5 & Student & Receive a not-found answer & Asks a question the documents do not answer and is told so, with the closest sources named. \\
+UC6 & Student & Link or unlink Neptun & Gives consent and the Neptun credentials, or ends the link. \\
+UC7 & Student & Ask about the personal record & Asks about the timetable, grades, credits, exams or messages and receives an answer marked as taken from Neptun. \\
+UC8 & Student & Manage conversations and account & Reopens, rates or deletes conversations, and deletes the account. \\
+UC9 & Administrator & Maintain the knowledge base & Adds, updates or disables a public source and re-indexes it. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Functional Requirements}\label{sec:req-functional}
+
+Table~\ref{tab:req-functional} gives the functional requirements with their MoSCoW priority and use cases. FR15 serves the required evaluation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Functional requirements}\label{tab:req-functional}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+ID & Requirement & Priority & Use cases \\
+\midrule
+FR1 & The system shall ingest public documents in PDF, HTML, DOCX and XLSX format into one structure that keeps headings, list items, table rows with their column headers and page numbers. & Must & UC9 \\
+FR2 & The system shall transcribe PDF pages that have no text layer in their body from the page image. & Should & UC9 \\
+FR3 & The system shall record for every document its source address, title, language, programme, document type and validity window, and store changed content as a new dated version. & Must & UC2, UC9 \\
+FR4 & The system shall split documents into chunks and index them for lexical and dense retrieval, with the chunking and the embedding model selectable by configuration. & Must & UC2 \\
+FR5 & The system shall retrieve passages for a question by lexical, dense or hybrid search, filtered by programme and validity date, with optional reranking. & Must & UC2, UC3 \\
+FR6 & The system shall generate an answer in the language of the question from the retrieved passages only, and cite the passage behind each statement. & Must & UC2, UC3 \\
+FR7 & The system shall withhold an answer that the retrieved evidence does not support and give a not-found answer that names the closest sources. & Must & UC5 \\
+FR8 & The system shall resolve a follow-up question against the recent turns of the conversation. & Should & UC3 \\
+FR9 & The system shall show the cited passages of each answer with title, section, validity and a link to the document and page. & Must & UC4 \\
+FR10 & The system shall let a student link Neptun after consent, including a one-time code where Neptun asks for one, and unlink it at any time. & Must & UC6 \\
+FR11 & The system shall read the student's own profile, registered subjects, grades, exams, timetable and messages through read-only tools that the model calls when a question needs them, and mark statements taken from them. & Must & UC7 \\
+FR12 & The system shall provide registration and sign-in with a student profile, and separate the roles of student and administrator. & Must & UC1 \\
+FR13 & The system shall let a student list, reopen and delete their own conversations and delete their account. & Should & UC8 \\
+FR14 & The system shall let a student rate an answer. & Could & UC8 \\
+FR15 & The system shall run retrieval over a frozen corpus snapshot and question set and compute retrieval measures for each configuration. & Must & none \\
+FR16 & The system shall let an administrator add, edit, disable and re-index the public sources of the knowledge base. & Should & UC9 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Non-Functional Requirements}\label{sec:req-nonfunctional}
+
+Table~\ref{tab:req-nonfunctional} lists the non-functional requirements. Response times are split by branch, as a personal answer also waits for tool steps and Neptun requests.
+
+\begin{table}[!htbp]
+\centering
+\caption{Non-functional requirements}\label{tab:req-nonfunctional}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Quality & Requirement \\
+\midrule
+NFR1 & Retrieval time & Retrieval in the production configuration shall take at most 2\,s at the 95th percentile on the deployment server. \\
+NFR2 & Document answers & The first text of a document answer shall appear within 5\,s and the complete answer within 15\,s, as medians over the answers of the acceptance test. \\
+NFR3 & Personal answers & The first text of a personal answer shall appear within 10\,s and the complete answer within 30\,s, as medians over the answers of the acceptance test, and each Neptun read shall be shown while it runs. \\
+NFR4 & Languages & The interface shall be available in Hungarian and English, an answer shall follow the language of its question, and a question shall find passages in either language. \\
+NFR5 & Privacy & Apart from the programme, specialisation and semester that the student confirms for the profile, no Neptun record value shall be stored in the database, a file, a log or a backup, and Neptun credentials shall never be stored. \\
+NFR6 & Data minimisation & Only the question, the conversation window, the profile block, the retrieved public passages, page images of scanned public documents and the minimised tool results needed for an answer shall leave the server, and only to model endpoints that neither retain nor train on them. \\
+NFR7 & Security & Passwords shall be stored as slow salted hashes, roles checked on the server, every input validated, requests rate-limited, and retrieved text treated as data, not as instructions. \\
+NFR8 & Accessibility & The interface shall meet WCAG 2.1 level AA, work by keyboard alone and adapt from a 360-pixel phone screen to a desktop. \\
+NFR9 & Deployment & The system shall run on one CPU-only server without a local model, within a cap of 4.5 virtual CPUs and 8\,GB of memory for all its containers together. \\
+NFR10 & Portability & Each model shall be reached through an adapter whose endpoint and model come from configuration, so that a local server can replace the hosted service. \\
+NFR11 & Reliability & When a model service is unavailable, the student shall be told so, and no answer shall be produced by a fallback outside the routing rules. \\
+NFR12 & Reproducibility & Every evaluation run shall record the corpus snapshot, the question set checksum, the configuration, the code version and the models with their upstream providers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Constraints and Assumptions}\label{sec:req-constraints}
+
+\subsection{Privacy, Data Protection and the GDPR}\label{sec:req-privacy}
+
+The assistant processes personal data under the General Data Protection Regulation~\cite{eu2016gdpr}: the account, the profile and the stored questions. Ratings are personal data too, since each is stored with its message and so leads back to the account. Neptun data are read from the student's own record only after consent, which is the legal basis of this processing under Article~6(1)(a)~\cite{eu2016gdpr}. Apart from the programme, specialisation and semester, which persist once the student confirms them, no Neptun value is stored (NFR5), and neither is the text of an answer built from Neptun data. The Neptun password serves the one login request and is never stored, so a link lasts only for the student's logged-in session.
+
+The consent screen states what is read and, under NFR6, what goes to the hosted model. The provider's policy cannot be verified, and processing may take place outside the European Union. A student can clear the session's Neptun data and delete any conversation or the account. Only one Neptun record, read with its owner's consent, was used for the thesis. Before real students use the assistant, the university needs a data protection impact assessment under Article~35~\cite{eu2016gdpr}.
+
+\subsection{Access to Neptun Data and Technical Constraints}\label{sec:req-auth}
+
+With no Neptun interface for third-party applications, the assistant only reads Neptun, through the requests that the official student web sends in the student's own session (Appendix~\ref{app:interfaces}), following the author's earlier open-source wrapper~\cite{maiga2026neptunapi}. Neptun may ask for a one-time code, and a captcha demand stops linking. Its access token lasts 15 minutes, and the undocumented responses are checked against recorded shapes. The Neptun part is therefore a prototype for testing, used only on the author's own record with the author's consent, and use by other students is outside the scope of the thesis. Deadline announcements are selected from the messages by a stated rule on dates and deadline expressions, which can miss one.
+
+The link lives in server memory, so the web application runs as a single instance, and retrieval that depends on a Neptun value is out of scope, since retrieval runs before any tool call. Every model is called through one hosted model gateway~\cite{openrouter2026docs}, and conflicts between official documents are cited with their dates, not resolved.

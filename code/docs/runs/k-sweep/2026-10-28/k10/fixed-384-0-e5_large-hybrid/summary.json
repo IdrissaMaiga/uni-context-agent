@@ -1,0 +1,184 @@
+{
+  "answerable": 12,
+  "refusal": 10,
+  "means": {
+    "recall@1": 0.25,
+    "recall@3": 0.3333333333333333,
+    "recall@5": 0.5833333333333334,
+    "recall@10": 0.5833333333333334,
+    "mrr@10": 0.3,
+    "ndcg@10": 0.3883798684753021,
+    "recall@budget": 0.5833333333333334
+  },
+  "byKind": {
+    "administrative_processes": {
+      "count": 2,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.6,
+        "ndcg@10": 0.6934264036172708,
+        "recall@budget": 1
+      }
+    },
+    "courses": {
+      "count": 4,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "mrr@10": 0,
+        "ndcg@10": 0.125,
+        "recall@budget": 0.25
+      }
+    },
+    "deadlines": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.25,
+        "recall@3": 0.25,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.3,
+        "ndcg@10": 0.3467132018086354,
+        "recall@budget": 0.5
+      }
+    },
+    "requirements": {
+      "count": 2,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.6,
+        "ndcg@10": 0.6934264036172708,
+        "recall@budget": 1
+      }
+    }
+  },
+  "byStratum": {
+    "both-language": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.6,
+        "ndcg@10": 0.6934264036172708,
+        "recall@budget": 1
+      }
+    },
+    "one-language": {
+      "count": 8,
+      "means": {
+        "recall@1": 0.125,
+        "recall@3": 0.25,
+        "recall@5": 0.375,
+        "recall@10": 0.375,
+        "mrr@10": 0.15,
+        "ndcg@10": 0.2358566009043177,
+        "recall@budget": 0.375
+      }
+    },
+    "other-language-only": {
+      "count": 4,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "mrr@10": 0,
+        "ndcg@10": 0,
+        "recall@budget": 0
+      }
+    }
+  },
+  "byLanguage": {
+    "hu": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.16666666666666666,
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.8333333333333334,
+        "recall@10": 0.8333333333333334,
+        "mrr@10": 0.26666666666666666,
+        "ndcg@10": 0.4434264036172708,
+        "recall@budget": 0.8333333333333334
+      }
+    },
+    "en": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.3333333333333333,
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.3333333333333333,
+        "recall@budget": 0.3333333333333333
+      }
+    }
+  },
+  "hitLanguage": {
+    "budget": {
+      "same": 6,
+      "other": 0,
+      "both": 0,
+      "none": 6
+    },
+    "at5": {
+      "same": 6,
+      "other": 0,
+      "both": 0,
+      "none": 6
+    }
+  },
+  "latency": {
+    "median": 2429.7047500000044,
+    "q1": 2260.2393999999913,
+    "q3": 2680.236600000033,
+    "p95": 2982.2433800000376
+  },
+  "branchLatency": {
+    "bm25": {
+      "median": 0.14699999999720603,
+      "q1": 0.11405000001832377,
+      "q3": 0.20589999998628628,
+      "p95": 0.28991000000387424
+    },
+    "dense": {
+      "median": 1940.8739500000083,
+      "q1": 1779.118450000009,
+      "q3": 2188.3677250000037,
+      "p95": 2532.3944600000395
+    },
+    "rerank": {
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "p95": 0
+    },
+    "translate": null
+  },
+  "identicalTranslations": null,
+  "usage": {
+    "startedAt": "2026-10-28T11:36:12.649Z",
+    "finishedAt": "2026-10-28T11:37:08.088Z",
+    "seconds": 55.44,
+    "queryEmbedding": {
+      "requests": 22,
+      "tokens": 661,
+      "usd": 0.00000661,
+      "servedBy": [
+        "DeepInfra"
+      ]
+    },
+    "rerankServedBy": [],
+    "rerankRetries": []
+  }
+}

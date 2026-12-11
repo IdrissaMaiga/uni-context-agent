@@ -1,0 +1,26 @@
+%% Summary and conclusions in Hungarian (mandatory, 1500-2500 characters,
+%% heading excluded).  The guide does not say whether spaces count, so the
+%% body keeps at most 2500 characters with spaces and at least 1500 without.
+%% Measure it with
+%%     python tools/hucount.py
+%% (comments, environment and heading commands, \foreignlanguage and
+%% \texttt wrappers, hyphenation hints and the \tbw marker stripped, "--"
+%% counted as one dash, paragraph breaks not counted; both counts printed)
+%% and re-run it after every edit.
+%% Written on 23 Nov 2026; the length is checked again after every edit.
+%% The completed text mirrors backmatter/summary.tex paragraph by paragraph.
+%% English terms are wrapped in \foreignlanguage{english}{...} so that they
+%% are hyphenated with the English patterns.
+\begin{hungarian}
+\unnumberedchapter{Összefoglalás}
+
+Az Óbudai Egyetem Neumann János Informatikai Karának hallgatói a tanulmányi szabályokat hosszú magyar és angol dokumentumokban találják, saját adataikat pedig a Neptun őrzi. A szakdolgozat célja olyan, visszakereséssel bővített generálásra (RAG) épülő webes asszisztens létrehozása volt, amely mindkét nyelven a hivatalos dokumentumokból válaszol, megjelöli a forrásait, és a hallgató saját Neptun-adatait csak olvasásra szolgáló eszközökkel éri el.
+
+Az elkészült rendszer a tudásbázisát 103 dokumentum rögzített, kétnyelvű pillanatképéből építi fel. Több darabolási konfigurációt, három beágyazási modellt, valamint lexikális, sűrű vektoros és hibrid visszakeresést támogat, választható újrarangsorolással. A bizonyítékkapu elutasítja a dokumentumokból meg nem válaszolható kérdéseket. A webalkalmazás egy szerveren fut.
+
+A legjobb konfiguráció keresése mind a 80 kérdést (30 magyar és angol kérdéspárt és 20 megválaszolhatatlan kérdést) a konfiguráció megtalálására és értékelésére is használta. Egyszerre egy tényezőt változtatott közös alapon, és mindegyikben győztest nevezett meg. Sűrű és hibrid visszakeresésnél a szemantikus darabolás nyert. A modellek közül a \foreignlanguage{english}{Qwen3-Embedding-4B} nyert, és az angol, valamint a csak a másik nyelven megválaszolható kérdéseken megkülönböztethető volt a \foreignlanguage{english}{multilingual-e5-large} modelltől. A módszerek közül az újrarangsorolt sűrű vektoros visszakeresés nyert, a hibrid nem múlta felül, a kulcsszavas módszer pedig a csak a másik nyelven megválaszolható 18 kérdés egyikét sem találta meg.
+
+A keresés ezután a \foreignlanguage{english}{Qwen3-Embedding-4B} modellt minden darabolással párosította, és az összesített győztes lett az éles konfiguráció: szemantikus darabolás tantervi rekordokkal, \foreignlanguage{english}{Qwen3-Embedding-4B}, sűrű vektoros visszakeresés és újrarangsorolás. A 60 megválaszolható kérdésen 0,900-as \foreignlanguage{english}{Recall@budget}-értéket ér el, és közülük 48-ra helyes választ adott. Bizonyítékkapuja a 20 megválaszolhatatlan kérdésből 2-t enged át, a 60 megválaszolhatóból 12-t utasít el, míg a koszinuszos kapu 51-et utasított el. A visszakeresés 95.~percentilise a 2~másodperces határon belül maradt. A 27 nyomon követett követelményből 22-t automatizált teszt fed le, többet csak részben.
+
+Ez a konfiguráció fut élesben, és az elfogadási teszt mind a nyolc feladata sikerült rajta. Az értékelés következő lépése egy nagyobb, több szerző által írt kérdéssor.
+\end{hungarian}

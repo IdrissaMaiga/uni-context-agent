@@ -1,0 +1,1248 @@
+{
+  "stage": "rerank-timing",
+  "date": "2026-10-28",
+  "startedAt": {
+    "local": "2026-10-28 12:24",
+    "utc": "2026-10-28T11:24:56.677Z",
+    "timeZone": "Europe/Budapest"
+  },
+  "timingFinishedAt": "2026-10-28T11:28:08.977Z",
+  "finishedAt": "2026-10-28T11:28:17.625Z",
+  "notResult": "A first timing of the reranker on the development laptop through the SSH tunnel, with other processes running; not the dedicated latency session of Section 10.3. No result of the thesis comes from this record.",
+  "aborted": null,
+  "options": {
+    "queries": 20,
+    "repeats": 5,
+    "depth": 10,
+    "attemptTimeoutMs": 30000,
+    "maxConsecutiveFailures": 3
+  },
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "cpus": 24,
+    "memoryGb": 64,
+    "platform": "win32 10.0.26200",
+    "arch": "x64",
+    "node": "24.21.0"
+  },
+  "database": {
+    "postgres": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.6",
+    "location": "the rag-assistant Compose project on the KVM8, through the SSH tunnel on localhost:5433"
+  },
+  "code": {
+    "commit": "057c35e2a6297f311f6255ceaff1b14af351929d",
+    "dirty": true
+  },
+  "reranker": {
+    "name": "qwen3_reranker_8b",
+    "model": "Qwen/Qwen3-Reranker-8B",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "provider": "Fireworks",
+    "servedBy": [
+      "Fireworks"
+    ],
+    "generationProviders": [
+      "Fireworks"
+    ],
+    "depth": 10,
+    "configuredDepth": 10,
+    "maxDocumentTokens": 256,
+    "documentsSentWhole": false,
+    "routingPolicy": {
+      "data_collection": "deny",
+      "zdr": true,
+      "order": [
+        "Fireworks"
+      ],
+      "allow_fallbacks": false
+    },
+    "adapterRetry": "up to five retries with exponential backoff on HTTP 429 or a server error, inside the measured call"
+  },
+  "embedding": {
+    "name": "e5_large",
+    "model": "intfloat/multilingual-e5-large",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "provider": "DeepInfra",
+    "servedBy": [
+      "DeepInfra"
+    ],
+    "dimensions": 1024,
+    "queryPrefix": "query: ",
+    "requests": 61,
+    "tokens": 2007,
+    "usd": 0.000020070000000000003
+  },
+  "retrieval": {
+    "chunk": "structure-512-64",
+    "vectors": 1464,
+    "bm25Generation": 1,
+    "method": "hybrid",
+    "candidates": 30,
+    "rrfK": 10,
+    "tokeniser": "FacebookAI/xlm-roberta-base@e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+  },
+  "snapshot": {
+    "date": "2026-10-15",
+    "checksum": "9c5e1802904a1be4ff14144ca36436fa7493db3414bb7b3a1891a2b3482bd76c"
+  },
+  "queries": {
+    "file": "docs/questions/pilot-2026-10-15.jsonl",
+    "drafts": "docs/question-drafts.md",
+    "draftIds": [
+      "P06-HU",
+      "P06-EN",
+      "P07-HU",
+      "P07-EN",
+      "P08-HU",
+      "P08-EN"
+    ],
+    "draftNote": "The draft questions are unchecked drafts; only their text and language were taken, as latency probes, and no ground truth.",
+    "list": [
+      {
+        "id": "SQ1-hu",
+        "language": "hu",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "Mikor kezdődik a vizsgaidőszak a 2026/2027-es tanév őszi félévében?",
+        "chunkIds": [
+          "7fc67505-f2aa-4b47-800d-dfabe4c240e3",
+          "f8baf001-51c3-4058-ae96-cbc0a01960b9",
+          "fb293183-1f57-411f-aeae-d4cebd2ec4ec",
+          "93a8981d-b9d5-4bf1-b340-1759ffb01181",
+          "2954ae5a-e8cd-4694-ba25-76e289ecef6d",
+          "becaede4-86fc-4d1e-a85a-8bf560051d03",
+          "bf15da41-edd6-4b44-afab-bcdd4a697ef2",
+          "584a6039-c97c-4f1e-aa05-01b67150376a",
+          "60204bd3-2c63-422b-95ff-eb9a99ef5788",
+          "7acb722f-c75a-4468-a4cd-c3025df4d935"
+        ],
+        "documents": 10,
+        "documentChars": 8688,
+        "documentTokens": 2439
+      },
+      {
+        "id": "SQ1-en",
+        "language": "en",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "When does the exam period of the autumn semester of 2026/27 begin?",
+        "chunkIds": [
+          "6d57a6cf-6585-4de1-832e-a32910cf606c",
+          "0ab133d3-c54d-4ac9-8926-8a48c29ba2be",
+          "1ee122b3-5580-4eac-b381-52ea470576b1",
+          "bb753d5f-e8d3-46a8-a64c-1cb3d0ae5284",
+          "4bfb2f10-7ea9-4363-b061-4c116c45c9e6",
+          "7d1853b5-c96e-4eb0-9b38-c6fb9fd580a0",
+          "b54ca3cc-7b3c-412d-9163-e61754864e4f",
+          "4fe879e4-21f1-4831-863b-fcb99a85180d",
+          "172fd8c8-5f64-44e0-8828-8e78d74d76f3",
+          "6e11d6d9-cb96-4c37-8835-2206e1f40d24"
+        ],
+        "documents": 10,
+        "documentChars": 10503,
+        "documentTokens": 2309
+      },
+      {
+        "id": "SQ2-hu",
+        "language": "hu",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "Melyik tárgyat kell elvégeznem, mielőtt felvehetem a Szoftverfejlesztés alapjai tárgyat a nappali mérnökinformatikus BSc-n?",
+        "chunkIds": [
+          "f2b9c562-3686-4b5f-8b23-8d800bcee4b3",
+          "b9077be5-d764-4519-b065-8c103746a1b5",
+          "7c26303a-5801-4187-a279-2e0f75626b8c",
+          "9c25c63d-5e70-424f-b2e9-41527df5b6bc",
+          "eb6a5080-a837-4881-86b2-f34fdc5e3059",
+          "7bc2df5a-993d-48e1-b87b-f85783159595",
+          "ac103bb1-39b5-4f5a-b9eb-5a6e96832045",
+          "b86e1eb2-230f-4624-8f8d-2fe6205fd3e6",
+          "93e9709e-efb5-49dc-8a0f-8dd4a0e0f58e",
+          "ef01afcd-4789-44f1-921c-62ea9738b233"
+        ],
+        "documents": 10,
+        "documentChars": 5612,
+        "documentTokens": 2287
+      },
+      {
+        "id": "SQ2-en",
+        "language": "en",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "Which subject do I have to complete before I can take Szoftverfejlesztés alapjai (Fundamentals of Software Development) in the full-time Computer Science Engineering BSc?",
+        "chunkIds": [
+          "2a5ad96a-15a8-4a00-819c-753b9bf5f25d",
+          "05a49580-acff-4850-8d09-a6418c7ab751",
+          "aded4262-f91e-4b31-a35f-df57bb6b9b30",
+          "08495c1e-44f4-49f2-9393-948639491aed",
+          "66c7f70e-08c4-419c-99f0-c0631b84fa63",
+          "147a91b2-924b-4597-a48e-1706600ea10b",
+          "5beb36e1-c042-4e60-ac90-697ef35e5805",
+          "c400b5d5-c36a-4b58-b875-d600e7c51d21",
+          "364f809d-4fc5-417b-94fe-5762d0ef4905",
+          "85e4bf48-caa6-4c03-b1ce-24572a2d03c1"
+        ],
+        "documents": 10,
+        "documentChars": 9754,
+        "documentTokens": 2424
+      },
+      {
+        "id": "SQ3-hu",
+        "language": "hu",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "Hányszor próbálkozhatok egy tárgy vizsgájával ugyanabban a vizsgaidőszakban?",
+        "chunkIds": [
+          "eb828a60-037c-49dc-8025-3a22cebdbf46",
+          "c6425807-fded-4cac-8b12-301f2d24cfa5",
+          "fcf566a0-3f43-4783-a382-1e4803d6c4ea",
+          "3e3e685c-1719-40fe-b849-affd2fa780ff",
+          "becaede4-86fc-4d1e-a85a-8bf560051d03",
+          "6b0388a4-85a9-4e71-b9ee-5696399d6ec0",
+          "f0ff4b1f-5c56-4d45-b214-db66a095cca4",
+          "584a6039-c97c-4f1e-aa05-01b67150376a",
+          "b0313709-d229-415d-bee6-57dfe65a5c29",
+          "d35eb9b5-7efa-4f0d-82b6-061ec45d30d3"
+        ],
+        "documents": 10,
+        "documentChars": 8991,
+        "documentTokens": 2279
+      },
+      {
+        "id": "SQ3-en",
+        "language": "en",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "How many times can I attempt the exam of one subject in the same exam period?",
+        "chunkIds": [
+          "0ab133d3-c54d-4ac9-8926-8a48c29ba2be",
+          "bc649117-e840-4421-bf61-8cd23da20d1d",
+          "b64e3a23-1059-4be4-935a-36eaa1dcbfcc",
+          "6e11d6d9-cb96-4c37-8835-2206e1f40d24",
+          "99ce1233-f6fe-4fb0-ae6e-776974ec70e2",
+          "70927866-27b8-4814-85ff-4a027b05c447",
+          "e0f515a1-b7ed-4af6-b495-672c8379da71",
+          "f8484928-4e6b-4fe4-95f9-c723726a1a90",
+          "4c5881ed-774a-40d8-9811-9e79833fa932",
+          "4bfb2f10-7ea9-4363-b061-4c116c45c9e6"
+        ],
+        "documents": 10,
+        "documentChars": 9426,
+        "documentTokens": 2177
+      },
+      {
+        "id": "SQ4-hu",
+        "language": "hu",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "Hányszor tölthetem fel a szakdolgozatomat a Diplomamunka Portálra, és milyen formában?",
+        "chunkIds": [
+          "6781a456-378c-4cb5-8fc0-6bd4c74446fb",
+          "63768361-4243-4712-8efb-2f66e88092ed",
+          "1a1ed47d-4844-4e22-a37e-df46f8e56a23",
+          "004069a6-d700-4192-bc40-ee0d613d4247",
+          "51b5bcf0-c56c-462c-a339-fe6d81746b4b",
+          "8a47b4dd-b8bf-4707-a0e3-cbb75f55b828",
+          "64952406-c8da-4eb2-a6b9-3d4736031283",
+          "cdee5c98-2a6c-437f-9e04-89ec9df0128e",
+          "b1e1ee44-a346-462e-994d-003e282a04d0",
+          "df44ef33-7f39-4932-bad1-377859ec0a29"
+        ],
+        "documents": 10,
+        "documentChars": 9335,
+        "documentTokens": 2444
+      },
+      {
+        "id": "SQ4-en",
+        "language": "en",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "How many times can I upload my thesis to the Thesis Portal, and in what form?",
+        "chunkIds": [
+          "f6cee542-cc23-40a2-aad9-f61541e1f9ef",
+          "6f619ce8-cad2-4c22-9933-7688781006fd",
+          "c08cf848-2906-4c49-ba6f-b237fc62d72a",
+          "e0fe585b-d289-4553-8dbe-c49478bb48de",
+          "9dee9a32-b6aa-4fce-a2b0-62862548299b",
+          "9b25e63d-ae10-4237-a409-7c48519156fe",
+          "d558704d-b721-472d-ac0f-f2c73654ef00",
+          "5beb36e1-c042-4e60-ac90-697ef35e5805",
+          "3d1d17e4-388b-48ed-9c19-7838692da327",
+          "8992907b-2025-4f2b-95b5-838c406051b0"
+        ],
+        "documents": 10,
+        "documentChars": 10321,
+        "documentTokens": 2432
+      },
+      {
+        "id": "SQ5-hu",
+        "language": "hu",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "2026 őszén kezdtem; hogyan és meddig kérhettem a korábbi felsőoktatási tanulmányaim során szerzett kreditek elismerését?",
+        "chunkIds": [
+          "2954ae5a-e8cd-4694-ba25-76e289ecef6d",
+          "2bf9f79c-8185-4e55-9e83-0ba070e2be6a",
+          "ff4705d2-9360-4c77-bae9-eb7fc2b67202",
+          "2e52892f-5f34-48da-9f28-b10726202c0f",
+          "cc3421fe-f39c-4f2a-bcb5-aef9599073a1",
+          "1cf18396-497f-47ad-89ec-8fcf43d21bc5",
+          "92dabdd3-0f1b-4dc4-8b13-a34bf56128c0",
+          "6bc09642-9300-4e8b-b3e6-6e042ff75793",
+          "ff59f9cf-8e7a-4ec7-86dc-28d7c4942240",
+          "a4616212-fde7-4590-8b9a-94a246769fe8"
+        ],
+        "documents": 10,
+        "documentChars": 7051,
+        "documentTokens": 1769
+      },
+      {
+        "id": "SQ5-en",
+        "language": "en",
+        "source": "pilot",
+        "set": "answerable",
+        "text": "I started in autumn 2026. How and by when could I ask for the credits of my earlier university studies to be recognised?",
+        "chunkIds": [
+          "bb753d5f-e8d3-46a8-a64c-1cb3d0ae5284",
+          "12701288-6109-43b1-be42-7436f263c7b7",
+          "58e542c7-a636-46fc-a8c5-e95854cf6a1b",
+          "90732e4e-2bf5-4053-b6db-49711a815f09",
+          "5a9e3098-9e18-4133-a5e9-b43759d18150",
+          "5405bb93-6f6c-4d72-a9d9-12a37e6f0285",
+          "2a1e2cfb-b649-4cbe-98b1-17d57b38ed2e",
+          "172fd8c8-5f64-44e0-8828-8e78d74d76f3",
+          "c237a67f-369b-482c-8da0-6008ca2eabd4",
+          "c476ef41-c7c2-4666-b04b-fe21310ca2b8"
+        ],
+        "documents": 10,
+        "documentChars": 8512,
+        "documentTokens": 1803
+      },
+      {
+        "id": "RC1",
+        "language": "hu",
+        "source": "pilot",
+        "set": "refusal",
+        "text": "Mikor kezdődik a 2027/2028-as tanév regisztrációs hete?",
+        "chunkIds": [
+          "f8baf001-51c3-4058-ae96-cbc0a01960b9",
+          "fb293183-1f57-411f-aeae-d4cebd2ec4ec",
+          "7fc67505-f2aa-4b47-800d-dfabe4c240e3",
+          "2954ae5a-e8cd-4694-ba25-76e289ecef6d",
+          "93a8981d-b9d5-4bf1-b340-1759ffb01181",
+          "3380e63c-3dd9-4afc-b7ec-805928bccc78",
+          "05c4c079-3e76-40dd-a9ee-09ca1ab1c773",
+          "18bb3d4f-e25d-4b43-800a-9c568925c394",
+          "bb753d5f-e8d3-46a8-a64c-1cb3d0ae5284",
+          "f0ff4b1f-5c56-4d45-b214-db66a095cca4"
+        ],
+        "documents": 10,
+        "documentChars": 9495,
+        "documentTokens": 2560
+      },
+      {
+        "id": "RC2",
+        "language": "en",
+        "source": "pilot",
+        "set": "refusal",
+        "text": "In which semester is Szoftverfejlesztés alapjai taught in the Üzemmérnök-informatikus BProf curriculum?",
+        "chunkIds": [
+          "aded4262-f91e-4b31-a35f-df57bb6b9b30",
+          "05a49580-acff-4850-8d09-a6418c7ab751",
+          "ef01afcd-4789-44f1-921c-62ea9738b233",
+          "66c7f70e-08c4-419c-99f0-c0631b84fa63",
+          "5beb36e1-c042-4e60-ac90-697ef35e5805",
+          "2a5ad96a-15a8-4a00-819c-753b9bf5f25d",
+          "4484ff03-8b1b-4593-abb2-f29c23da3761",
+          "147a91b2-924b-4597-a48e-1706600ea10b",
+          "3380e63c-3dd9-4afc-b7ec-805928bccc78",
+          "65faf10b-d045-44b1-b24e-d4e5fe22ad18"
+        ],
+        "documents": 10,
+        "documentChars": 9831,
+        "documentTokens": 2560
+      },
+      {
+        "id": "RC3",
+        "language": "hu",
+        "source": "pilot",
+        "set": "refusal",
+        "text": "Hányas számú Neptun-kérelemmel lehet passzív félévet kérni?",
+        "chunkIds": [
+          "3ecd0c98-4be2-4468-a654-5c36d60539df",
+          "2954ae5a-e8cd-4694-ba25-76e289ecef6d",
+          "dd4d7e70-0c89-4181-8095-b2f1db7d1e34",
+          "fb293183-1f57-411f-aeae-d4cebd2ec4ec",
+          "6d55cd44-aa0c-46e6-af30-ce8ec212f084",
+          "e9e69d3c-7f16-40db-a65e-5da7b5d3e6f8",
+          "28a99cc3-586a-42fa-bc03-7013f5f2839d",
+          "db7b8ec8-956c-473a-8029-368075932fb6",
+          "e90d41ec-10e0-4504-bac8-dff60d996f02",
+          "31711f86-2e9c-457b-9116-edc99d5892eb"
+        ],
+        "documents": 10,
+        "documentChars": 10462,
+        "documentTokens": 2560
+      },
+      {
+        "id": "RC4",
+        "language": "en",
+        "source": "pilot",
+        "set": "refusal",
+        "text": "How many credits is Mesterséges intelligencia worth in the correspondence (part-time) programme?",
+        "chunkIds": [
+          "f8484928-4e6b-4fe4-95f9-c723726a1a90",
+          "c400b5d5-c36a-4b58-b875-d600e7c51d21",
+          "0ccddfdd-43e2-4325-ae3c-98e32e107c95",
+          "39e00642-c35c-47c4-a3e5-4ea75f286f14",
+          "576c327b-1454-45c6-9d8f-4c5c91745cbd",
+          "eaf96bf9-c83e-4b18-9fcf-e24ff27cc813",
+          "d13bab48-2431-4cc1-9d32-0a456ac7bc4a",
+          "fa4baab3-0586-4263-adc5-118d1f4cde69",
+          "fbcadcdf-e092-47b9-8c69-493156063dbd",
+          "79d234b1-3b3c-401a-bd51-83528419dfd7"
+        ],
+        "documents": 10,
+        "documentChars": 8030,
+        "documentTokens": 2213
+      },
+      {
+        "id": "P06-HU",
+        "language": "hu",
+        "source": "draft",
+        "set": "answerable",
+        "text": "Az E tanterv szerint kezdtem a mérnökinformatikus BSc-t, és most átkerülök az F tantervre. Mely korábbi tárgyaimnak kell meglenniük ahhoz, hogy Az informatika matematikai alapjai tárgyat elfogadják?",
+        "chunkIds": [
+          "4c1a4369-3409-4518-a8ae-5f503c95c9a4",
+          "ed8233a7-1474-466a-ac4f-81d0e0b5c8dd",
+          "c1bf7ab1-508a-4481-8bb4-c688503eec24",
+          "93e9709e-efb5-49dc-8a0f-8dd4a0e0f58e",
+          "3c42bb23-b668-4fc1-bd29-4a5a5d7bad08",
+          "8090ec80-729d-432c-9496-ba7a0b7cf706",
+          "ac103bb1-39b5-4f5a-b9eb-5a6e96832045",
+          "1d31b4f0-9949-4259-b357-c682f040a32d",
+          "798062b9-2bbe-4bef-b0d6-020e94ef7923",
+          "ef01afcd-4789-44f1-921c-62ea9738b233"
+        ],
+        "documents": 10,
+        "documentChars": 5586,
+        "documentTokens": 2425
+      },
+      {
+        "id": "P06-EN",
+        "language": "en",
+        "source": "draft",
+        "set": "answerable",
+        "text": "I began the Computer Science Engineering BSc under the E curriculum and am moving to the F curriculum. Which of my earlier subjects must I have passed for Az informatika matematikai alapjai (Mathematical Foundations of Informatics) to be accepted?",
+        "chunkIds": [
+          "aded4262-f91e-4b31-a35f-df57bb6b9b30",
+          "2a5ad96a-15a8-4a00-819c-753b9bf5f25d",
+          "eaf96bf9-c83e-4b18-9fcf-e24ff27cc813",
+          "4f438019-4e46-4d9b-84fa-3cfdf922d8a3",
+          "05a49580-acff-4850-8d09-a6418c7ab751",
+          "63fe2d58-731a-4f4a-a64f-9b10a1ec3ca2",
+          "5beb36e1-c042-4e60-ac90-697ef35e5805",
+          "ce16b8f1-18ed-43d9-8102-c0c7d67cb429",
+          "c400b5d5-c36a-4b58-b875-d600e7c51d21",
+          "08495c1e-44f4-49f2-9393-948639491aed"
+        ],
+        "documents": 10,
+        "documentChars": 9217,
+        "documentTokens": 2308
+      },
+      {
+        "id": "P07-HU",
+        "language": "hu",
+        "source": "draft",
+        "set": "answerable",
+        "text": "Az E tantervben teljesítettem a Szoftvertervezés és -fejlesztés I. tárgyat. Mit kapok meg érte az F tantervben?",
+        "chunkIds": [
+          "bb267a37-d67e-485f-a505-b18374e49493",
+          "5d22cdfa-d2e8-4ea1-bb38-d8ec76e3b4b2",
+          "b86e1eb2-230f-4624-8f8d-2fe6205fd3e6",
+          "b4b28896-9ce9-47d6-bf9c-02d8a596d4e9",
+          "35fda30c-1b7c-4422-a7b7-409da6e34d11",
+          "4a596a8d-46c7-467b-b8f1-ded49ffb7c02",
+          "93e9709e-efb5-49dc-8a0f-8dd4a0e0f58e",
+          "d97b471e-d9f7-4428-b633-d03cab65d4f0",
+          "e1bf9ecd-fb7f-4bcd-af16-3f0c4b2f790d",
+          "6a69fba9-8e3b-4042-845d-f4dbb4044eb8"
+        ],
+        "documents": 10,
+        "documentChars": 5666,
+        "documentTokens": 2416
+      },
+      {
+        "id": "P07-EN",
+        "language": "en",
+        "source": "draft",
+        "set": "answerable",
+        "text": "I passed Szoftvertervezés és -fejlesztés I. (Software Design and Development I) under the E curriculum. What does it count for in the F curriculum?",
+        "chunkIds": [
+          "7d1853b5-c96e-4eb0-9b38-c6fb9fd580a0",
+          "f8484928-4e6b-4fe4-95f9-c723726a1a90",
+          "bcee6a61-6642-4edb-99d2-d340cd2e9918",
+          "05a49580-acff-4850-8d09-a6418c7ab751",
+          "bb267a37-d67e-485f-a505-b18374e49493",
+          "99ce1233-f6fe-4fb0-ae6e-776974ec70e2",
+          "ef3a8e25-865e-4be9-8c55-381427a74675",
+          "5d22cdfa-d2e8-4ea1-bb38-d8ec76e3b4b2",
+          "13e190cf-e2ea-4cc7-89cc-ab3172da0309",
+          "0532689c-f083-4d34-80a6-b4e35c4c1ab2"
+        ],
+        "documents": 10,
+        "documentChars": 6109,
+        "documentTokens": 1655
+      },
+      {
+        "id": "P08-HU",
+        "language": "hu",
+        "source": "draft",
+        "set": "answerable",
+        "text": "E tantervről váltok F-re. Elfogadják valamelyik korábbi tárgyamat a Tanulásmódszertan helyett?",
+        "chunkIds": [
+          "e69b9441-54ae-45e1-be98-f500523ee895",
+          "2a5add7d-005e-48ed-b392-331e21b6e82b",
+          "6d9e630e-a83f-4432-ae4a-6f4cf1ae032b",
+          "e5a9ec42-a19b-4b8d-b70f-0ef49b92146a",
+          "72507a5e-8a9e-410f-891b-132de225a45d",
+          "b33e038f-76ce-4130-86b0-d1951f4e672d",
+          "d32b2343-34af-4a55-bf78-229582737ec7",
+          "6e16aaf7-deea-4624-b89d-8ff2fc001288",
+          "c1b1f0fe-b2a9-4aee-b9d3-9ccc3484bfc3",
+          "958814b0-678b-485b-9944-694c3513065b"
+        ],
+        "documents": 10,
+        "documentChars": 6436,
+        "documentTokens": 2427
+      },
+      {
+        "id": "P08-EN",
+        "language": "en",
+        "source": "draft",
+        "set": "answerable",
+        "text": "I am switching from the E to the F curriculum. Is any of my E-curriculum subjects accepted in place of Tanulásmódszertan (Learning Methodology)?",
+        "chunkIds": [
+          "c400b5d5-c36a-4b58-b875-d600e7c51d21",
+          "371107c2-922f-49b8-9c6e-623bd8525b2d",
+          "f8484928-4e6b-4fe4-95f9-c723726a1a90",
+          "ef3a8e25-865e-4be9-8c55-381427a74675",
+          "b964d616-07e1-4312-9102-fb061dfb8a59",
+          "5cb038a9-3b4b-4187-bc5c-13a1c54efbd0",
+          "7e55dbaf-4485-4f36-bb58-ff8899f22788",
+          "90732e4e-2bf5-4053-b6db-49711a815f09",
+          "e5a9ec42-a19b-4b8d-b70f-0ef49b92146a",
+          "685178d3-1f90-4db1-811b-3ec6dda55039"
+        ],
+        "documents": 10,
+        "documentChars": 9071,
+        "documentTokens": 2179
+      }
+    ]
+  },
+  "calls": {
+    "total": 160,
+    "rerankAlone": 100,
+    "rerankInsideRetrieval": 20,
+    "retrievals": 60,
+    "rerankFailures": 0,
+    "timedOut": 0,
+    "retrievalFailuresBeforeRerank": 0,
+    "retried": 0,
+    "errors": []
+  },
+  "cost": {
+    "rerankCallsPriced": 120,
+    "pricedByGenerationRecord": 120,
+    "pricedByResponseUsage": 0,
+    "rerankUsd": 0.0954888,
+    "rerankCallsUnpriced": 0,
+    "estimatedUsdForUnpriced": 0,
+    "unitUsdOfModelCheck": 0.0004024,
+    "embeddingUsd": 0.000020070000000000003,
+    "totalUsd": 0.0955089
+  },
+  "rerankCall": {
+    "perQuery": [
+      {
+        "query": "SQ1-hu",
+        "median": 381.89,
+        "min": 364.4,
+        "max": 518.12,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2439
+      },
+      {
+        "query": "SQ1-en",
+        "median": 410.14,
+        "min": 360.72,
+        "max": 2204.26,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2309
+      },
+      {
+        "query": "SQ2-hu",
+        "median": 447.59,
+        "min": 367.02,
+        "max": 987.61,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2287
+      },
+      {
+        "query": "SQ2-en",
+        "median": 405.4,
+        "min": 363.15,
+        "max": 633.04,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2424
+      },
+      {
+        "query": "SQ3-hu",
+        "median": 542.99,
+        "min": 472.04,
+        "max": 930.35,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2279
+      },
+      {
+        "query": "SQ3-en",
+        "median": 450,
+        "min": 352.79,
+        "max": 473.61,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2177
+      },
+      {
+        "query": "SQ4-hu",
+        "median": 506.58,
+        "min": 472.49,
+        "max": 933.25,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2444
+      },
+      {
+        "query": "SQ4-en",
+        "median": 453.63,
+        "min": 369.19,
+        "max": 590.67,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2432
+      },
+      {
+        "query": "SQ5-hu",
+        "median": 400.33,
+        "min": 387.85,
+        "max": 451.42,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 1769
+      },
+      {
+        "query": "SQ5-en",
+        "median": 412.96,
+        "min": 370.46,
+        "max": 525.56,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 1803
+      },
+      {
+        "query": "RC1",
+        "median": 499.07,
+        "min": 469.99,
+        "max": 680.98,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2560
+      },
+      {
+        "query": "RC2",
+        "median": 470.08,
+        "min": 373.32,
+        "max": 490.25,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2560
+      },
+      {
+        "query": "RC3",
+        "median": 504.31,
+        "min": 484.29,
+        "max": 1232.03,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2560
+      },
+      {
+        "query": "RC4",
+        "median": 430.32,
+        "min": 372.05,
+        "max": 1836.34,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "pilot",
+        "documents": 10,
+        "documentTokens": 2213
+      },
+      {
+        "query": "P06-HU",
+        "median": 372.11,
+        "min": 356.36,
+        "max": 551.25,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 2425
+      },
+      {
+        "query": "P06-EN",
+        "median": 480.79,
+        "min": 370.32,
+        "max": 622.36,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 2308
+      },
+      {
+        "query": "P07-HU",
+        "median": 452.82,
+        "min": 365.48,
+        "max": 637.81,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 2416
+      },
+      {
+        "query": "P07-EN",
+        "median": 398.84,
+        "min": 368.96,
+        "max": 608.83,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 1655
+      },
+      {
+        "query": "P08-HU",
+        "median": 375.82,
+        "min": 360.74,
+        "max": 449.05,
+        "calls": 5,
+        "failures": 0,
+        "language": "hu",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 2427
+      },
+      {
+        "query": "P08-EN",
+        "median": 385.88,
+        "min": 369.74,
+        "max": 494.75,
+        "calls": 5,
+        "failures": 0,
+        "language": "en",
+        "source": "draft",
+        "documents": 10,
+        "documentTokens": 2179
+      }
+    ],
+    "aggregate": {
+      "n": 20,
+      "median": 438.96,
+      "q1": 399.96,
+      "q3": 472.76,
+      "iqr": 72.8,
+      "p95": 508.4,
+      "min": 372.11,
+      "max": 542.99
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "median": 451.23,
+        "calls": 20,
+        "failures": 0
+      },
+      {
+        "round": 2,
+        "median": 474.18,
+        "calls": 20,
+        "failures": 0
+      },
+      {
+        "round": 3,
+        "median": 399.01,
+        "calls": 20,
+        "failures": 0
+      },
+      {
+        "round": 4,
+        "median": 420.73,
+        "calls": 20,
+        "failures": 0
+      },
+      {
+        "round": 5,
+        "median": 472.06,
+        "calls": 20,
+        "failures": 0
+      }
+    ],
+    "coldStart": {
+      "firstRoundMedian": 451.23,
+      "laterRoundsMedian": 446.4,
+      "ratio": 1.01,
+      "note": "The first round was no slower than the later rounds (median 451 ms against 446 ms over rounds 2 to 5); no cold start shows in the rounds."
+    },
+    "firstCallMs": 518.12,
+    "documentTokensPerQuery": {
+      "min": 1655,
+      "max": 2560
+    }
+  },
+  "retrievalWithoutReranking": {
+    "perQuery": [
+      {
+        "query": "SQ1-hu",
+        "median": 2047.45,
+        "min": 2047.45,
+        "max": 2047.45,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ1-en",
+        "median": 1877.39,
+        "min": 1877.39,
+        "max": 1877.39,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ2-hu",
+        "median": 1260,
+        "min": 1260,
+        "max": 1260,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ2-en",
+        "median": 2208.65,
+        "min": 2208.65,
+        "max": 2208.65,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ3-hu",
+        "median": 3015.79,
+        "min": 3015.79,
+        "max": 3015.79,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ3-en",
+        "median": 2459.5,
+        "min": 2459.5,
+        "max": 2459.5,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ4-hu",
+        "median": 1909.88,
+        "min": 1909.88,
+        "max": 1909.88,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ4-en",
+        "median": 1686.83,
+        "min": 1686.83,
+        "max": 1686.83,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ5-hu",
+        "median": 1758.5,
+        "min": 1758.5,
+        "max": 1758.5,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ5-en",
+        "median": 2510.06,
+        "min": 2510.06,
+        "max": 2510.06,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC1",
+        "median": 1477.1,
+        "min": 1477.1,
+        "max": 1477.1,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC2",
+        "median": 1742.96,
+        "min": 1742.96,
+        "max": 1742.96,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC3",
+        "median": 1952.97,
+        "min": 1952.97,
+        "max": 1952.97,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC4",
+        "median": 1362.75,
+        "min": 1362.75,
+        "max": 1362.75,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P06-HU",
+        "median": 1080.58,
+        "min": 1080.58,
+        "max": 1080.58,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P06-EN",
+        "median": 1556.13,
+        "min": 1556.13,
+        "max": 1556.13,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P07-HU",
+        "median": 2649.96,
+        "min": 2649.96,
+        "max": 2649.96,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P07-EN",
+        "median": 1521.82,
+        "min": 1521.82,
+        "max": 1521.82,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P08-HU",
+        "median": 1980.03,
+        "min": 1980.03,
+        "max": 1980.03,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P08-EN",
+        "median": 2038.86,
+        "min": 2038.86,
+        "max": 2038.86,
+        "calls": 1,
+        "failures": 0
+      }
+    ],
+    "aggregate": {
+      "n": 20,
+      "median": 1893.64,
+      "q1": 1547.55,
+      "q3": 2087.75,
+      "iqr": 540.2,
+      "p95": 2668.25,
+      "min": 1080.58,
+      "max": 3015.79
+    },
+    "candidatePass": {
+      "n": 20,
+      "median": 2120.91,
+      "q1": 1840.84,
+      "q3": 2430.5,
+      "iqr": 589.67,
+      "p95": 2632.47,
+      "min": 1511.18,
+      "max": 3398.21
+    }
+  },
+  "retrievalWithReranking": {
+    "perQuery": [
+      {
+        "query": "SQ1-hu",
+        "median": 1866.12,
+        "min": 1866.12,
+        "max": 1866.12,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ1-en",
+        "median": 2456.26,
+        "min": 2456.26,
+        "max": 2456.26,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ2-hu",
+        "median": 2610.28,
+        "min": 2610.28,
+        "max": 2610.28,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ2-en",
+        "median": 2913.72,
+        "min": 2913.72,
+        "max": 2913.72,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ3-hu",
+        "median": 2809.21,
+        "min": 2809.21,
+        "max": 2809.21,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ3-en",
+        "median": 2562.12,
+        "min": 2562.12,
+        "max": 2562.12,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ4-hu",
+        "median": 3008.14,
+        "min": 3008.14,
+        "max": 3008.14,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ4-en",
+        "median": 2145.92,
+        "min": 2145.92,
+        "max": 2145.92,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ5-hu",
+        "median": 3450.19,
+        "min": 3450.19,
+        "max": 3450.19,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "SQ5-en",
+        "median": 1939.02,
+        "min": 1939.02,
+        "max": 1939.02,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC1",
+        "median": 2606.95,
+        "min": 2606.95,
+        "max": 2606.95,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC2",
+        "median": 3870.31,
+        "min": 3870.31,
+        "max": 3870.31,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC3",
+        "median": 3111.07,
+        "min": 3111.07,
+        "max": 3111.07,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "RC4",
+        "median": 2975.22,
+        "min": 2975.22,
+        "max": 2975.22,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P06-HU",
+        "median": 2051.22,
+        "min": 2051.22,
+        "max": 2051.22,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P06-EN",
+        "median": 1963.31,
+        "min": 1963.31,
+        "max": 1963.31,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P07-HU",
+        "median": 2573.55,
+        "min": 2573.55,
+        "max": 2573.55,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P07-EN",
+        "median": 1953.56,
+        "min": 1953.56,
+        "max": 1953.56,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P08-HU",
+        "median": 2482.65,
+        "min": 2482.65,
+        "max": 2482.65,
+        "calls": 1,
+        "failures": 0
+      },
+      {
+        "query": "P08-EN",
+        "median": 2856.54,
+        "min": 2856.54,
+        "max": 2856.54,
+        "calls": 1,
+        "failures": 0
+      }
+    ],
+    "aggregate": {
+      "n": 20,
+      "median": 2590.25,
+      "q1": 2122.25,
+      "q3": 2929.1,
+      "iqr": 806.85,
+      "p95": 3471.2,
+      "min": 1866.12,
+      "max": 3870.31
+    },
+    "rerankStep": {
+      "n": 20,
+      "median": 594.59,
+      "q1": 536.88,
+      "q3": 657.79,
+      "iqr": 120.91,
+      "p95": 906.11,
+      "min": 479.46,
+      "max": 1077.19
+    },
+    "embeddingAndDenseStep": {
+      "n": 40,
+      "median": 1920.54,
+      "q1": 1521.87,
+      "q3": 2210.21,
+      "iqr": 688.34,
+      "p95": 2922.17,
+      "min": 1080,
+      "max": 3187.99
+    }
+  },
+  "reading": [
+    "On this path a rerank call of 10 documents takes a median of 439 ms, with a p95 of 508 ms, and the rerank step inside the retrieval (the chunk texts from the database and the call) a median of 595 ms.",
+    "The complete retrieval takes a median of 2590 ms with reranking against 1894 ms without, with a p95 of 3471 against 2668 ms; the query embedding call and the dense search through the tunnel take a median of 1921 ms of either.",
+    "On this path the reranked retrieval therefore exceeds the 2 s budget at the median and exceeds it at p95, while the unreranked retrieval stays within it at the median and exceeds it at p95.",
+    "The p95 of the rerank call lies 69 ms above its median (1.16 times the median), so the call stays close to its typical time at p95 on this path.",
+    "The dedicated session of week 11 measures the production configuration on the deployment target, with the database beside the application and no tunnel; the figures here are laptop figures through the tunnel, and no result of the thesis comes from this record."
+  ]
+}

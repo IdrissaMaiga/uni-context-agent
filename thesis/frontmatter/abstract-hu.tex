@@ -1,0 +1,20 @@
+%% Abstract in Hungarian ("Kivonat"; the mandatory Hungarian summary at the
+%% end of the thesis is titled "Összefoglalás" so the two stay distinct).
+%% Written last, together with abstract-en.tex, which it mirrors sentence by
+%% sentence: an abstract summarises the whole work and cannot be written
+%% before the work exists.
+\clearpage
+\thispagestyle{empty}
+\pdfbookmark[0]{Kivonat (abstract in Hungarian)}{fm:abstract-hu}
+\begin{hungarian}
+\frontmattertitle{Kivonat}
+
+\textbf{\thesisTitleHU}
+
+\vspace{6pt}
+Az Óbudai Egyetem Neumann János Informatikai Karának hallgatói a tanulmányaikra vonatkozó szabályokat hosszú, két nyelven közzétett dokumentumokban találják meg, saját adataikat pedig a Neptun rendszer tárolja. A szakdolgozat megtervez, megvalósít és értékel egy visszakereséssel bővített generálásra (RAG) épülő webes asszisztenst. Az asszisztens magyarul és angolul válaszol a nyilvános hivatalos dokumentumokból, megjelöli a forrásait, elutasítja a dokumentumokból meg nem válaszolható kérdéseket, és a hallgató saját Neptun-adatait csak olvasásra szolgáló eszközökkel éri el. A megvalósítás a dokumentumfeldolgozást, egy rögzített kétnyelvű korpuszt, a lexikális, a sűrű vektoros és a hibrid visszakeresést választható újrarangsorolással, valamint egyetlen szerveren üzemelő webalkalmazást foglal magában. A legjobb konfiguráció keresése öt darabolási konfigurációt, három beágyazási modellt és a visszakeresési módszereket hasonlított össze 30 kétnyelvű (magyar és angol) kérdéspáron, egyszerre egy tényezőt változtatva, és mindegyikben győztest nevezett meg: a szemantikus darabolást, a \foreignlanguage{english}{Qwen3-Embedding-4B} modellt és az újrarangsorolt sűrű vektoros visszakeresést. A \foreignlanguage{english}{Qwen3-Embedding-4B} az angol és a csak a másik nyelven megválaszolható kérdéseken megkülönböztethető volt a \foreignlanguage{english}{multilingual-e5-large} modelltől, a BM25 nem lépte át a nyelvhatárt, és a hibrid visszakeresés nem múlta felül a sűrű vektoros visszakeresést. A három győztes a tantervi rekordokkal és az újrarangsorolás pontszámára épülő kapuval együtt alkotja az összesített győztest, az éles konfigurációt. Ez a 60 megválaszolható kérdésen 0,900-as \foreignlanguage{english}{Recall@budget}-értéket ér el, és közülük 48-ra helyesen válaszol. Kapuja a 80 kérdésből 70 esetben dönt helyesen, a visszakeresés a 2~másodperces határon belül marad, és ez a konfiguráció működik az éles rendszerben.
+
+\vspace{6pt}
+\noindent\textbf{Kulcsszavak:} visszakereséssel bővített generálás (RAG), nagy nyelvi modellek, beágyazási modellek, vektoradatbázisok, egyetemi asszisztens, Neptun
+\end{hungarian}
+\clearpage

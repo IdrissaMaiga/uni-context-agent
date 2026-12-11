@@ -1,0 +1,45 @@
+% Path of a question through retrieval and generation (Figure fig:arch-retrieval, Chapter 6).
+% Grey parts are built, but the deployed configuration (dense retrieval with reranking) does not use them.
+\begin{tikzpicture}[
+    every node/.style={font=\thesisfigfont},
+    stage/.style={thesisbox, text width=2.1cm},
+    opt/.style={thesisbox, dashed, sharp corners, text width=2.1cm},
+    ext/.style={thesisext, text width=2.1cm}]
+  % First row, left to right
+  \node[ext] (q) at (0,0) {Question and conversation window};
+  \node[stage] (qp) at (3,0) {Query processing:\\language, rewrite, identifiers, filters};
+  \node[stage, thesisunused] (bm) at (6,1.0) {BM25 branch:\\top 30, filtered};
+  \node[stage] (de) at (6,-1.0) {Dense branch:\\top 30, filtered};
+  \node[stage, thesisunused] (rrf) at (9,0) {Reciprocal rank fusion, constant $k$};
+  \node[opt] (rr) at (12,0) {Reranking (optional), depth 10};
+  % Second row, right to left
+  \node[stage] (gate) at (9,-3.3) {Evidence gate:\\calibrated threshold};
+  \node[stage] (ctx) at (12,-3.3) {Context assembly:\\3,000 tokens, near-duplicates, language rule};
+  \node[stage] (gen) at (6,-3.3) {Generation:\\numbered blocks, citations};
+  \node[stage] (pc) at (3,-3.3) {Post-check of grounding};
+  % Third row
+  \node[stage] (nf) at (0,-5.8) {Not-found answer, closest sources};
+  \node[ext] (ans) at (3,-5.8) {Streamed answer with cited sources};
+  \node[ext] (tools) at (6,-5.8) {Neptun tools\\(when linked)};
+  % Legend
+  \node[thesisbox, thesisunused, minimum width=7mm, minimum height=4mm] (leg) at (9.75,-6.35) {};
+  \node[anchor=west, align=left, font=\thesisfigfont] at (leg.east) {built, not used by the\\deployed configuration};
+  % Arrows
+  \draw[thesisarrow] (q) -- (qp);
+  \draw[thesisunusedarrow] (qp.east) -- (bm.west);
+  \draw[thesisunusedarrow] (bm.east) -- (rrf.west);
+  \draw[thesisunusedarrow] (de.east) -- (rrf.west);
+  \draw[thesisunusedarrow] (rrf) -- (rr);
+  \draw[thesisarrow] (qp.east) -- (de.west);
+  \draw[thesisarrow] (de.east) -| ([xshift=-6mm]rr.south);
+  \draw[thesisarrow] (rr) -- (ctx);
+  \draw[thesisarrow] (ctx) -- (gate);
+  \draw[thesisarrow] (gate) -- (gen);
+  \draw[thesisarrow] (gen) -- (pc);
+  \draw[thesisarrow] (pc) -- node[right] {grounded} (ans);
+  \draw[thesisarrow] (pc.west) -| node[right, pos=0.75] {ungrounded} (nf.north);
+  \draw[thesisarrow] (nf) -- (ans);
+  \draw[thesisdarrow] ([xshift=-3mm]gen.south) -- ([xshift=-3mm]tools.north);
+  \draw[thesisdarrow] ([xshift=3mm]tools.north) -- ([xshift=3mm]gen.south);
+  \draw[thesisarrow] (gate.south) -- ++(0,-3.2) node[pos=0.35, right, align=left] {fails,\\no tools} -| (nf.south);
+\end{tikzpicture}

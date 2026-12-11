@@ -1,0 +1,33 @@
+% Sequence of one answer that reads Neptun (Figure fig:impl-sequence, Chapter 7).
+% Solid arrows are calls, dashed arrows are returns and the events of the stream.
+\begin{tikzpicture}[
+    every node/.style={font=\thesisfigfont},
+    part/.style={thesisbox, text width=2.2cm, minimum height=9mm},
+    extpart/.style={thesisext, text width=2.2cm, minimum height=9mm},
+    msg/.style={thesisarrow},
+    ret/.style={thesisdarrow},
+    lab/.style={above, inner sep=1.5pt, font=\thesisfigfont}]
+  \def\bottom{-6.85}
+  \node[extpart] (br) at (0,0) {Browser};
+  \node[part] (pl) at (3.3,0) {Chat route and pipeline};
+  \node[part] (rt) at (6.4,0) {Retrieval module, PostgreSQL};
+  \node[extpart] (gw) at (9.5,0) {Model gateway};
+  \node[extpart] (np) at (12.5,0) {Neptun student web};
+  \foreach \p in {br,pl,rt,gw,np} {\draw[gray!70] (\p.south) -- (\p.south |- 0,\bottom);}
+  \draw[msg] (0,-1.15) -- node[lab] {question} (3.3,-1.15);
+  \draw[msg] (3.3,-1.59) -- node[lab] {retrieve} (6.4,-1.59);
+  \draw[msg] (6.4,-2.03) -- node[lab] {embed the query} (9.5,-2.03);
+  \draw[ret] (6.4,-2.47) -- node[lab] {context, trace} (3.3,-2.47);
+  \draw[ret] (3.3,-2.91) -- node[lab] {\texttt{sources}} (0,-2.91);
+  \node[anchor=west, inner sep=2pt, fill=white] at (3.4,-2.91) {evidence gate};
+  \draw[msg] (3.3,-3.35) -- node[lab, pos=0.75] {prompt, context, tools} (9.5,-3.35);
+  \draw[ret] (9.5,-3.79) -- node[lab, pos=0.25] {tool call} (3.3,-3.79);
+  \draw[ret] (3.3,-4.23) -- node[lab] {\texttt{tool-status}} (0,-4.23);
+  \draw[msg] (3.3,-4.67) -- node[lab, pos=0.83] {read with the token} (12.5,-4.67);
+  \draw[ret] (12.5,-5.11) -- node[lab, pos=0.17] {rows} (3.3,-5.11);
+  \draw[msg] (3.3,-5.55) -- node[lab, pos=0.75] {minimised result} (9.5,-5.55);
+  \draw[ret] (9.5,-5.99) -- node[lab, pos=0.25] {answer text} (3.3,-5.99);
+  \draw[ret] (3.3,-5.99) -- node[lab] {\texttt{text-delta}} (0,-5.99);
+  \draw[ret] (3.3,-6.61) -- node[lab] {\texttt{done}} (0,-6.61);
+  \node[anchor=west, inner sep=2pt, fill=white] at (3.4,-6.61) {post-check};
+\end{tikzpicture}

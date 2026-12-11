@@ -1,0 +1,15 @@
+import { preflight } from '../../../../lib/public/http.ts';
+import { publicApi } from '../../../../lib/public/server.ts';
+
+// GET /api/v1/tags: the tag library with the document count of each tag (Section 6.6)
+export const dynamic = 'force-dynamic';
+
+export const GET = (request: Request) => publicApi().tags(request);
+export const OPTIONS = () => preflight();
+
+// The resource is read-only: any other method is a method-not-allowed problem with Allow
+const notAllowed = (request: Request) => publicApi().methodNotAllowed(request, 'GET, HEAD, OPTIONS');
+export const POST = notAllowed;
+export const PUT = notAllowed;
+export const PATCH = notAllowed;
+export const DELETE = notAllowed;

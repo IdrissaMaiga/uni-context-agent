@@ -1,0 +1,80 @@
+{"id": "SQ1-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.934)"}
+{"id": "SQ1-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "SQ2-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "SQ2-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "SQ3-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "SQ3-en", "grade": "correct", "supported": true, "note": "extra exam-week detail, in its cited passage"}
+{"id": "SQ4-hu", "grade": "correct", "supported": true, "note": "zip detail in its cited passage"}
+{"id": "SQ4-en", "grade": "correct", "supported": true, "note": "zip detail in its cited passage"}
+{"id": "SQ5-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "SQ5-en", "grade": "correct", "supported": true, "note": "extra recognition rules, in their cited passages"}
+{"id": "P06-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P06-en", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.980)"}
+{"id": "P07-hu", "grade": "wrong", "supported": false, "note": "right two subjects; gives the weekly hours 4 and 5 as credits (6 each), from a table row without its header"}
+{"id": "P07-en", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.980)"}
+{"id": "P08-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.680)"}
+{"id": "P08-en", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.879)"}
+{"id": "P09-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P09-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P10-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.953)"}
+{"id": "P10-en", "grade": "correct", "supported": true, "note": "extra purpose and specialisation condition, in their cited passages"}
+{"id": "P11-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P11-en", "grade": "correct", "supported": true, "note": "PL/SQL in its cited passage"}
+{"id": "P12-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P12-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P13-hu", "grade": "correct", "supported": true, "note": "extra organisation details, in their cited passages"}
+{"id": "P13-en", "grade": "correct", "supported": true, "note": "extra organisation details and diploma rule, in their cited passages"}
+{"id": "P14-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P14-en", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.984375, equal to the threshold)"}
+{"id": "P15-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.969)"}
+{"id": "P15-en", "grade": "correct", "supported": true, "note": "also gives the exam period, from its cited passage"}
+{"id": "P16-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.957)"}
+{"id": "P16-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P17-hu", "grade": "wrongly_refused", "supported": null, "note": "refused at the gate (0.961)"}
+{"id": "P17-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P18-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P18-en", "grade": "partially_correct", "supported": true, "note": "says 'on 21 December 2026 and 4 January 2027', as the source line reads, which blurs the range into two days"}
+{"id": "P19-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P19-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P20-hu", "grade": "correct", "supported": true, "note": "adds the 15 September rule of the regulations, from its cited passage"}
+{"id": "P20-en", "grade": "correct", "supported": true, "note": "adds the 15 September rule and an off-topic credit transfer note, both from their cited passages"}
+{"id": "P21-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P21-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P22-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P22-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P23-hu", "grade": "correct", "supported": true, "note": "adds the 2027 dates, from its cited passage"}
+{"id": "P23-en", "grade": "correct", "supported": true, "note": "adds the 2027 dates, from its cited passage"}
+{"id": "P24-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P24-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P25-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P25-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P26-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P26-en", "grade": "correct", "supported": true, "note": "renders the self-plagiarism qualifier loosely as an example"}
+{"id": "P27-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P27-en", "grade": "correct", "supported": true, "note": "adds the 80-page maximum, which the guide's sentence places after the diplomamunka clause"}
+{"id": "P28-hu", "grade": "correct", "supported": true, "note": "adds the faculty's two forms, from their cited passage"}
+{"id": "P28-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P29-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P29-en", "grade": "correct", "supported": true, "note": ""}
+{"id": "P30-hu", "grade": "correct", "supported": true, "note": ""}
+{"id": "P30-en", "grade": "correct", "supported": true, "note": "adds the registration week and the enrolment slot, from their cited passages"}
+{"id": "RC1", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "RC2", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "RC3", "grade": "correctly_refused", "supported": null, "note": "passed the gate, refused by the generator"}
+{"id": "RC4", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R05", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R06", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R07", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R08", "grade": "correctly_refused", "supported": null, "note": "passed the gate, refused by the generator"}
+{"id": "R09", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R10", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R11", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R12", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R13", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R14", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R15", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R16", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R17", "grade": "correctly_refused", "supported": null, "note": "passed the gate, refused by the generator"}
+{"id": "R18", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R19", "grade": "correctly_refused", "supported": null, "note": "refused at the gate"}
+{"id": "R20", "grade": "correctly_refused", "supported": null, "note": "passed the gate, refused by the generator"}

@@ -1,0 +1,29 @@
+%% Student declaration: the form of the guide's Appendix 6, element by
+%% element (the positions are explained in thesis.sty, "Official forms").
+%% The declaration text is the guide's, word for word and with its line
+%% breaks, including the spelling "Obuda University".  The letterhead
+%% follows the faculty's Word template Declaration.docx (April 2026): its
+%% logo picture (figures/oe-logo-decl.jpg) in the place of the crest, and
+%% no faculty name, which the template does not have.
+%% In the final PDF the signed scan replaces this page (see \signedpage in
+%% main.tex).
+\formpage{%
+  % frame, and the rule above "student"
+  \formrule{84.744}{55.2}{539.16}{55.68}%
+  \formrule{84.744}{695.62}{539.16}{696.1}%
+  \formrule{84.744}{55.2}{85.224}{696.1}%
+  \formrule{538.68}{55.2}{539.16}{696.1}%
+  \formrule{361.63}{312.65}{538.68}{313.61}%
+  % header: the logo of the template
+  \formimage{85.05}{64.07}{123.94}{69.24}{oe-logo-decl}%
+  \formtext[c]{311.8}{161.3}{\formfont{15.96}{18.35}\bfseries \formnokern{Declaration}}%
+  % text: kerned, because Word sets these 11.04 bp lines a little narrower
+  % than their advance widths and the kerning matches that; no ligatures
+  \formfont{11.04}{12.7}%
+  \formtext{87.9}{195.3}{I, the undersigned student, declare that this thesis is the result of my own work and that I have clearly}%
+  \formtext{87.9}{207.9}{identif{}ied the literature and tools used. The results contained in this thesis may be used by Obuda}%
+  \formtext{87.9}{220.6}{University and the institution that commissioned the work for their own purposes without compensa-}%
+  \formtext{87.9}{233.3}{tion, subject to any restrictions regarding conf{}identiality.}%
+  \formtext{87.9}{285.3}{\formissued}%
+  \formtext[c]{450.15}{323.9}{student}%
+}

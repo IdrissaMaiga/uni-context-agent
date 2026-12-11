@@ -1,0 +1,230 @@
+{
+  "run": "structure-512-64-qwen3_4b-dense-rerank",
+  "directory": "docs/runs/calibration/structure-512-64-qwen3_4b-dense-rerank512",
+  "target": {
+    "table": "reranker",
+    "name": "qwen3_reranker_8b_512"
+  },
+  "written": true,
+  "scale": "rerank",
+  "threshold": 0.9921875,
+  "rule": "the lowest threshold at which at most one development negative passes (the gate passes on a score above it): the second-highest negative score",
+  "negatives": [
+    {
+      "questionId": "RC2",
+      "score": 0.9921875
+    },
+    {
+      "questionId": "RC4",
+      "score": 0.9921875
+    },
+    {
+      "questionId": "R20",
+      "score": 0.9921875
+    },
+    {
+      "questionId": "RC3",
+      "score": 0.984375
+    },
+    {
+      "questionId": "RC1",
+      "score": 0.90625
+    },
+    {
+      "questionId": "R06",
+      "score": 0.8671875
+    },
+    {
+      "questionId": "R05",
+      "score": 0.8359375
+    },
+    {
+      "questionId": "R11",
+      "score": 0.73046875
+    },
+    {
+      "questionId": "R16",
+      "score": 0.73046875
+    },
+    {
+      "questionId": "R14",
+      "score": 0.22265625
+    }
+  ],
+  "falseAccept": {
+    "count": 0,
+    "n": 10,
+    "rate": 0,
+    "lower": 0,
+    "upper": 0.2775327998628892
+  },
+  "falseRefusePairs": {
+    "count": 2,
+    "n": 6,
+    "rate": 0.3333333333333333,
+    "lower": 0.09677141110578041,
+    "upper": 0.700006684861608
+  },
+  "falseRefuseQuestions": {
+    "count": 4,
+    "n": 12,
+    "rate": 0.3333333333333333
+  },
+  "pairRule": "a pair counts as falsely refused when the gate refuses both of its questions",
+  "decisions": [
+    {
+      "questionId": "SQ1-hu",
+      "set": "answerable",
+      "pairId": "SQ1",
+      "score": 0.92578125,
+      "passed": false
+    },
+    {
+      "questionId": "SQ1-en",
+      "set": "answerable",
+      "pairId": "SQ1",
+      "score": 0.98828125,
+      "passed": false
+    },
+    {
+      "questionId": "SQ2-hu",
+      "set": "answerable",
+      "pairId": "SQ2",
+      "score": 0.984375,
+      "passed": false
+    },
+    {
+      "questionId": "SQ2-en",
+      "set": "answerable",
+      "pairId": "SQ2",
+      "score": 0.9921875,
+      "passed": false
+    },
+    {
+      "questionId": "SQ3-hu",
+      "set": "answerable",
+      "pairId": "SQ3",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "SQ3-en",
+      "set": "answerable",
+      "pairId": "SQ3",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "SQ4-hu",
+      "set": "answerable",
+      "pairId": "SQ4",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "SQ4-en",
+      "set": "answerable",
+      "pairId": "SQ4",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "P06-hu",
+      "set": "answerable",
+      "pairId": "P06",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "P06-en",
+      "set": "answerable",
+      "pairId": "P06",
+      "score": 0.99609375,
+      "passed": true
+    },
+    {
+      "questionId": "P19-hu",
+      "set": "answerable",
+      "pairId": "P19",
+      "score": 0.99609375,
+      "passed": true
+    },
+    {
+      "questionId": "P19-en",
+      "set": "answerable",
+      "pairId": "P19",
+      "score": 1,
+      "passed": true
+    },
+    {
+      "questionId": "RC1",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.90625,
+      "passed": false
+    },
+    {
+      "questionId": "RC2",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.9921875,
+      "passed": false
+    },
+    {
+      "questionId": "RC3",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.984375,
+      "passed": false
+    },
+    {
+      "questionId": "RC4",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.9921875,
+      "passed": false
+    },
+    {
+      "questionId": "R05",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.8359375,
+      "passed": false
+    },
+    {
+      "questionId": "R06",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.8671875,
+      "passed": false
+    },
+    {
+      "questionId": "R11",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.73046875,
+      "passed": false
+    },
+    {
+      "questionId": "R14",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.22265625,
+      "passed": false
+    },
+    {
+      "questionId": "R16",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.73046875,
+      "passed": false
+    },
+    {
+      "questionId": "R20",
+      "set": "refusal",
+      "pairId": null,
+      "score": 0.9921875,
+      "passed": false
+    }
+  ]
+}

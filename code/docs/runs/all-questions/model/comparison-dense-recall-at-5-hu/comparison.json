@@ -1,0 +1,83 @@
+{
+  "metric": "recall@5",
+  "stratum": "hu",
+  "questions": 30,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-384-0-bge_m3-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-bge_m3-dense",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.65,
+      "leader": false,
+      "interval": {
+        "difference": -0.03333333333333333,
+        "lower": -0.22148149037264622,
+        "upper": 0.13907445200260923,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.08948554539839963,
+        "degenerate": 6
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 3,
+      "worse": 4,
+      "tied": 23
+    },
+    {
+      "id": "fixed-384-0-bge_m3-dense",
+      "mean": 0.6,
+      "leader": false,
+      "interval": {
+        "difference": -0.08333333333333333,
+        "lower": -0.2841857525526362,
+        "upper": 0.10821525643524958,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.0961420564537554,
+        "degenerate": 1
+      },
+      "signP": 0.5078125,
+      "distinguished": false,
+      "better": 3,
+      "worse": 6,
+      "tied": 21
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "mean": 0.6833333333333333,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    }
+  ],
+  "leader": "fixed-384-0-qwen3_4b-dense",
+  "selected": "fixed-384-0-e5_large-dense"
+}

@@ -1,0 +1,15 @@
+{
+  "what": "closed-book baseline: the generator without retrieval",
+  "model": {
+    "backend": "openrouter",
+    "model": "z-ai/glm-5.3-flash",
+    "provider": "near-ai/fp8,inceptron/fp8"
+  },
+  "system": "You are an assistant for the students of the John von Neumann Faculty of Informatics of Óbuda University, Budapest, in the Computer Science Engineering BSc programme. Today is 11 December 2026, in the 2026/2027 academic year. Answer the question in the language in which it is asked, briefly. If you do not know the answer, say so.",
+  "questions": "docs/probes/2026-12-11-question-set-answers/results.jsonl",
+  "count": 80,
+  "servedBy": [
+    "Inceptron",
+    "Near AI"
+  ]
+}

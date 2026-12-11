@@ -1,0 +1,454 @@
+{
+ "startedAt": "2026-10-19T09:27:22.636Z",
+ "chunkConfiguration": "structure-512-64",
+ "embeddingConfiguration": "e5_large",
+ "n": 30,
+ "queries": {
+  "count": 50,
+  "seed": 20261019,
+  "cached": 50,
+  "embedded": 0,
+  "tokens": 0
+ },
+ "pgvector": {
+  "ef_100": {
+   "efSearch": 100,
+   "planUsesHnsw": true,
+   "seconds": 71.2,
+   "bySet": {
+    "none": {
+     "lists": 100,
+     "meanRecall": 0.966,
+     "minRecall": 0.6666666666666666,
+     "listsBelowFloor": 2,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "date": {
+     "lists": 100,
+     "meanRecall": 0.966,
+     "minRecall": 0.6666666666666666,
+     "listsBelowFloor": 2,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "programme+date": {
+     "lists": 100,
+     "meanRecall": 0.968,
+     "minRecall": 0.6666666666666666,
+     "listsBelowFloor": 1,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "regulation+date": {
+     "lists": 100,
+     "meanRecall": 0.972,
+     "minRecall": 0.7,
+     "listsBelowFloor": 1,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.002
+     },
+     "meanEligible": 30
+    },
+    "subject+curriculum+programme": {
+     "lists": 100,
+     "meanRecall": 0.99,
+     "minRecall": 0.8666666666666667,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.001
+     },
+     "meanEligible": 15.5
+    },
+    "calendar+date": {
+     "lists": 100,
+     "meanRecall": 1,
+     "minRecall": 1,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "meanEligible": 1.5
+    }
+   },
+   "lowestSetMean": 0.966,
+   "lowestList": 0.6666666666666666,
+   "listsBelowFloor": 6,
+   "maxSimilarityLoss": 0.003012,
+   "passes": false,
+   "criterion": "F1 as written"
+  },
+  "ef_200": {
+   "efSearch": 200,
+   "planUsesHnsw": true,
+   "seconds": 70.67,
+   "bySet": {
+    "none": {
+     "lists": 100,
+     "meanRecall": 0.976,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "date": {
+     "lists": 100,
+     "meanRecall": 0.976,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "programme+date": {
+     "lists": 100,
+     "meanRecall": 0.978,
+     "minRecall": 0.8333333333333334,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.003
+     },
+     "meanEligible": 30
+    },
+    "regulation+date": {
+     "lists": 100,
+     "meanRecall": 0.981,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0.001,
+      "max": 0.002
+     },
+     "meanEligible": 30
+    },
+    "subject+curriculum+programme": {
+     "lists": 100,
+     "meanRecall": 0.996,
+     "minRecall": 0.9,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.001
+     },
+     "meanEligible": 15.5
+    },
+    "calendar+date": {
+     "lists": 100,
+     "meanRecall": 1,
+     "minRecall": 1,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "meanEligible": 1.5
+    }
+   },
+   "lowestSetMean": 0.976,
+   "lowestList": 0.8,
+   "listsBelowFloor": 0,
+   "maxSimilarityLoss": 0.003012,
+   "passes": true,
+   "criterion": "extra, not the criterion"
+  },
+  "ef_400": {
+   "efSearch": 400,
+   "planUsesHnsw": true,
+   "seconds": 73.03,
+   "bySet": {
+    "none": {
+     "lists": 100,
+     "meanRecall": 0.981,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.001
+     },
+     "meanEligible": 30
+    },
+    "date": {
+     "lists": 100,
+     "meanRecall": 0.981,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.001
+     },
+     "meanEligible": 30
+    },
+    "programme+date": {
+     "lists": 100,
+     "meanRecall": 0.986,
+     "minRecall": 0.8666666666666667,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0.001
+     },
+     "meanEligible": 30
+    },
+    "regulation+date": {
+     "lists": 100,
+     "meanRecall": 0.988,
+     "minRecall": 0.8,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "meanEligible": 30
+    },
+    "subject+curriculum+programme": {
+     "lists": 100,
+     "meanRecall": 1,
+     "minRecall": 1,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "meanEligible": 15.5
+    },
+    "calendar+date": {
+     "lists": 100,
+     "meanRecall": 1,
+     "minRecall": 1,
+     "listsBelowFloor": 0,
+     "complete": 100,
+     "similarityLoss": {
+      "n": 100,
+      "mean": 0,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "meanEligible": 1.5
+    }
+   },
+   "lowestSetMean": 0.981,
+   "lowestList": 0.8,
+   "listsBelowFloor": 0,
+   "maxSimilarityLoss": 0.001022,
+   "passes": true,
+   "criterion": "extra, not the criterion"
+  }
+ },
+ "qdrant": {
+  "version": "1.15.4",
+  "indexed": 1464,
+  "status": "green",
+  "loadSeconds": 11.66,
+  "searchSeconds": 48.47,
+  "hnsw": {
+   "m": 16,
+   "efConstruct": 64,
+   "hnswEf": 100,
+   "fullScanThresholdKb": 10,
+   "indexingThresholdKb": 10
+  },
+  "exactListsEqualToPgvector": "538 of 600",
+  "bySet": {
+   "none": {
+    "lists": 100,
+    "meanRecall": 0.985,
+    "minRecall": 0.8666666666666667,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 30
+   },
+   "date": {
+    "lists": 100,
+    "meanRecall": 0.984,
+    "minRecall": 0.8333333333333334,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 30
+   },
+   "programme+date": {
+    "lists": 100,
+    "meanRecall": 0.983,
+    "minRecall": 0.8,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 30
+   },
+   "regulation+date": {
+    "lists": 100,
+    "meanRecall": 0.987,
+    "minRecall": 0.8333333333333334,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 30
+   },
+   "subject+curriculum+programme": {
+    "lists": 100,
+    "meanRecall": 1,
+    "minRecall": 0.9666666666666667,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 15.5
+   },
+   "calendar+date": {
+    "lists": 100,
+    "meanRecall": 1,
+    "minRecall": 1,
+    "listsBelowFloor": 0,
+    "complete": 100,
+    "similarityLoss": {
+     "n": 100,
+     "mean": 0,
+     "p50": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "meanEligible": 1.5
+   }
+  },
+  "lowestSetMean": 0.983,
+  "lowestList": 0.8,
+  "listsBelowFloor": 0,
+  "maxSimilarityLoss": 0.000277,
+  "passes": true,
+  "criterion": "F1 as written, on Qdrant"
+ },
+ "finishedAt": "2026-10-19T09:33:22.076Z",
+ "code": {
+  "commit": "d4f4a26ac4d7fa2397e5c98d7ed279c140a1aeb2",
+  "dirty": true
+ },
+ "machine": {
+  "laptop": {
+   "cpu": "Intel(R) Core(TM) i7-14650HX",
+   "cpus": 24,
+   "memoryGb": 64,
+   "platform": "win32 10.0.26200",
+   "arch": "x64",
+   "node": "24.21.0"
+  },
+  "database": "KVM8, rag-db (pgvector/pgvector:0.8.6-pg17), through the SSH tunnel",
+  "qdrant": "KVM8, throwaway container rag-qdrant-test (1 CPU, 2 GB), through the SSH tunnel"
+ }
+}

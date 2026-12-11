@@ -1,0 +1,30 @@
+{
+  "name": "@rag/ingestion",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokeniser": "./src/chunking/tokeniser.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "dump": "node src/cli/dump-blocks.ts"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@rag/db": "workspace:*",
+    "@rag/models": "workspace:*",
+    "@rag/retrieval": "workspace:*",
+    "@rag/shared": "workspace:*",
+    "cheerio": "^1.2.0",
+    "domhandler": "^6.0.1",
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.4.299",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "metric": "mrr@10",
+  "stratum": null,
+  "questions": 60,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-bm25",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-bm25",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-384-0-e5_large-bm25-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-bm25-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 3
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-hybrid",
+      "latencyMedianMs": null,
+      "simplicity": 4
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-hybrid-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 5
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-bm25",
+      "mean": 0.3102050264550264,
+      "leader": false,
+      "interval": {
+        "difference": -0.22923941798941802,
+        "lower": -0.36821772824452603,
+        "upper": -0.10229729667251652,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.06435296435827467,
+        "degenerate": 0
+      },
+      "signP": 0.0192108154296875,
+      "distinguished": true,
+      "better": 4,
+      "worse": 15,
+      "tied": 11
+    },
+    {
+      "id": "fixed-384-0-e5_large-bm25-rerank512",
+      "mean": 0.43944444444444447,
+      "leader": false,
+      "interval": {
+        "difference": -0.1,
+        "lower": -0.21245736662215625,
+        "upper": -0.0052732273780597555,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.04964754446873706,
+        "degenerate": 0
+      },
+      "signP": 0.2265625,
+      "distinguished": false,
+      "better": 3,
+      "worse": 8,
+      "tied": 19
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.42071428571428565,
+      "leader": false,
+      "interval": {
+        "difference": -0.11873015873015874,
+        "lower": -0.2063873474346427,
+        "upper": -0.05528845066077234,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.03481507718746397,
+        "degenerate": 0
+      },
+      "signP": 0.01171875,
+      "distinguished": true,
+      "better": 1,
+      "worse": 10,
+      "tied": 19
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-rerank512",
+      "mean": 0.5394444444444443,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid",
+      "mean": 0.43166666666666664,
+      "leader": false,
+      "interval": {
+        "difference": -0.10777777777777776,
+        "lower": -0.2038567691404239,
+        "upper": -0.01642178530046605,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.046130494933315835,
+        "degenerate": 0
+      },
+      "signP": 0.1795654296875,
+      "distinguished": false,
+      "better": 4,
+      "worse": 10,
+      "tied": 16
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid-rerank512",
+      "mean": 0.5227777777777778,
+      "leader": false,
+      "interval": {
+        "difference": -0.01666666666666667,
+        "lower": -0.11153701578462058,
+        "upper": 0.05004855862111083,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.03648859581459766,
+        "degenerate": 6
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 4,
+      "worse": 3,
+      "tied": 23
+    }
+  ],
+  "leader": "fixed-384-0-e5_large-dense-rerank512",
+  "selected": "fixed-384-0-e5_large-bm25-rerank512"
+}

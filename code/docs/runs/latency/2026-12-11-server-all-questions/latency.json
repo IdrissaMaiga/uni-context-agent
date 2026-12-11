@@ -1,0 +1,1047 @@
+{
+  "date": "2026-12-11",
+  "startedAt": "2026-12-11T13:38:15.156Z",
+  "finishedAt": "2026-12-11T13:51:39.434Z",
+  "machine": "AMD EPYC-Rome Processor, 4 logical CPUs, 8 GB, linux 6.8.0-138-generic, Node.js 24.24.0",
+  "repeats": 5,
+  "queries": 60,
+  "arms": [
+    {
+      "arm": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/semantic-512-records-qwen3_4b-dense-rerank512",
+      "configuration": "semantic-512-records with qwen3_4b, dense, reranking qwen3_reranker_8b_512, k = 10, cross-lingual query off",
+      "servedBy": [
+        "DeepInfra",
+        "Fireworks"
+      ]
+    },
+    {
+      "arm": "semantic-512-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/semantic-512-qwen3_4b-dense-rerank512",
+      "configuration": "semantic-512 with qwen3_4b, dense, reranking qwen3_reranker_8b_512, k = 10, cross-lingual query off",
+      "servedBy": [
+        "DeepInfra",
+        "Fireworks"
+      ]
+    }
+  ],
+  "questionSet": {
+    "file": "docs/questions/question-set-2026-10-28.jsonl",
+    "checksum": "79e25993bd26981b24afd5e90fd4ef6cb4bde216e092908b265a95608577e020",
+    "split": "all"
+  },
+  "code": {
+    "commit": "03aece08b68c4f62b2ff24fc18925b24cf2c77a6",
+    "dirty": false
+  },
+  "report": [
+    {
+      "arm": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "distribution": {
+        "n": 60,
+        "median": 908.2,
+        "q1": 850.32,
+        "q3": 984.66,
+        "iqr": 134.35,
+        "p95": 1086.31,
+        "min": 709.36,
+        "max": 1155.81
+      },
+      "perQuery": [
+        {
+          "query": "SQ1-hu",
+          "median": 934.22,
+          "min": 898.76,
+          "max": 2975.59,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ1-en",
+          "median": 875.48,
+          "min": 739,
+          "max": 5568.84,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ2-hu",
+          "median": 865.83,
+          "min": 773.38,
+          "max": 2656.71,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ2-en",
+          "median": 855.79,
+          "min": 742.12,
+          "max": 3644.27,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ3-hu",
+          "median": 885.23,
+          "min": 712.97,
+          "max": 3957.05,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ3-en",
+          "median": 1075.46,
+          "min": 835.39,
+          "max": 2005.41,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ4-hu",
+          "median": 1047.16,
+          "min": 713.73,
+          "max": 1070.11,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ4-en",
+          "median": 983.58,
+          "min": 646,
+          "max": 1553.79,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ5-hu",
+          "median": 1083.76,
+          "min": 907.84,
+          "max": 1256.45,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ5-en",
+          "median": 888.89,
+          "min": 719.14,
+          "max": 2162.05,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P06-hu",
+          "median": 754.45,
+          "min": 643.85,
+          "max": 1678.83,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P06-en",
+          "median": 810.97,
+          "min": 755.1,
+          "max": 2021.12,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P07-hu",
+          "median": 775.71,
+          "min": 707.45,
+          "max": 1447.3,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P07-en",
+          "median": 816.56,
+          "min": 681.91,
+          "max": 932.55,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P08-hu",
+          "median": 931.58,
+          "min": 821.44,
+          "max": 1448.34,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P08-en",
+          "median": 916.19,
+          "min": 831.04,
+          "max": 1345,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P09-hu",
+          "median": 869.95,
+          "min": 768.7,
+          "max": 986.15,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P09-en",
+          "median": 779.69,
+          "min": 732.01,
+          "max": 1229.59,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P10-hu",
+          "median": 850.9,
+          "min": 769.53,
+          "max": 906,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P10-en",
+          "median": 911.29,
+          "min": 712.42,
+          "max": 1902.36,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P11-hu",
+          "median": 949.88,
+          "min": 751.67,
+          "max": 1785.38,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P11-en",
+          "median": 928.82,
+          "min": 801.11,
+          "max": 1134.56,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P12-hu",
+          "median": 925.87,
+          "min": 882.29,
+          "max": 2022.59,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P12-en",
+          "median": 853.48,
+          "min": 753.85,
+          "max": 1590.08,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P13-hu",
+          "median": 1003.97,
+          "min": 934.16,
+          "max": 3930.58,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P13-en",
+          "median": 1107.59,
+          "min": 666.38,
+          "max": 1146.97,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P14-hu",
+          "median": 1029.23,
+          "min": 957.65,
+          "max": 1559.43,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P14-en",
+          "median": 905.1,
+          "min": 680.08,
+          "max": 1133.77,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P15-hu",
+          "median": 944.36,
+          "min": 665.77,
+          "max": 1518.39,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P15-en",
+          "median": 855.64,
+          "min": 608.92,
+          "max": 1403.42,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P16-hu",
+          "median": 932.09,
+          "min": 875.41,
+          "max": 1347.78,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P16-en",
+          "median": 961.74,
+          "min": 755.12,
+          "max": 1519.15,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P17-hu",
+          "median": 926.28,
+          "min": 714.48,
+          "max": 1277.79,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P17-en",
+          "median": 730.64,
+          "min": 633.77,
+          "max": 3740.81,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P18-hu",
+          "median": 785.77,
+          "min": 657.68,
+          "max": 4126.91,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P18-en",
+          "median": 709.36,
+          "min": 601.3,
+          "max": 34118.22,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P19-hu",
+          "median": 1085.19,
+          "min": 912.6,
+          "max": 7587.22,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P19-en",
+          "median": 1018.83,
+          "min": 829.95,
+          "max": 3959.15,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P20-hu",
+          "median": 930.3,
+          "min": 733.49,
+          "max": 3341.86,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P20-en",
+          "median": 844.81,
+          "min": 746.77,
+          "max": 4122.59,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P21-hu",
+          "median": 1009.52,
+          "min": 688.38,
+          "max": 3370.37,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P21-en",
+          "median": 884.15,
+          "min": 712.34,
+          "max": 3534.63,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P22-hu",
+          "median": 892.73,
+          "min": 867.09,
+          "max": 2929.11,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P22-en",
+          "median": 888.76,
+          "min": 717.09,
+          "max": 2986.42,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P23-hu",
+          "median": 1018.56,
+          "min": 871.12,
+          "max": 2960.63,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P23-en",
+          "median": 771.14,
+          "min": 735.34,
+          "max": 5243.05,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P24-hu",
+          "median": 1041.27,
+          "min": 954.65,
+          "max": 5844.56,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P24-en",
+          "median": 848.56,
+          "min": 684.03,
+          "max": 4126.62,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P25-hu",
+          "median": 962.25,
+          "min": 909.13,
+          "max": 4979.84,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P25-en",
+          "median": 870.99,
+          "min": 667.1,
+          "max": 3619.56,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P26-hu",
+          "median": 1080.56,
+          "min": 889.15,
+          "max": 4603.25,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P26-en",
+          "median": 987.91,
+          "min": 740.31,
+          "max": 3545.42,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P27-hu",
+          "median": 894.25,
+          "min": 692.93,
+          "max": 3601.92,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P27-en",
+          "median": 771.38,
+          "min": 637.77,
+          "max": 3643.85,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P28-hu",
+          "median": 920.17,
+          "min": 725.24,
+          "max": 4676.32,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P28-en",
+          "median": 741.88,
+          "min": 719.64,
+          "max": 4072.8,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P29-hu",
+          "median": 1155.81,
+          "min": 753.51,
+          "max": 4359.23,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P29-en",
+          "median": 776,
+          "min": 768.79,
+          "max": 4187.9,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P30-hu",
+          "median": 1125.5,
+          "min": 901.88,
+          "max": 3988.55,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P30-en",
+          "median": 828.23,
+          "min": 688.96,
+          "max": 2707.28,
+          "calls": 5,
+          "failures": 0
+        }
+      ],
+      "cold": [
+        {
+          "query": "SQ1-hu",
+          "ms": 1286.780889999999,
+          "ok": true
+        }
+      ],
+      "calls": 301,
+      "failures": 0
+    },
+    {
+      "arm": "semantic-512-qwen3_4b-dense-rerank512",
+      "distribution": {
+        "n": 60,
+        "median": 905.85,
+        "q1": 822.04,
+        "q3": 971.93,
+        "iqr": 149.89,
+        "p95": 1098.94,
+        "min": 712.29,
+        "max": 1510.53
+      },
+      "perQuery": [
+        {
+          "query": "SQ1-hu",
+          "median": 897.34,
+          "min": 663.06,
+          "max": 2524.91,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ1-en",
+          "median": 1077.68,
+          "min": 810.95,
+          "max": 3110.65,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ2-hu",
+          "median": 935.29,
+          "min": 733.18,
+          "max": 2540.69,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ2-en",
+          "median": 770.19,
+          "min": 678.91,
+          "max": 2517.78,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ3-hu",
+          "median": 930.1,
+          "min": 839.8,
+          "max": 1018.57,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ3-en",
+          "median": 942.56,
+          "min": 859.19,
+          "max": 1514.65,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ4-hu",
+          "median": 995.24,
+          "min": 792.93,
+          "max": 2733.47,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ4-en",
+          "median": 927.7,
+          "min": 849.4,
+          "max": 1292.25,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ5-hu",
+          "median": 883.91,
+          "min": 850.41,
+          "max": 1256.57,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "SQ5-en",
+          "median": 1107.86,
+          "min": 905.57,
+          "max": 4642.51,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P06-hu",
+          "median": 838.46,
+          "min": 683.34,
+          "max": 1003.81,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P06-en",
+          "median": 1510.53,
+          "min": 846.1,
+          "max": 3791.6,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P07-hu",
+          "median": 826.49,
+          "min": 824.52,
+          "max": 850.18,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P07-en",
+          "median": 774.82,
+          "min": 735.58,
+          "max": 1754.67,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P08-hu",
+          "median": 893.87,
+          "min": 681.13,
+          "max": 1109.6,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P08-en",
+          "median": 976.48,
+          "min": 876.16,
+          "max": 2359.8,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P09-hu",
+          "median": 904.07,
+          "min": 618.68,
+          "max": 2539.85,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P09-en",
+          "median": 786.18,
+          "min": 748.01,
+          "max": 931.37,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P10-hu",
+          "median": 946.98,
+          "min": 700.14,
+          "max": 1092.78,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P10-en",
+          "median": 922.54,
+          "min": 850.13,
+          "max": 2336.8,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P11-hu",
+          "median": 732.97,
+          "min": 680.99,
+          "max": 1433.8,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P11-en",
+          "median": 787.46,
+          "min": 642.92,
+          "max": 921.47,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P12-hu",
+          "median": 921.63,
+          "min": 838.63,
+          "max": 972.77,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P12-en",
+          "median": 808.69,
+          "min": 757.11,
+          "max": 900.09,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P13-hu",
+          "median": 967.23,
+          "min": 812.53,
+          "max": 1060.79,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P13-en",
+          "median": 1007.64,
+          "min": 725.56,
+          "max": 1480.33,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P14-hu",
+          "median": 920.27,
+          "min": 845.06,
+          "max": 1221.93,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P14-en",
+          "median": 914.86,
+          "min": 874.63,
+          "max": 1373.26,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P15-hu",
+          "median": 983.81,
+          "min": 672.5,
+          "max": 1034.07,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P15-en",
+          "median": 882.63,
+          "min": 660.02,
+          "max": 990.32,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P16-hu",
+          "median": 1204.88,
+          "min": 970.37,
+          "max": 1695.36,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P16-en",
+          "median": 766.14,
+          "min": 651.48,
+          "max": 1369.87,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P17-hu",
+          "median": 972.06,
+          "min": 920.59,
+          "max": 1262.14,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P17-en",
+          "median": 741.15,
+          "min": 713.14,
+          "max": 2631.47,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P18-hu",
+          "median": 836,
+          "min": 747.22,
+          "max": 4912.33,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P18-en",
+          "median": 743.33,
+          "min": 642.85,
+          "max": 5919.64,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P19-hu",
+          "median": 888.22,
+          "min": 827.45,
+          "max": 4718.19,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P19-en",
+          "median": 1007.28,
+          "min": 953.45,
+          "max": 3900.13,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P20-hu",
+          "median": 871.28,
+          "min": 662.97,
+          "max": 3590.05,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P20-en",
+          "median": 777.53,
+          "min": 647.23,
+          "max": 3674.04,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P21-hu",
+          "median": 967.97,
+          "min": 636.09,
+          "max": 3482.67,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P21-en",
+          "median": 971.89,
+          "min": 887.12,
+          "max": 4339.85,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P22-hu",
+          "median": 712.29,
+          "min": 627.45,
+          "max": 3492.28,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P22-en",
+          "median": 753.73,
+          "min": 669.07,
+          "max": 2975.61,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P23-hu",
+          "median": 984.32,
+          "min": 868.22,
+          "max": 4242.86,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P23-en",
+          "median": 1076.46,
+          "min": 597.93,
+          "max": 4823.37,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P24-hu",
+          "median": 1089.68,
+          "min": 764.5,
+          "max": 4475.82,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P24-en",
+          "median": 928.5,
+          "min": 681.8,
+          "max": 4322.62,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P25-hu",
+          "median": 882.92,
+          "min": 845.44,
+          "max": 4311.21,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P25-en",
+          "median": 1075.36,
+          "min": 723.2,
+          "max": 3177.95,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P26-hu",
+          "median": 896.13,
+          "min": 826.56,
+          "max": 4862.07,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P26-en",
+          "median": 739.22,
+          "min": 631.82,
+          "max": 4791.56,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P27-hu",
+          "median": 891.57,
+          "min": 871.28,
+          "max": 7574.92,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P27-en",
+          "median": 749.58,
+          "min": 654.95,
+          "max": 3942.86,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P28-hu",
+          "median": 1098.47,
+          "min": 767.33,
+          "max": 3854.66,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P28-en",
+          "median": 841.79,
+          "min": 607.35,
+          "max": 4231.44,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P29-hu",
+          "median": 944.52,
+          "min": 807.27,
+          "max": 4643.18,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P29-en",
+          "median": 902.4,
+          "min": 807.12,
+          "max": 3358.09,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P30-hu",
+          "median": 907.62,
+          "min": 754.5,
+          "max": 4336.81,
+          "calls": 5,
+          "failures": 0
+        },
+        {
+          "query": "P30-en",
+          "median": 789.27,
+          "min": 664.01,
+          "max": 2261.77,
+          "calls": 5,
+          "failures": 0
+        }
+      ],
+      "cold": [
+        {
+          "query": "SQ1-hu",
+          "ms": 1233.9859930000002,
+          "ok": true
+        }
+      ],
+      "calls": 301,
+      "failures": 0
+    }
+  ]
+}

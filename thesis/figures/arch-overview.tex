@@ -1,0 +1,49 @@
+% Components of the assistant (Figure fig:arch-overview, Chapter 6).
+\begin{tikzpicture}[
+    every node/.style={font=\thesisfigfont},
+    comp/.style={thesisbox, text width=1.9cm},
+    ext/.style={thesisext},
+    store/.style={thesisstore, text width=1.75cm}]
+  % External systems (top row)
+  \node[ext, text width=3.2cm] (uni) at (1.3,5.0) {University websites\\(allow-listed hosts)};
+  \node[ext, text width=3.6cm] (gw) at (6.9,5.0) {Hosted model gateway\\(OpenRouter):\\embeddings, reranking,\\generation, OCR};
+  \node[ext, text width=2.9cm] (nweb) at (12.1,5.0) {Neptun student web\\(JSON endpoints)};
+  % Server: worker and storage
+  \node[comp, text width=2.9cm] (wrk) at (1.3,2.7) {Ingestion worker\\fetch, parse, chunk,\\embed, index};
+  \node[store, text width=2.05cm] (pg) at (0.25,0) {\strut PostgreSQL\\\strut 17 with\\\strut pgvector};
+  \node[store, text width=2.05cm] (vol) at (2.6,0) {\strut Data volume:\\\strut files and\\\strut \textcolor{black!50}{BM25 index}};
+  \node[thesislabel, anchor=north] (stlab) at ($(pg.south)!0.5!(vol.south)+(0,-0.05)$) {Storage};
+  % Web application modules
+  \node[comp] (ret) at (5.3,2.7) {Retrieval\\module};
+  \node[comp] (gen) at (8.4,2.7) {Generation\\module};
+  \node[comp, text width=2.6cm] (nep) at (12.1,2.7) {Neptun module\\(read-only tools)};
+  \node[comp, text width=2.4cm] (rh) at (8.4,0.2) {Pages and\\route handlers};
+  \node[thesislabel, anchor=east, align=right] (walab) at (13.35,0.2) {Web application\\(Next.js)};
+  \node[thesisbox] (rp) at (8.4,-1.5) {Reverse proxy (TLS)};
+  \node[thesislabel, anchor=west] (srvlab) at (-0.75,-2.0) {Single server};
+  % Browser outside the server
+  \node[ext, text width=5.9cm] (br) at (8.4,-4.5) {Browser: chat with cited sources,\\profile with Neptun link, administrator's area};
+  % Groups
+  \begin{scope}[on background layer]
+    \node[thesisgroup, fit=(wrk)(pg)(vol)(stlab)(ret)(gen)(nep)(rh)(walab)(rp)(srvlab),
+      inner sep=7.5pt] (srv) {};
+    \node[thesisgroup, fill=gray!16, fit=(pg)(vol)(stlab)] (stg) {};
+    \node[thesisgroup, fill=gray!16, fit=(ret)(gen)(nep)(rh)(walab)] (app) {};
+  \end{scope}
+  % Connections
+  \draw[thesisarrow] (br) -- node[left, pos=0.2] {HTTPS, server-sent events} (rp);
+  \draw[thesisarrow] (rp) -- (rh);
+  \draw[thesisarrow] (rh) -- (gen);
+  \draw[thesisarrow] (rh) -- (ret);
+  \draw[thesisarrow] (rh) -- (nep);
+  \draw[thesisarrow] (rh.west) -- node[above] {sources, jobs} (stg.east |- rh.west);
+  \draw[thesisarrow] (ret) -- (gen);
+  \draw[thesisarrow] (gen) -- node[above] {tools} (nep);
+  \draw[thesisarrow] (ret.west) -| ([xshift=-3mm]stg.north east);
+  \draw[thesisarrow] (wrk) -- (wrk |- stg.north);
+  \draw[thesisarrow] (wrk) -- (uni);
+  \draw[thesisarrow] (wrk.north east) -- (gw.west);
+  \draw[thesisarrow] (ret.north) -- (gw.south -| ret.north);
+  \draw[thesisarrow] (gen.north) -- (gw.south -| gen.north);
+  \draw[thesisarrow] (nep) -- (nweb);
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+\chapter{Analysis of the Implementation, Applicability and Further Development}\label{ch:conclusions}
+
+\section{Analysis of the Implementation Against the Objectives}\label{sec:concl-objectives}
+
+The six objectives of Section~\ref{sec:intro-aims}, the six required contents of the agreed description, were all addressed (Table~\ref{tab:concl-objectives}).
+
+\begin{table}[!htbp]
+\centering
+\caption{The objectives of the thesis and where they are met}\label{tab:concl-objectives}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Objective & Where & Outcome \\
+\midrule
+O1 Literature review & Chapter~\ref{ch:literature} & 87 included studies, appraised and synthesised per topic \\
+O2 Requirements & Chapters~\ref{ch:requirements} and~\ref{ch:specification} & 9 use cases, 16 functional and 12 non-functional requirements with their acceptance criteria \\
+O3 Architecture & Chapter~\ref{ch:architecture} & Ingestion, PostgreSQL with pgvector and BM25, retrieval with an evidence gate, generation and six read-only Neptun tools \\
+O4 Implementation & Chapter~\ref{ch:implementation} & Web application and worker at a public address on one server, with 1,197 automated tests \\
+O5 Testing and comparison & Chapters~\ref{ch:testing} and~\ref{ch:results} & 22 of the 27 traced requirements covered by tests and 3 measured and met, RQ1 to RQ3 answered, all eight acceptance tasks passed \\
+O6 Recommendations & Section~\ref{sec:concl-future} & Evaluation, deployment and further development \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The implementation shows where the effort paid. Reading the curriculum rows as records with their column names raised the MRR@10 of the reranked semantic chunks from 0.819 to 0.853. The reranker gate replaced a cosine gate that refused every English question, and translating English questions raised the common base from 0.600 to 0.692. Class times are published only in Neptun, so the Neptun timetable tool answers timetable questions (task T6). What was not reached is also clear: the gate still refuses answerable questions, deadlines remain the weakest kind, NFR8 and NFR9 were checked only in part, and several users at once were not measured.
+
+\section{Assessment of Applicability, Deployment and Limitations}\label{sec:concl-applicability}
+
+The assistant serves one programme of one faculty, from the public documents of the Computer Science Engineering BSc programme in Hungarian and English. Through the Neptun prototype, a linked account also receives answers from its own Neptun record, which is only read. Running it needs one CPU-only server, here with 4 virtual CPUs and 8\,GB, and hosted models under the routing rules of Section~\ref{sec:arch-overview}.
+
+The answers were checked in one run of the question set, against reference answers that the author wrote. The gate refuses about one answerable question in five, and for about half of these the answer was in the context, so a student meets a refusal that names the closest sources more often than a wrong answer. Availability depends on the upstream pools and a prepaid balance (Section~\ref{sec:arch-worklog}). Neptun has no interface for third-party applications, so the adapter sends the requests of the official student web in the student's own session and reads only what the student sees there (Appendix~\ref{app:interfaces}). Use for other students needs the agreement of the university and the Neptun operator.
+
+A faculty that adopts the assistant takes on two tasks beside the server. An administrator keeps the source registry, whose fetcher re-indexes a source when it changes. When programmes or documents are added, the benchmark is extended and the search run again with the evaluation command, because several winners of this search lead by margins within the uncertainty of 30 pairs and need not lead on another corpus.
+
+At the listed price of the first generator endpoint, generation is estimated at about USD 0.0005 for a document answer and 0.001 for a personal answer, and reranking adds about USD 0.0008 a question, the mean charged. A thousand questions a day would thus cost about USD 2 in model calls.
+
+\section{Recommendations for Future Development and Deployment}\label{sec:concl-future}
+
+For the evaluation, the benchmark should grow with new questions written by several people. Deadlines are the weakest kind, at a Recall@budget of 0.750, and 5 of the 12 answerable questions that the gate refuses lack their answer in the context, so better retrieval would lower the refusals without loosening the threshold. Hybrid retrieval could be tried again with weighted fusion or with BM25 run on the translated question, neither of which this thesis measured. More tuning of the gate itself, on more refusal questions or with a threshold per question language, could improve it further. The acceptance test should be repeated by a group of students, first on the document tasks and, once the agreement exists, on their own Neptun records. The answer check should be repeated with a second grader, and the login limit should use a sliding window.
+
+For deployment, the containers should be measured with several students at once, since NFR9 was measured with one user at a time. Monitoring of the upstream pools, the prepaid balance and the answer times would reveal an outage before a student meets it. Before other students use the assistant, a data protection impact assessment is needed (Section~\ref{sec:req-privacy}). The Neptun part, built for testing and prototyping, belongs in a larger integration agreed with the university and the Neptun operator, preferably through an official interface. A local model server, set in the configuration of the adapters, would keep every question inside the university.
+
+For further development, the profile can link other sources of the student's own data beside Neptun, first Moodle, so that answers draw on the student's own courses. The public read-only interface can return a larger context, so that a student's own AI assistant can answer directly from the same official sources. Through the source registry the corpus can grow to the other programmes of the faculty, with the fetcher keeping each source current.
+
+\section{Conclusions}\label{sec:concl-remarks}
+
+The thesis designed, implemented and deployed a retrieval-augmented assistant that answers from the faculty's official documents in Hungarian and English. It cites its sources, refuses questions that the documents do not support and, with the student's consent, reads the student's own Neptun record through read-only tools.
+
+The search named a winner for each factor by its highest mean: semantic chunks, Qwen3-Embedding-4B, and dense retrieval with reranking. The semantic chunks were distinguished only from the 384-token windows, Qwen3-Embedding-4B on Recall@budget and the language strata rather than on its primary metric, and reranking led mainly on MRR@10, where it is distinguished from dense retrieval without it. BM25 could not cross languages, and hybrid retrieval did not outperform dense retrieval. The three winners together form the overall winner and production configuration, with a Recall@budget of 0.900 over the 60 answerable questions, and its gate on the reranker score is right on 70 of the 80 questions, against 48 for a cosine gate. Retrieval and answer times meet their limits, and all eight acceptance tasks passed. Such an assistant can thus run on one CPU-only server for an estimated USD 0.002 or less an answer. It answered 48 of the 60 answerable questions correctly and one wrongly, where the same model without retrieval answered none fully, while its behaviour under many users remains to be shown.

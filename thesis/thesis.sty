@@ -1,0 +1,1192 @@
+%% thesis.sty: formatting for a BSc thesis at Obuda University,
+%% John von Neumann Faculty of Informatics (NIK Thesis Guide 2025/2026).
+%%
+%% Engine: pdflatex only (MiKTeX and TeX Live / Overleaf), biber backend.
+%% All formatting lives here; main.tex only assembles the document.
+%%
+%% Package options:
+%%   final:    hide every \tbw marker (same as \finalversiontrue in the
+%%             preamble of main.tex).  In final mode a missing signed
+%%             scan (\signedpage) is an ERROR, because the submitted PDF must
+%%             not contain an unsigned worksheet, declaration or consultation
+%%             log (guide, Section 2.4).  Hiding the markers does not mean the
+%%             chapters are written: a clean final build proves nothing about
+%%             completeness.
+%%   draft:    show the markers (default); a missing scan only warns
+%%   allowunsigned: downgrade the final-mode error to a warning (same as
+%%             \allowunsignedtrue): for preview builds of the final text
+%%             before the scans exist, e.g.
+%%             \PassOptionsToPackage{final,allowunsigned}{thesis}
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis}[2026/09/15 v1.0 Obuda University NIK thesis formatting]
+
+% ---------------------------------------------------------------------------
+%  Draft / final switch
+% ---------------------------------------------------------------------------
+\newif\iffinalversion      % \finalversiontrue  -> \tbw prints nothing
+\newif\ifthesisdraft       % convenience alias: the negation of \iffinalversion
+\finalversionfalse
+\thesisdrafttrue
+\DeclareOption{final}{\finalversiontrue}
+\DeclareOption{draft}{\finalversionfalse}
+% allowunsigned: a missing signed scan is tolerated (warning) even in final
+% mode; the switch may also be created before the package is loaded.
+\ifdefined\ifallowunsigned\else\newif\ifallowunsigned\fi
+\DeclareOption{allowunsigned}{\allowunsignedtrue}
+\DeclareOption*{\PackageWarning{thesis}{Unknown option `\CurrentOption' ignored}}
+\ProcessOptions\relax
+\AtBeginDocument{\iffinalversion\thesisdraftfalse\else\thesisdrafttrue\fi}
+
+% ---------------------------------------------------------------------------
+%  Student / thesis metadata (override with \renewcommand in main.tex)
+% ---------------------------------------------------------------------------
+\newcommand{\thesisUniversity}{\'Obuda University}
+\newcommand{\thesisFaculty}{John von Neumann Faculty of Informatics}
+% (accents in braces: the forms set this name letter by letter, \formnokern)
+\newcommand{\thesisFacultyHU}{Neumann J{\'a}nos Informatikai Kar}
+\newcommand{\thesisInstitute}{Institute for Cyber-physical Systems}
+\newcommand{\thesisTitleEN}{Design and Implementation of a RAG-Based Intelligent University Assistant System}
+\newcommand{\thesisTitleHU}{RAG-alap\'u intelligens egyetemi asszisztens rendszer tervez\'ese \'es megval\'os\'it\'asa}
+\newcommand{\thesisAuthor}{Idrissa Maiga}
+\newcommand{\thesisRegNo}{withheld}
+\newcommand{\thesisNeptun}{withheld}
+% Educational ID number (oktatasi azonosito, the 11-digit number shown in
+% Neptun under personal data).  Required on the consultation log (Appendix 8
+% of the guide).  Should the value ever be reset to the placeholder text,
+% the consultation log warns at every build.
+\newcommand{\thesisEducationalID}{withheld}
+\newcommand{\thesisEducationalIDplaceholder}{to be filled in}
+% Programme name exactly as registered in Neptun (no language qualifier).
+\newcommand{\thesisProgram}{Computer Science Engineering BSc}
+\newcommand{\thesisSpecialization}{Cloud Service Technologies and IT Security}
+\newcommand{\thesisSupervisor}{Dr.\ Marosi Attila Csaba}
+% The agreed thesis description (worksheet) prints the supervisor's name in
+% Western order: the source document Thesis_Description_IdrissaMaiga_2026.docx
+% (project root) reads "Internal supervisor  Dr. Attila Csaba Marosi"
+% (verified with python-docx on 15 Sept 2026).  The worksheet page is a
+% verbatim reproduction of that agreed document, so it deliberately keeps that
+% spelling; every other page uses \thesisSupervisor (Hungarian name order, as
+% given in the registration data).  In the final PDF the signed scan replaces
+% the typeset page anyway (\signedpage in main.tex).
+\newcommand{\thesisSupervisorWorksheet}{Dr.\ Attila Csaba Marosi}
+% No external supervisor: the consultation log prints its dotted blanks
+% and the worksheet leaves the field empty, as the description does.
+\newcommand{\thesisExternalSupervisor}{}
+\newcommand{\thesisExternalWorkplace}{}
+\newcommand{\thesisHeadOfInstitute}{Rita Dominika Fleiner, PhD, habil}
+\newcommand{\thesisDeadline}{15 December 2026}
+\newcommand{\thesisValidUntil}{15 December 2028}
+% Subjects of the final exam: entered on the worksheet by the faculty's degree
+% group, so the typeset worksheet leaves the field blank; kept here for
+% reference only.
+\newcommand{\thesisFinalExamSubjects}{Modern Computer Architectures, Cloud Service Technologies and IT Security}
+\newcommand{\thesisPlace}{Budapest}
+\newcommand{\thesisYear}{2026}
+\newcommand{\thesisKeywords}{Retrieval-Augmented Generation, large language models, embedding models, vector databases, university assistant, Neptun}
+
+% ---------------------------------------------------------------------------
+%  Encoding, languages, fonts
+% ---------------------------------------------------------------------------
+\RequirePackage{etoolbox}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+% Recent magyar.ldf versions use \IfPackageLoadedT (LaTeX kernel 2022-06+);
+% provide fallbacks so the sources also compile with an older kernel.
+\ifdefined\IfPackageLoadedTF\else
+  \newcommand\IfPackageLoadedTF[3]{\@ifpackageloaded{#1}{#2}{#3}}
+\fi
+\ifdefined\IfPackageLoadedT\else
+  \newcommand\IfPackageLoadedT[2]{\@ifpackageloaded{#1}{#2}{}}
+\fi
+\ifdefined\IfPackageLoadedF\else
+  \newcommand\IfPackageLoadedF[2]{\@ifpackageloaded{#1}{}{#2}}
+\fi
+% Hungarian only for hyphenation/captions inside \begin{hungarian}.
+% defaults=hu-min is magyar.ldf's Hungarian typographic profile: it starts
+% from defaults=safest and switches the Hungarian conventions back on (it is
+% not a "minimal side effects" profile: defaults=safest would be that, but
+% it also removes the \begin{hungarian} environment this thesis uses).  Three
+% of the features it enables are global: hu-min redefines \paragraph,
+% \subparagraph and the description labels to end with a Hungarian run-in
+% punctuation (postpara=diamond, postsubpara=star, postdescription=dot).
+% Those redefinitions apply to the English body as well and make titlesec
+% report \paragraph and \subparagraph as "non standard sectioning commands",
+% so they are switched back off; the hyphenation, captions and date format
+% that \begin{hungarian} needs are unaffected.
+\PassOptionsToPackage{defaults=hu-min,postpara=unchanged,postsubpara=unchanged,%
+  postdescription=unchanged}{magyar.ldf}
+\RequirePackage[magyar,english]{babel}
+\RequirePackage[autostyle=true]{csquotes}
+% Hyphenation exceptions: the US English patterns do not hyphenate
+% "preprint"; proper names and product names are never hyphenated (an entry
+% without hyphens forbids every break inside the word; extend the list when
+% a bad break appears).  The labels of cross-references ("Section",
+% "Chapter", "Figure", ...) are never separated from their number by a
+% hyphen.
+\babelhyphenation[english]{pre-print pre-prints PostgreSQL pgvector Neptun
+  Hungarian Hungary Budapest
+  Section Sections Chapter Chapters Figure Figures Table Tables Listing
+  Listings Equation Equations Appendix Appendices}
+\babelhyphenation[magyar]{ques-tion}
+\RequirePackage{amsmath}            % must precede newtxmath
+\RequirePackage{lmodern}            % Latin Modern typewriter for code (Type 1, no bitmaps)
+% Body font: the guide asks for Times New Roman 12 pt.  pdflatex cannot
+% embed the Microsoft font itself; newtxtext provides TeX Gyre Termes, the
+% free Times clone with the same design, metrics and character widths, so
+% that the page looks and measures like the Word template (a PDF font
+% inventory shows "TeXGyreTermesX", not "TimesNewRoman").  Documented
+% layout decision; switching to the real Times New Roman would require
+% XeLaTeX/LuaLaTeX with fontspec and a Windows font licence on the build
+% machine.
+\RequirePackage{newtxtext}          % Times-compatible text font (Times New Roman equivalent)
+\RequirePackage{newtxmath}          % matching math font
+\RequirePackage{microtype}
+% No character protrusion for the typewriter font: microtype's generic
+% settings (made for proportional fonts) let a "." or ":" at the end of a
+% URL line hang 1--1.5 mm into the right margin.
+\UseMicrotypeSet[protrusion]{alltext-nott}
+\RequirePackage{xcolor}
+
+% ---------------------------------------------------------------------------
+%  Page geometry: A4, top 40 mm, bottom 25 mm, binding (left) 35 mm, outer 25 mm.
+%  Page number top-centred, header block starting 20 mm from the top edge:
+%      top (40 mm) = 20 mm + headheight + headsep
+%  geometry measures the bottom margin to the BASELINE of the last line, so
+%  the descenders of that line would reach about 1 mm into a 25 mm margin;
+%  Word (from which the guide's values come) measures it to the bottom of
+%  the line box.  The text block is therefore ended 26 mm above the page
+%  edge, which keeps every printed glyph at least 25 mm from the edge (one
+%  millimetre of text height, no full line, is lost).
+% ---------------------------------------------------------------------------
+\newlength{\thesis@headheight}
+\newlength{\thesis@headsep}
+\setlength{\thesis@headheight}{14.5pt}
+\setlength{\thesis@headsep}{\dimexpr 20mm - \thesis@headheight\relax}
+\RequirePackage{geometry}
+\geometry{
+  a4paper,
+  top=40mm, bottom=26mm, left=35mm, right=25mm,
+  headheight=\thesis@headheight,
+  headsep=\thesis@headsep,
+  footskip=10mm,                 % no footer is printed; keeps fancyhdr quiet
+  marginparwidth=15mm, marginparsep=3mm,
+}
+
+% ---------------------------------------------------------------------------
+%  Line spacing 1.5.  setspace's \onehalfspacing sets the baseline distance
+%  to 1.5 x the 12 pt type size (stretch factor 1.241 x 14.5 pt = 18 pt),
+%  the classic typographic reading of "1.5 line spacing".  Word's "1.5
+%  lines" is 1.5 x its single line for Times New Roman (1.15 em), about
+%  20.7 pt, i.e. the Word template is set about 13 % looser.  Documented
+%  layout decision: the guide names no point value, both readings are
+%  called 1.5 line spacing, and the looser value would add roughly 15 % to
+%  the numbered pages (the 80-page ceiling of the guide).  To match Word
+%  exactly, replace \onehalfspacing by \setstretch{1.43}.
+% ---------------------------------------------------------------------------
+\RequirePackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% \raggedbottom: with floats, headings that must not be separated from their
+% first lines, and the club/widow penalties, \flushbottom would stretch the
+% paragraph glue visibly on pages that carry a float; a page that ends a
+% line early is the lesser evil.
+\raggedbottom
+
+% ---------------------------------------------------------------------------
+%  Headers: page number top centre only, no rules, no footer
+% ---------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+% The guide puts the number "in the middle of the page". The header is centred on
+% the text block, whose centre lies (35 mm - 25 mm)/2 = 5 mm right of the page
+% centre, so the number is moved 5 mm to the left (a 10 mm kern inside the
+% centred material shifts its centre by half of that).
+\newcommand{\thesis@pagenumber}{\normalfont\normalsize\hspace*{-10mm}\thepage}
+\fancypagestyle{thesis}{%
+  \fancyhf{}%
+  \fancyhead[C]{\thesis@pagenumber}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% Chapter opening pages (\chapter, \tableofcontents, bibliography) use "plain":
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[C]{\thesis@pagenumber}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{thesis}
+
+% Front matter: unnumbered pages (pagestyle empty), counted in roman so that
+% hyperref's page anchors stay unique.  The visible numbering starts at 1 on
+% the table of contents page (guide, Appendix 3: "page numbering starts here").
+\newcommand{\frontmatterpages}{\clearpage\pagenumbering{roman}\pagestyle{empty}}
+\newcommand{\mainmatterpages}{\clearpage\pagenumbering{arabic}\pagestyle{thesis}}
+
+% ---------------------------------------------------------------------------
+%  Headings (titlesec)
+%    chapter:   Arabic number, 14 pt capitals, centred at the top of a new page
+%    sections:  numbered to depth 3 (e.g. 3.2.1), 12 pt bold, left aligned
+% ---------------------------------------------------------------------------
+\RequirePackage{titlesec}
+\newcommand{\thesisheadingfont}{\normalfont\fontsize{14}{17}\selectfont\bfseries}
+\newcommand{\thesissectionfont}{\normalfont\fontsize{12}{14.5}\selectfont\bfseries}
+\setcounter{secnumdepth}{2}
+% The contents list shows chapters and sections, the two levels of the
+% guide's own contents list; subsections and sub-subsections appear in the
+% PDF bookmarks only (bookmarksdepth below).
+\setcounter{tocdepth}{1}
+
+\titleformat{\chapter}[block]
+  {\thesisheadingfont\centering}{\thechapter.}{0.5em}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\thesisheadingfont\centering}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{28pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{28pt}
+% titlesec starts a chapter page with \vspace*{<before>}, whose zero-height
+% rule keeps the \topskip/\parskip/interline glue, pushing the title ~10 mm
+% below the top of the text block.  A plain \vskip is discarded at the page
+% top, so the title really sits at the top of the page.  (If a future
+% titlesec version changes the code the patch is skipped with a warning.)
+\patchcmd{\ttl@mkchap@i}{\vspace*{\@tempskipa}}{\vskip\@tempskipa}
+  {}{\PackageWarning{thesis}{Could not patch titlesec chapter spacing}}
+
+% hyperref's anchor (set by titlesec in vertical mode) can stay at the foot
+% of the previous page when the heading moves to a new page; a second anchor
+% inside the heading itself keeps bookmarks, contents links and \ref links on
+% the heading's page.
+\newcommand{\thesis@headinganchor}[1]{%
+  \ifdefined\Hy@MakeCurrentHrefAuto
+    \Hy@MakeCurrentHrefAuto{#1*}%
+    \Hy@raisedlink{\hyper@anchorstart{\@currentHref}\hyper@anchorend}%
+  \fi}
+\titleformat{\section}
+  {\thesissectionfont\raggedright}{\thesection}{1em}{\thesis@headinganchor{section}}
+\titleformat{\subsection}
+  {\thesissectionfont\raggedright}{\thesubsection}{1em}{\thesis@headinganchor{subsection}}
+\titleformat{\subsubsection}
+  {\thesissectionfont\raggedright}{\thesubsubsection}{1em}{\thesis@headinganchor{subsubsection}}
+% Moderate before-skips: a section heading directly followed by a subsection
+% heading and two body lines must fit in about 36 mm, otherwise the whole
+% block is carried to the next page and the current page ends early.
+\titlespacing*{\section}{0pt}{2.4ex plus 1ex minus .3ex}{1.1ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .8ex minus .3ex}{.9ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{2ex plus .8ex minus .2ex}{.8ex plus .2ex}
+
+% Appendices: "APPENDIX A" on its own line above the title
+\apptocmd{\appendix}{%
+  \titleformat{\chapter}[display]
+    {\thesisheadingfont\centering}
+    {\MakeUppercase{\appendixname}~\thechapter}{1ex}{\MakeUppercase}%
+  \addtocontents{toc}{%
+    \protect\renewcommand{\protect\cftchappresnum}{\appendixname~}%
+    \protect\renewcommand{\protect\cftchapaftersnum}{}%
+    \protect\setlength{\protect\cftchapnumwidth}{6.5em}}%
+}{}{\PackageWarning{thesis}{Could not patch \string\appendix}}
+
+% Unnumbered chapter that still appears in the TOC (summaries, abbreviations)
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}}
+
+% Chapter-like title for front-matter pages (no number, not in the TOC).
+% titlesec starts every chapter title with a strut taller than \topskip;
+% the same strut here puts these titles on the chapter titles' baseline.
+\newcommand{\frontmattertitle}[1]{%
+  \begingroup
+    \centering\thesisheadingfont\strut\MakeUppercase{#1}\par
+  \endgroup
+  \vspace{20pt}}
+
+% ---------------------------------------------------------------------------
+%  Table of contents (tocloft, "titles" keeps the class's \tableofcontents)
+% ---------------------------------------------------------------------------
+\RequirePackage[titles]{tocloft}
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{2em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapfont}{\normalfont\bfseries}
+\renewcommand{\cftchappagefont}{\normalfont\bfseries}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\addto\captionsenglish{\renewcommand{\contentsname}{Table of Contents}}
+% The contents list is set in the body size (12 pt) and at the body's 1.5
+% line spacing: the guide sets the spacing for the whole document (Section
+% 2.3), not only for the running text.
+\let\thesis@tableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{%
+  \begingroup\thesis@tableofcontents\endgroup}
+
+% ---------------------------------------------------------------------------
+%  Floats, captions, tables, lists, graphics
+% ---------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{figures/}{../figures/}}
+\RequirePackage[font=normalsize,labelfont=bf,labelsep=colon,justification=centering,skip=6pt]{caption}
+% Tables and figures are set single-spaced; captions are in the body size
+% (12 pt); the 1.5 line spacing applies to the running text.  Table cells are
+% set in \small (10.95 pt, never smaller) with 4 pt column padding: the
+% guide's 12 pt rule concerns the body text, and at 12 pt the wide comparison
+% tables (five to nine columns) no longer fit the 150 mm text width.
+% The hooks run in the environment group but before the float box is
+% opened, i.e. still inside the paragraph that a float written without a
+% preceding blank line belongs to.  \setstretch only changes the stretch
+% factor (the box is single-spaced), whereas setspace's \singlespacing also
+% emits a \vskip, which would end that paragraph in vertical mode with the
+% single spacing still active and leave the empty box that costs one extra
+% \baselineskip at the source position of every deferred float.
+\AtBeginEnvironment{table}{\setstretch{\setspace@singlespace}\setlength{\tabcolsep}{4pt}}
+\AtBeginEnvironment{figure}{\setstretch{\setspace@singlespace}}
+% Float placement: let large tables share a page with text instead of
+% being pushed onto float pages that leave the previous page half empty.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+% A float page is made only when the floats fill 90 % of it; a single
+% table of 85--90 % height is set at the top of a text page instead, with
+% a few lines of text below it, which keeps the text flowing.
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+% Float pages (unavoidable when a float is flushed at a chapter end) are
+% top-aligned instead of vertically centred, so no blank band appears above
+% the caption.
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+% A longtable is exactly \textwidth wide (its column widths are computed
+% from \textwidth in the chapter file), so the default \fill glue on both
+% sides places it on the margins like the tabularx floats; its caption is
+% set on the full text width as well (longtable's default is 4 in).
+% \LTleft/\LTright must keep their fill component: the caption package
+% builds the longtable caption in an \hbox to 0pt whose side glue is derived
+% from them, and rigid values would report an overfull box on every caption.
+\setlength{\LTcapwidth}{\textwidth}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{label=$\bullet$}   % bullets (math bullet: no TS1 font needed), not the dash that babel-hungarian installs
+\RequirePackage{multirow}
+\RequirePackage{float}
+% \FloatBarrier: for the rare place where a deferred table would otherwise
+% be printed after the closing summary of its chapter.
+\RequirePackage{placeins}
+% \tablenote{text}: note under a table that expands the abbreviations and
+% symbols used in its column headers (the guide asks for abbreviations to be
+% explained); same size as the table body, full text width, left aligned.
+\newcommand{\tablenote}[1]{%
+  \par\vspace{3pt}\noindent
+  \begin{minipage}{\textwidth}\small\raggedright #1\par\end{minipage}\par}
+\numberwithin{equation}{chapter}        % (3.2), restarts every chapter
+% figures and tables are already numbered per chapter by the report class
+
+% Diagrams are drawn with TikZ (pdflatex, no shell escape); the figure files
+% live in figures/ and are \input from the chapters.  Node lettering is
+% deliberately \footnotesize (10 pt): the NIK guide's 12 pt rule concerns
+% the running text, and a wide diagram set in \small (10.95 pt) no longer
+% fits the 150 mm text width.
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,calc,fit,backgrounds}
+\newcommand{\thesisfigfont}{\footnotesize}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Interval of a paired difference in the comparison tables: #1 lower bound,
+% #2 mean, #3 upper bound, on a scale from -0.35 to 0.10 with a line at
+% zero; empty arguments draw the zero line alone (the leader's row).
+\newcommand{\ciplot}[3]{\begin{tikzpicture}[x=30mm,baseline=-0.6ex]
+  \path (-0.35,0) (0.10,0);
+  \draw[gray] (0,-1.2ex) -- (0,1.8ex);
+  \ifx&#1&\else\draw[thick] (#1,0) -- (#3,0);\fill (#2,0) circle[radius=1.2pt];\fi
+\end{tikzpicture}}
+\tikzset{
+  thesisbox/.style={draw, rounded corners=2pt, align=center, font=\thesisfigfont,
+    minimum height=7mm, inner sep=3pt, fill=white},
+  % (TikZ sizes every line of a multi-line label by its own ascenders and
+  % descenders; where cylinders stand side by side, the label lines carry
+  % explicit \struts so that all cylinders are the same size)
+  thesisstore/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
+    align=center, font=\thesisfigfont, minimum height=9mm, inner sep=2.5pt, fill=white},
+  thesisext/.style={draw, dashed, rounded corners=2pt, align=center,
+    font=\thesisfigfont, minimum height=7mm, inner sep=3pt, fill=white},
+  thesisgroup/.style={draw, gray!60, rounded corners=3pt, inner sep=5pt,
+    fill=gray!6},
+  thesislabel/.style={font=\thesisfigfont\itshape, gray!80!black},
+  thesisarrow/.style={-{Latex[length=2mm]}, thick},
+  thesisdarrow/.style={-{Latex[length=2mm]}, thick, dashed},
+  % A part that is built but that the deployed configuration does not use
+  thesisunused/.style={draw=black!40, text=black!50, fill=black!7},
+  thesisunusedarrow/.style={-{Latex[length=2mm]}, thick, black!40},
+  % UML actor: stick figure (head, body, arms, legs) drawn into an invisible
+  % 6 x 10 mm node so that association lines end at its border; #1 is the
+  % actor name, placed below the figure (thesisactor), above it (thesisactor
+  % above, for actors whose association lines leave downwards) or to its
+  % left (thesisactor left, for an actor whose lines fan out to the right).
+  thesisactor figure/.style={inner sep=0pt, outer sep=1pt, minimum width=6mm,
+    minimum height=10mm, font=\thesisfigfont,
+    append after command={\pgfextra{%
+      \draw[thick] ([yshift=-1.4mm]\tikzlastnode.north) circle[radius=1.4mm]
+        ([yshift=-2.8mm]\tikzlastnode.north) -- ([yshift=-6.4mm]\tikzlastnode.north)
+        ([xshift=-2.6mm,yshift=-3.9mm]\tikzlastnode.north) -- ([xshift=2.6mm,yshift=-3.9mm]\tikzlastnode.north)
+        ([yshift=-6.4mm]\tikzlastnode.north) -- ([xshift=-2.2mm]\tikzlastnode.south)
+        ([yshift=-6.4mm]\tikzlastnode.north) -- ([xshift=2.2mm]\tikzlastnode.south);}}},
+  thesisactor/.style={thesisactor figure, label={[font=\thesisfigfont]below:{#1}}},
+  thesisactor above/.style={thesisactor figure, label={[font=\thesisfigfont]above:{#1}}},
+  thesisactor left/.style={thesisactor figure, label={[font=\thesisfigfont]left:{#1}}},
+  thesisusecase/.style={draw, ellipse, align=center, font=\thesisfigfont,
+    inner sep=0.5pt, minimum height=6mm},
+}
+
+% ---------------------------------------------------------------------------
+%  Source code listings (no shell escape needed)
+% ---------------------------------------------------------------------------
+\RequirePackage{listings}
+\definecolor{thesis@codebg}{gray}{0.96}
+\definecolor{thesis@coderule}{gray}{0.6}
+\definecolor{thesis@keyword}{rgb}{0.10,0.20,0.60}
+\definecolor{thesis@comment}{rgb}{0.20,0.45,0.20}
+\definecolor{thesis@string}{rgb}{0.55,0.15,0.15}
+\lstdefinestyle{thesiscode}{
+  basicstyle=\small\ttfamily\linespread{1}\selectfont,
+  keywordstyle=\bfseries\color{thesis@keyword},
+  commentstyle=\itshape\color{thesis@comment},
+  stringstyle=\color{thesis@string},
+  numbers=left, numberstyle=\footnotesize\color{gray}, numbersep=8pt, stepnumber=1,
+  frame=single, framerule=0.4pt, rulecolor=\color{thesis@coderule},
+  backgroundcolor=\color{thesis@codebg},
+  % breakatwhitespace=false: a listing line longer than the frame is broken
+  % wherever it has to be, not only at a space.  A long unspaced token (a URL,
+  % a base64 string, a deep JSON path) has no space to break at, so with
+  % breakatwhitespace=true it would run past the frame as an overfull box.
+  % The \hookrightarrow below marks every continuation line.
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  showstringspaces=false, tabsize=2, columns=fullflexible, keepspaces=true,
+  % upquote: backticks and straight quotes print as typed, not as curly quotes
+  upquote=true,
+  % xrightmargin = framesep + framerule, so that the frame and background end
+  % exactly at the right edge of the text block instead of 1.2 mm beyond it.
+  captionpos=b, xleftmargin=2em, framexleftmargin=1.5em,
+  xrightmargin=\dimexpr 3pt+0.4pt\relax,
+  aboveskip=8pt, belowskip=8pt,
+  extendedchars=true,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ö}{{\"o}}1 {ő}{{\H{o}}}1
+    {ú}{{\'u}}1 {ü}{{\"u}}1 {ű}{{\H{u}}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ö}{{\"O}}1 {Ő}{{\H{O}}}1
+    {Ú}{{\'U}}1 {Ü}{{\"U}}1 {Ű}{{\H{U}}}1,
+}
+\lstset{style=thesiscode}
+\renewcommand{\lstlistingname}{Listing}
+% listings numbers per chapter automatically (numberbychapter=true in report)
+
+% ---------------------------------------------------------------------------
+%  Bibliography (biblatex + biber) in the NIK format:
+%    Book:     Surname, I. N., Surname, I.: Title. Publisher, Year
+%    Journal:  Surname, I.: Title. Journal, Vol. N (issue), Year, pp. a-b.
+%              (a journal that numbers its articles instead of paginating
+%              them: "..., Year, Art. no. N." in the place of the pages)
+%    Internet: Author: Title, (URL), last accessed: Month D, YYYY.
+%    Preprint: Surname, I.: Title. arXiv:NNNN.NNNNN, Year, (URL),
+%              last accessed: Month D, YYYY.
+%  Numbered [n], sorted alphabetically by first author (nyt).
+%  Corporate authors (an organisation, a standards body, an authority or a
+%  project) go into the author field in double braces, e.g.
+%  author = {{European Data Protection Board}}: biber then takes the whole
+%  name as one family name, which is printed in full and sorted by its
+%  first word.  With single braces the name would be split into given and
+%  family names and printed as "Board, E. D. P.".
+%  The patterns give the year of publication only (date=year), whatever
+%  month or day an exported entry carries.  autolang=hyphen hyphenates an
+%  entry with langid = {magyar} by the Hungarian patterns while the
+%  bibliography strings stay English ("last accessed", "Ed. by"); the option
+%  language=english would override every langid and break Hungarian titles
+%  by the English patterns.
+% ---------------------------------------------------------------------------
+\RequirePackage[
+  backend=biber,
+  style=numeric,
+  sorting=nyt,
+  sortcites=true,
+  % an entry with more than eight authors prints the first three and "et al.",
+  % so that a consortium paper does not fill a page of the bibliography
+  maxbibnames=8, minbibnames=3,
+  maxcitenames=2,
+  giveninits=true,
+  useprefix=true,               % "de las Casas, D.": particles stay with the surname
+  isbn=false, doi=false, eprint=false, url=false,
+  date=year, urldate=long, dateabbrev=false,
+  autolang=hyphen,
+]{biblatex}
+\RequirePackage{xpatch}
+% (the "dashed" option only exists in the authoryear/authortitle styles;
+%  numeric never replaces repeated names by a dash, so it is not needed.)
+
+\DeclareNameAlias{default}{family-given}
+\DeclareNameAlias{sortname}{family-given}
+% Sort on the initials of the given names, i.e. on what is printed, so that
+% "Chen, J., Lin, H., ..." precedes "Chen, J., Xiao, S., ..." although the
+% full given names would sort Jianlv before Jiawei.
+\DeclareSortingNamekeyTemplate{
+  \keypart{\namepart[use=true]{prefix}\namepart{family}}
+  \keypart{\namepart[inits=true]{given}}
+  \keypart{\namepart{suffix}}
+  \keypart{\namepart[use=false]{prefix}}
+}
+% URL line breaks.  Bibliography URLs are typeset with \thesisurl, a url
+% command of its own whose settings are executed at every call (the
+% \biburlsetup hook of biblatex proved unreliable with the url/hyperref
+% combination in use).  The same settings serve an address typed in the body
+% text: after hyperref is loaded (end of this file) its \Hurl (the command
+% that \url and \nolinkurl hand the address to) is redeclared with them, so
+% \url{...} breaks by the rules below instead of hyperref's defaults, which
+% break inside words and leave a long address hanging into the margin.
+% Rules: never break inside the scheme ("https:" or
+% "https://" hanging at a line end); preferred break after a "/" that is not
+% part of "//" (penalty 200), otherwise after "." "-" "_" etc. (penalty
+% 400); NEVER inside a word of the address (the letter/digit penalties are
+% 10000, i.e. no break point: "huggingface" must not be split as
+% "huggi|ngface").  The "/" is a url-package special that looks at the next
+% character and inserts the penalty only when neither this nor the previous
+% character is "/".  So that an address whose beginning does not fit on the
+% current line need not be squeezed or broken inside a word, the url field
+% format (below) offers an optional break in front of the address: the
+% \hfil\penalty\hfilneg pair lets the line before the address end short
+% and be filled with the \hfil (no underfull box), while the pair cancels
+% out when no break is taken there.
+% Page ranges are never split at the dash ("pp. 333-" / "389") and no line
+% ends with "pp." or "Vol.": english.lbx defines \bibrangedash as a
+% breakable dash (\penalty\hyphenpenalty), so the English extras are
+% extended with an unbreakable one; abbrvpenalty (the penalty after "pp."
+% etc.) is made infinite.
+\DefineBibliographyExtras{english}{\protected\def\bibrangedash{\textendash\nobreak}}
+\setcounter{abbrvpenalty}{10000}
+\setcounter{biburlbigbreakpenalty}{200}
+\setcounter{biburlbreakpenalty}{400}
+\setcounter{biburlnumpenalty}{10000}
+\setcounter{biburlucpenalty}{10000}
+\setcounter{biburllcpenalty}{10000}
+\newif\ifthesis@urlafterslash
+\def\thesis@urlslash{\futurelet\thesis@urlnext\thesis@urlslash@}
+\def\thesis@urlslash@{%
+  \ifthesis@urlafterslash
+    % after the "//" of the scheme: a break here splits no host name, and it
+    % keeps a long host and first path segment from becoming one unbreakable
+    % block that leaves the lines before it loose
+    \global\thesis@urlafterslashfalse
+    \penalty\UrlBigBreakPenalty
+  \else
+    \if\thesis@urlnext/%
+      \global\thesis@urlafterslashtrue
+    \else
+      \penalty\UrlBigBreakPenalty
+    \fi
+  \fi}
+% Note: url.sty implements "big breaks" by giving the character the math
+% class of a relation (break with \relpenalty) and ":" is a relation by
+% default, so emptying \UrlBigBreaks is not enough: ":" is listed among
+% the ordinary characters (\UrlOrds) explicitly.
+% The address is set in the body font, as in the guide's internet-source
+% example ("(http://nik.uni-obuda.hu/csink/ga.ppt), last accessed: ..."),
+% not in a typewriter face; the proportional font also keeps the lines
+% that carry an address from being visibly loose.
+\newcommand*{\thesis@urlsettings}{%
+  \def\UrlFont{\rmfamily}%
+  % url.sty sets the math spacing registers to \Urlmuskip (default
+  % 0mu plus 1mu) so that every "." and "-" inside an address can stretch
+  % when a line is loose; with \emergencystretch active in the bibliography
+  % this shows as gaps inside the URL.  Little stretch here: the letters
+  % below carry the same small amount, so that a loose line is spaced
+  % evenly along the whole address instead of at its punctuation.
+  \Urlmuskip=0mu plus 0.5mu\relax
+  \mathchardef\UrlBigBreakPenalty=\value{biburlbigbreakpenalty}\relax
+  \mathchardef\UrlBreakPenalty=\value{biburlbreakpenalty}\relax
+  % Host names are never split at a dot ("eur-lex." / "europa.eu"): the
+  % dot and the underscore are ordinary characters; a break is allowed
+  % after a "/" (below, penalty 200), after the query-string separators
+  % "?", "#", "&" and "=" (penalty 400) and, as a last resort for very long
+  % path segments, after a "-" (penalty 3000, i.e. only when neither a "/"
+  % break nor the optional break in front of the address gives a feasible
+  % line).  The penalty is a literal number, so it MUST be terminated
+  % with \relax: otherwise TeX keeps reading the digits that follow a
+  % hyphen in the address ("top-10-for" would become \penalty300010 and
+  % print as "top--for").
+  \def\UrlOrds{\do\*\do\~\do\'\do\"\do\:\do\.\do\_}%
+  \def\UrlBigBreaks{}%
+  \def\UrlBreaks{\do\?\do\#\do\&\do\=}%
+  \appto\UrlSpecials{\do\-{\mathchar`\-\penalty3000\relax}}%
+  \appto\UrlSpecials{\do\/{\mathchar`\/\thesis@urlslash}}%
+  % after every letter and digit: a minute, uniformly distributed stretch
+  % (0.4 pt, at most 7 % of the character pitch even on the loosest line)
+  % so that a line consisting mostly of an address can be justified
+  % without gaps at the punctuation; it is preceded by an infinite
+  % penalty, hence it is not a break point
+  \def\do##1{\appto\UrlSpecials{\do##1{\mathchar`##1\penalty\value{biburllcpenalty}\hskip 0pt plus 0.4pt\relax}}}%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\DeclareUrlCommand{\thesisurl}{\thesis@urlsettings}
+\renewcommand*{\multinamedelim}{\addcomma\space}
+\renewcommand*{\finalnamedelim}{\addcomma\space}
+% Lists of publishers, institutions and places use commas as well, as in the
+% guide's first book example ("Akadémiai Kiadó, Optimum Kiadó, 1989").
+\renewcommand*{\finallistdelim}{\addcomma\space}
+\renewcommand*{\revsdnamepunct}{\addcomma}
+\renewcommand*{\labelnamepunct}{\addcolon\space}
+\DeclareDelimFormat[bib,biblist]{nametitledelim}{\addcolon\space}
+\renewcommand*{\intitlepunct}{\addcolon\space}
+% Terminal punctuation follows the guide's patterns: the journal pattern
+% ends with a full stop after the page range ("... pp. 65-70."), the
+% internet pattern with a full stop after the access date ("... last
+% accessed: January 12, 2011."), and the book pattern ends with the bare
+% year and no stop ("... Prentice Hall, 1989").  The stop therefore follows
+% the pattern: a book ends without one, and every other entry (a journal or
+% conference paper with or without page numbers, an internet source, a
+% preprint) ends with a full stop, so that the entries of one pattern look
+% alike whether or not the source paginates.  The article macro and the URL
+% macro below still set the toggle when they print an article number or an
+% access date; for the patterns other than the book it is already on.
+\newtoggle{nik:finalstop}
+\AtEveryBibitem{\ifentrytype{book}{\togglefalse{nik:finalstop}}{\toggletrue{nik:finalstop}}}
+\renewbibmacro*{finentry}{%
+  \iftoggle{nik:finalstop}{}{\renewcommand*{\finentrypunct}{}}%
+  \finentry}
+% Fields that no NIK pattern prints but reference-manager exports add: the
+% page total of a book ("382 pp."), the edition of a book (the book pattern
+% is author, title, publisher, year: no "4th ed.") and the editors of a
+% proceedings volume or of the edited book that holds a chapter (the
+% conference pattern has no "Ed. by").
+\AtEveryBibitem{%
+  \clearfield{pagetotal}%
+  \ifentrytype{book}{\clearfield{edition}}{}%
+  \ifentrytype{inproceedings}{\clearname{editor}}{}%
+  \ifentrytype{incollection}{\clearname{editor}}{}%
+  \ifentrytype{inbook}{\clearname{editor}}{}}
+
+% Titles plain (no quotes, no italics), journal / proceedings / publisher in italics
+\DeclareFieldFormat*{title}{#1\isdot}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\isdot}
+\DeclareFieldFormat{booktitle}{\mkbibemph{#1}\isdot}
+\DeclareFieldFormat{maintitle}{\mkbibemph{#1}\isdot}
+\DeclareListWrapperFormat{publisher}{\mkbibemph{#1}}
+\DeclareFieldFormat[article,periodical]{volume}{Vol.\ #1}
+\DeclareFieldFormat[inproceedings,incollection,inbook]{volume}{Vol.\ #1}
+\DeclareFieldFormat[article,periodical]{number}{\mkbibparens{#1}}
+% Article number (eid) of a journal that does not paginate its articles;
+% the non-breaking spaces keep "Art. no. 1234" on one line.
+\DeclareFieldFormat[article]{eid}{Art.~no.~#1}
+% Optional filled line break in front of the address.  Inside the address
+% \thesisurl allows a break only after "/" (never inside a word or a host
+% name); when the scheme and host of an address do not fit on the rest of
+% the line, the address therefore starts on the next line and the line
+% before it ends early, a deliberate trade-off (documented): the
+% alternative, breaking inside the host name, was rejected.  Without the
+% filled break such entries produce underfull lines instead.
+\DeclareFieldFormat{url}{\hfil\penalty800\hfilneg\mkbibparens{\href{#1}{\thesisurl{#1}}}}
+\DeclareFieldFormat{urldate}{last accessed: #1}
+% arXiv identifier of a preprint (eprint = {2312.10997}, eprinttype = {arxiv}),
+% printed as "arXiv:2312.10997" in the place of the publisher, linked.  The
+% identifier is one unbreakable token, so that it can be read (and searched)
+% as "arXiv:2312.10997"; the former wording "arXiv preprint arXiv:..." left
+% no acceptable break point on the first line of the shortest entry.
+\DeclareFieldFormat{eprint:arxiv}{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+
+% "Publisher, Year" (location omitted, as in the NIK examples)
+\renewbibmacro*{publisher+location+date}{%
+  \printlist{publisher}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{date}%
+  \newunit}
+
+% "Journal, Vol. N (issue), Year"
+\newbibmacro*{nik:journal+volume+date}{%
+  \iffieldundef{journaltitle}{}{%
+    \printtext[journaltitle]{%
+      \printfield[titlecase]{journaltitle}%
+      \setunit{\subtitlepunct}%
+      \printfield[titlecase]{journalsubtitle}}}%
+  \setunit{\addcomma\space}%
+  \printfield{volume}%
+  \setunit*{\addnbspace}%     % "Vol. 33 (1)" is never split before the issue
+  \printfield{number}%
+  \setunit{\addcomma\space}%
+  \usebibmacro{date}}
+
+% "pp. a-b", or "Art. no. N" when the article has an article number but no
+% page range; the article number ends the entry with a full stop, like the
+% page range of the journal pattern.
+\newbibmacro*{nik:note+pages+eid}{%
+  \printfield{note}%
+  \setunit{\bibpagespunct}%
+  \iffieldundef{pages}
+    {\iffieldundef{eid}{}{\printfield{eid}\toggletrue{nik:finalstop}}}
+    {\printfield{pages}}%
+  \newunit}
+
+% "(URL), last accessed: Month D, YYYY".  The guide requires the access date
+% with every URL (Appendix 1), so an entry that has a URL but no urldate
+% (typical of arXiv and software exports) raises a package warning.  An
+% entry with an eprint (arXiv identifier) but no URL raises one as well:
+% the internet pattern needs the URL and the access date, which the
+% identifier alone does not provide.
+\newbibmacro*{nik:url+urldate}{%
+  \iffieldundef{url}
+    {\iffieldundef{eprint}{}{\PackageWarningNoLine{thesis}{Entry '\thefield{entrykey}' has an eprint but no URL
+       (guide, Appendix 1: an internet source needs the URL and the access
+       date; add url and urldate)}}}
+    {}%
+  \printfield{url}%
+  \iffieldundef{urlyear}
+    {\iffieldundef{url}{}{\PackageWarningNoLine{thesis}{Entry '\thefield{entrykey}' has a URL but no
+       urldate (guide, Appendix 1: the access date is required)}}}%
+    {\setunit{\addcomma\space}%
+     \printurldate           % applies the urldate field format itself
+     \toggletrue{nik:finalstop}}}
+
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{nik:journal+volume+date}%
+  \setunit{\addcomma\space}\newblock
+  \usebibmacro{nik:note+pages+eid}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \usebibmacro{finentry}}
+
+% Conference papers follow the journal pattern of the NIK guide
+% ("Title. Proceedings title. Publisher, Year, pp. a-b"), without "In:".
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{maintitle+booktitle}%
+  % the volume of the proceedings or book ("Advances in Neural Information
+  % Processing Systems, Vol. 33"), which the journal pattern also prints
+  \iffieldundef{maintitle}{\setunit{\addcomma\space}\printfield{volume}\printfield{part}}{}%
+  \newunit\newblock
+  \usebibmacro{byeditor+others}%
+  \newunit\newblock
+  \usebibmacro{series+number}%
+  \newunit\newblock
+  \printlist{organization}%
+  % without a publisher (NeurIPS Datasets and Benchmarks track) the year
+  % follows the proceedings title after a comma, as in the journal pattern
+  \iflistundef{publisher}{\setunit{\addcomma\space}}{\newunit}%
+  \usebibmacro{publisher+location+date}%
+  \setunit{\addcomma\space}\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \usebibmacro{finentry}}
+% A chapter in an edited book (@incollection) and a chapter or part of a
+% book (@inbook) follow the same pattern: "Author: Chapter title. Book
+% title. Publisher, Year, pp. a-b", without "In:" and without the editors
+% of the book (cleared above).
+\DeclareBibliographyAlias{incollection}{inproceedings}
+\DeclareBibliographyAlias{inbook}{inproceedings}
+
+% arXiv preprints (@misc with eprint/eprinttype) exist online only, so the
+% guide's internet pattern (URL and access date) follows the identifier and
+% the year of the work: "Author(s): Title. arXiv:NNNN.NNNNN, Year,
+% (https://arxiv.org/abs/NNNN.NNNNN), last accessed: Month D, YYYY."  The
+% identifier is linked as well.
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/editor+others/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit\printfield{version}% software: "Version 0.12"
+  \newunit\newblock
+  \usebibmacro{eprint}%
+  \setunit*{\addcomma\space}\newblock
+  \usebibmacro{date}%
+  \setunit{\addcomma\space}\newblock
+  \usebibmacro{nik:url+urldate}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \usebibmacro{finentry}}
+
+% Internet sources: "Author: Title, (URL), last accessed: Month D, YYYY".
+% An @online entry needs no year (the guide's pattern has none); if an
+% organisation or a note is given, the driver prints them before the URL, and
+% a year, if given, is not printed (see below).
+\DeclareBibliographyDriver{online}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/editor+others/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \setunit{\addcomma\space}\newblock
+  \printlist{organization}%
+  \setunit{\addcomma\space}\newblock
+  \printfield{note}%
+  \setunit{\addcomma\space}\newblock
+  % The guide's internet pattern (Appendix 1) prints no year, only the URL and
+  % the access date; the year/date fields of the @online entries exist for
+  % biber's data model (validation) and are not printed.
+  \usebibmacro{nik:url+urldate}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \usebibmacro{finentry}}
+% Standards and legal acts (GDPR) have no pattern of their own in the guide
+% and no driver in the numeric style; they follow the internet pattern, so
+% refs.bib gives them url and urldate and puts the identifier (e.g. ISO/IEC
+% 25010:2023, Regulation (EU) 2016/679) in the title field.
+\DeclareBibliographyAlias{standard}{online}
+\DeclareBibliographyAlias{legislation}{online}
+% Reports and manuals (online documentation) print their address and access
+% date like an internet source; the standard drivers would drop them,
+% because url=false switches off their own URL macro.
+\xpatchbibdriver{report}{\usebibmacro{doi+eprint+url}}{\setunit{\addcomma\space}\usebibmacro{nik:url+urldate}}{}{\PackageWarning{thesis}{Could not patch the report driver}}
+\xpatchbibdriver{manual}{\usebibmacro{doi+eprint+url}}{\setunit{\addcomma\space}\usebibmacro{nik:url+urldate}}{}{\PackageWarning{thesis}{Could not patch the manual driver}}
+
+% Citations always show the bibliography number in square brackets (guide,
+% Section 2.2 and Appendix 1), also in a footnote: \footcite gives
+% "[n]" in the footnote, and \supercite (a bare superscript number) is the
+% same as \cite.
+\newrobustcmd*{\mkbibfootbrackets}[1]{\mkbibfootnote{\mkbibbrackets{#1}}}
+\DeclareCiteCommand{\footcite}[\mkbibfootbrackets]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\usebibmacro{cite}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\let\supercite\cite
+
+% \bibitemsep must be set here: biblatex reads it when the list is opened,
+% before the \AtBeginBibliography hook runs, so setting it in the hook has
+% no effect.  The hanging [n] labels separate the entries visually.
+% The bibliography is justified like the body text (guide, Section 2.3);
+% \thesisurl provides the break points that keep URLs inside the measure, and
+% a larger \emergencystretch absorbs the few lines that a long unbreakable
+% URL would otherwise leave loose.  The first line-breaking pass (no
+% hyphenation, \pretolerance) is skipped in the list: when that pass finds
+% any feasible layout TeX stops without weighing the break penalties, so a
+% host name would be split at a hyphen ("eur-" / "lex.europa.eu") even
+% though a break after a "/" costs far less; in the second pass (tolerance
+% raised to 2000) the penalties decide.
+% The entries keep the 1.5 line spacing of the text, as the bibliography of
+% the faculty's Word template does (SZD_DM_Word_dolgozat_sablon_2025.docx,
+% read 1 Dec 2026), with no extra space between them.
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibhang}{2em}
+% An entry may break across pages after any line, so that the pages of the
+% list fill to the bottom margin.
+\AtBeginBibliography{\setlength{\emergencystretch}{3em}\pretolerance=-1\relax\tolerance=2000\relax
+  \interlinepenalty=0\relax\clubpenalty=0\relax\widowpenalty=0\relax}
+\setlength{\biblabelsep}{0.4em}
+
+% ---------------------------------------------------------------------------
+%  PDF inclusion, full-page scans, hyperlinks (hyperref last)
+% ---------------------------------------------------------------------------
+\RequirePackage{pdfpages}
+\RequirePackage{eso-pic}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered,bookmarksopen,bookmarksdepth=3,breaklinks]{hyperref}
+% Plain \url gets the break rules tuned for the bibliography (see the "URL
+% line breaks" section above).  hyperref defines \url as a link around
+% \Hurl{...} and \nolinkurl as \Hurl{...} alone, and declares \Hurl with no
+% settings of its own, so it inherits the url.sty defaults: breaks after any
+% letter, i.e. an address in the body text is split inside a word.  Both
+% commands follow \thesis@urlsettings once \Hurl is redeclared with it; this
+% must come after hyperref, which would otherwise overwrite \Hurl.
+\DeclareUrlCommand{\Hurl}{\thesis@urlsettings}
+\AtBeginDocument{%
+  \hypersetup{
+    pdftitle={\thesisTitleEN},
+    pdfauthor={\thesisAuthor},
+    pdfsubject={BSc thesis, \thesisUniversity, \thesisFaculty, \thesisYear},
+    pdfkeywords={\thesisKeywords},
+  }%
+}
+
+% \signedpage[bookmark]{scan-basename}{fallback-tex-file}
+%   The scan is looked for in this order, and the first form found is
+%   inserted, every page as a full page:
+%     1. <scan-basename>.pdf: a PDF with any number of pages;
+%     2. <scan-basename>-1.png (or .jpg), <scan-basename>-2.png (or .jpg),
+%        and so on: one image per page, in the order of the numbers, which
+%        start at 1 and end at the first missing number (a gap ends the
+%        series); each number may be a PNG or a JPG;
+%     3. <scan-basename>.png (or .jpg): a single image, i.e. exactly one page.
+%   A form of several pages scanned as images therefore needs the numbered
+%   names: for the two-page worksheet, worksheet-signed-1.png and
+%   worksheet-signed-2.png (or one two-page worksheet-signed.pdf).
+%   If none of them exists,  \input{<fallback-tex-file>}  typesets the built-in
+%   version.  A missing scan is never silent: it is a package warning in
+%   draft mode and a package ERROR in final mode (the submitted PDF must
+%   contain the signed pages, guide Section 2.4), unless \allowunsignedtrue
+%   (package option allowunsigned) is set for a preview build.
+%   Drop e.g. frontmatter/worksheet-signed.pdf next to the sources and
+%   recompile. Nothing else has to change.
+%   The file names are matched literally: name the scans exactly
+%   worksheet-signed.pdf, declaration-signed.pdf, consultation-log-signed.pdf
+%   (all lower case, lower-case extension); on Linux (Overleaf) the lookup is
+%   case-sensitive, whereas Windows would also accept Worksheet-Signed.PDF.
+%   PDF scans may be any PDF version (main.tex writes PDF 1.7); PNG/JPG scans
+%   are scaled to fit the A4 page with their aspect ratio kept and centred,
+%   so a Letter-sized or phone-camera scan is not distorted.
+\newcommand{\thesis@fullpageimage}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \AddToShipoutPictureBG*{\AtPageCenter{%
+    \makebox(0,0){\includegraphics[width=\paperwidth,height=\paperheight,
+      keepaspectratio]{#1}}}}%
+  \null\clearpage}
+% \thesis@findimage{name}: \thesis@scanfile becomes name.png or name.jpg
+% (the first that exists), or empty when neither exists
+\newcommand{\thesis@findimage}[1]{%
+  \IfFileExists{#1.png}
+    {\edef\thesis@scanfile{#1.png}}
+    {\IfFileExists{#1.jpg}
+      {\edef\thesis@scanfile{#1.jpg}}
+      {\let\thesis@scanfile\@empty}}}
+% \thesis@imageseries{scan-basename}: <scan-basename>-N.png/.jpg as full
+% pages, from N = \thesis@scanpage up to the first missing number
+\newcount\thesis@scanpage
+\newcommand{\thesis@imageseries}[1]{%
+  \thesis@findimage{#1-\the\thesis@scanpage}%
+  \ifdefempty{\thesis@scanfile}{}
+    {\expandafter\thesis@fullpageimage\expandafter{\thesis@scanfile}%
+     \advance\thesis@scanpage\@ne
+     \thesis@imageseries{#1}}}
+\newcommand{\signedpage}[3][]{%
+  \clearpage
+  % the forms and scans fill the whole page, so their bookmarks show it whole
+  \ifstrempty{#1}{}{{\hypersetup{pdfview=Fit}\pdfbookmark[0]{#1}{signedpage:#2}}}%
+  \thesis@findimage{#2-1}%
+  \IfFileExists{#2.pdf}
+    {\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{#2.pdf}}
+    {\ifdefempty{\thesis@scanfile}
+      {\IfFileExists{#2.png}
+        {\thesis@fullpageimage{#2.png}}
+        {\IfFileExists{#2.jpg}
+          {\thesis@fullpageimage{#2.jpg}}
+          {% The "No file ... ." line makes latexmk treat the (still missing)
+           % scan as a dependency, so dropping it in later triggers a rebuild.
+           \typeout{No file #2.pdf.}%
+           \iffinalversion
+             \ifallowunsigned
+               \PackageWarningNoLine{thesis}{Signed scan #2.{pdf,png,jpg}
+                 (or #2-1.{png,jpg}, ...) not found; the typeset, UNSIGNED
+                 page #3 is used instead (allowunsigned is set, so this PDF
+                 must not be submitted)}%
+             \else
+               \PackageError{thesis}{Signed scan #2.{pdf,png,jpg}
+                 (or #2-1.{png,jpg}, ...) not found}
+                 {The final version must contain the signed scan of #3.
+                  Add the scan next to the sources, or load the package with
+                  the option allowunsigned (\string\allowunsignedtrue) for a
+                  preview build that is not submitted.}%
+             \fi
+           \else
+             \PackageWarningNoLine{thesis}{Signed scan #2.{pdf,png,jpg}
+               (or #2-1.{png,jpg}, ...) not found; the typeset, UNSIGNED
+               page #3 is used instead}%
+           \fi
+           \input{#3}}}}
+      {\thesis@scanpage=\@ne
+       \thesis@imageseries{#2}}}}
+
+% ---------------------------------------------------------------------------
+%  Draft helpers
+% ---------------------------------------------------------------------------
+\definecolor{thesis@tbw}{gray}{0.45}
+% \tbw: grey italic "[To be written]" marker for a section whose text is not
+% written yet; hidden when final.  It takes no argument on purpose, so that
+% the chapter files carry headings and written text only.
+% \leavevmode starts the paragraph BEFORE the colour whatsit is emitted;
+% otherwise the whatsit lands in the vertical list right after a heading and
+% the following \parskip glue becomes a legal page break (orphaned headings).
+\newcommand{\tbw}{%
+  \iffinalversion\else
+    \leavevmode{\color{thesis@tbw}\itshape [To be written]}%
+  \fi}
+% ---------------------------------------------------------------------------
+%  Small helpers used by the front matter
+% ---------------------------------------------------------------------------
+% Hungarian text block (hyphenation and captions).  magyar.ldf makes ":" ";"
+% "!" and "?" active characters that insert a small kern before the
+% punctuation mark (French-style spacing); Hungarian orthography puts no space
+% there, so all four shorthands are switched off.
+\newenvironment{hungarian}
+  {\begin{otherlanguage}{magyar}\shorthandoff{:;!?}}
+  {\end{otherlanguage}}
+
+% ---------------------------------------------------------------------------
+%  Official forms (guide, Appendices 4, 5, 6 and 8)
+% ---------------------------------------------------------------------------
+% The cover, the worksheet, the declaration and the consultation log copy
+% the form pages of the guide (NIK_Thesis_Guide_2025-2026_ENG.pdf, printed
+% pages 23 to 29).  Every position in the four form files was measured on
+% those pages and is given in PostScript points (bp) from the top left
+% corner of the page: x is the left end, the centre or the right end of a
+% line, y its baseline, and a rule is given by its corners.  Times New Roman
+% is set in TeX Gyre Termes and Arial in TeX Gyre Heros, at the sizes of the
+% guide.  The crest is the vector drawing of the declaration page, redrawn
+% path by path from the guide (figures/oe-crest.pdf).  The guide's page
+% headers ("4. appendix") and page numbers belong to the guide, not to the
+% forms, and are not reproduced.
+\RequirePackage{ragged2e}
+\def\form@x#1{\strip@pt\dimexpr#1bp\relax}
+\def\form@y#1{-\strip@pt\dimexpr#1bp\relax}
+% \formsetup: word spaces, line breaks and glyph widths as Word sets them
+% (one width of space after every mark, no protrusion or font expansion)
+\newcommand{\formsetup}{%
+  \frenchspacing\microtypesetup{protrusion=false,expansion=false}}
+% \formpage{elements}: a page that holds the placed elements only
+\newcommand{\formpage}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \AddToShipoutPictureFG*{\AtPageUpperLeft{%
+    \setlength{\unitlength}{1pt}%
+    \normalfont\color{black}\formsetup #1}}%
+  \null\clearpage}
+% \formfont{size}{leading} and \formarial{size}{leading}, both in bp; the
+% leading is the form's (the one-and-a-half spacing of the text is undone)
+\newcommand{\formfont}[2]{\normalfont\def\baselinestretch{1}%
+  \fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\formarial}[2]{\fontfamily{qhv}\fontseries{m}\fontshape{n}%
+  \def\baselinestretch{1}\fontsize{#1bp}{#2bp}\selectfont}
+% \formtext[l|c|r]{x}{y}{text}: one line of text
+\newcommand{\formtext}[4][l]{%
+  \put(\form@x{#2},\form@y{#3}){\makebox[0pt][#1]{#4}}}
+% \formpar{x}{y}{width}{text}: a paragraph whose first baseline is at y
+\newcommand{\formpar}[4]{%
+  \put(\form@x{#1},\form@y{#2}){\parbox[t]{#3bp}{#4}}}
+% \formrule{x0}{y0}{x1}{y1}: a filled rectangle (rules and shading)
+\newcommand{\formrule}[4]{%
+  \put(\form@x{#1},\form@y{#4}){%
+    \rule{\dimexpr#3bp-#1bp\relax}{\dimexpr#4bp-#2bp\relax}}}
+% \formcrest{x}{y}{width}{height}: the crest, top left corner at (x, y)
+\newcommand{\formcrest}[4]{%
+  \put(\form@x{#1},\form@y{\fpeval{#2+#4}}){%
+    \includegraphics[width=#3bp,height=#4bp]{oe-crest}}}
+% \formimage{x}{y}{width}{height}{file}: a picture, top left corner at (x, y)
+\newcommand{\formimage}[5]{%
+  \put(\form@x{#1},\form@y{\fpeval{#2+#4}}){%
+    \includegraphics[width=#3bp,height=#4bp]{#5}}}
+% \formdots{width}: a dotted line as typed on the forms, one full stop per
+% <pitch> (default: the width of a full stop in the current font)
+\newcommand{\formdots}[2][]{%
+  \ifstrempty{#1}{\settowidth{\dimen@}{.}}{\setlength{\dimen@}{#1}}%
+  \hbox to #2{\leaders\hbox to \dimen@{\hss.\hss}\hfil}}
+% \formnokern{text}: the text without pair kerning and ligatures, as Word
+% sets the forms (a zero kern after every character; spaces stay spaces)
+\ExplSyntaxOn
+\cs_generate_variant:Nn \seq_set_split:Nnn { Nne }
+\seq_new:N \l__thesis_form_words_seq
+\bool_new:N \l__thesis_form_first_bool
+\NewDocumentCommand { \formnokern } { m }
+  {
+    \seq_set_split:Nne \l__thesis_form_words_seq { ~ } { \text_expand:n {#1} }
+    \bool_set_true:N \l__thesis_form_first_bool
+    \seq_map_inline:Nn \l__thesis_form_words_seq
+      {
+        \bool_if:NF \l__thesis_form_first_bool { ~ }
+        \bool_set_false:N \l__thesis_form_first_bool
+        \text_map_inline:nn {##1} { ####1 \kern 0pt }
+      }
+  }
+\ExplSyntaxOff
+% \formul[thickness]{text}: an underline where Word draws it from the Times
+% New Roman font tables (top 0.1089 em below the baseline; thickness 0.0488
+% em for the regular and 0.0952 em for the bold weight)
+\newsavebox{\form@ulbox}
+\newcommand{\formul}[2][0.0488em]{%
+  \sbox{\form@ulbox}{#2}%
+  \rlap{\rule[\dimexpr-0.1089em-#1\relax]{\wd\form@ulbox}{#1}}%
+  \usebox{\form@ulbox}}
+% \formleaders: full stops from the end of the text to the end of the line;
+% they sit on a grid of one full stop from the left edge of the paragraph,
+% so a paragraph that starts at the page edge (x = 0, with \leftskip) has
+% them on the page grid of Word's dotted tab leaders
+\newcommand{\formleaders}{\leaders\hbox{.}\hfill\kern0pt}
+% \formissued: the "Issued:" line of the declaration and the consultation
+% log; each "…" is the three-dot character of the form, one em wide
+\newcommand{\formissued}{%
+  Issued: \formdots[0.33333em]{3em}\ %
+  {\fontsize{8.04bp}{9.25bp}\selectfont\itshape (place)}, %
+  \formdots[0.33333em]{3em}\ %
+  {\fontsize{8.04bp}{9.25bp}\selectfont\itshape (date)}}
+% \formfit{width}{text}: the text at its size, or scaled down to the width
+% when it is longer (a field value longer than the dotted line of the form)
+\newsavebox{\form@box}
+\newcommand{\formfit}[2]{%
+  \sbox{\form@box}{#2}%
+  \ifdim\wd\form@box>#1\relax\resizebox{#1}{!}{\usebox{\form@box}}%
+  \else\usebox{\form@box}\fi}
+
+% Abbreviation list
+%   \begin{abbreviations}
+%     \abbrev{RAG}{Retrieval-Augmented Generation}
+%   \end{abbreviations}
+% Two columns of hanging entries in the body size (12 pt) and at the body's
+% 1.5 line spacing, like the contents list; set ragged right, which keeps
+% the word spacing of the 71 mm columns even (frontmatter/abbreviations.tex).
+% The two columns of each entry are aligned without a separator character.
+\RequirePackage{multicol}
+\newenvironment{abbreviations}{%
+  \begingroup
+  \setlength{\columnsep}{4mm}\setlength{\columnseprule}{0pt}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+  \raggedright
+  \begin{multicols}{2}}
+  {\end{multicols}\endgroup}
+\newlength{\abbrevlabelwidth}\setlength{\abbrevlabelwidth}{1.7cm}
+\newlength{\abbrev@w}
+% Entry = bold abbreviation in a first column of fixed width, expansion in
+% the second column; wrapped lines align under the expansion.  No separator
+% character.  A label wider than the column is followed by a word space and
+% the expansion starts right after it (dictionary style).
+\newcommand{\abbrev}[2]{\par\hangindent=\abbrevlabelwidth\hangafter=1
+  \settowidth{\abbrev@w}{\textbf{#1}}%
+  \ifdim\abbrev@w>\dimexpr\abbrevlabelwidth-0.3em\relax\textbf{#1}\ #2\par
+  \else\makebox[\abbrevlabelwidth][l]{\textbf{#1}}#2\par\fi}
+
+% ---------------------------------------------------------------------------
+%  Page limit
+% ---------------------------------------------------------------------------
+% The guide allows at most 80 pages with the appendices, kept by the physical
+% count of the PDF.  A signed scan with more pages than the form it replaces
+% (a blank back side scanned, say) would pass that limit unseen, so the
+% physical page count is checked after the last page: an ERROR in final mode,
+% a warning in draft mode and in allowunsigned previews.
+\newcommand{\thesisMaxPages}{80}
+\AddToHook{enddocument/afterlastpage}{%
+  \ifnum\ReadonlyShipoutCounter>\thesisMaxPages\relax
+    \iffinalversion
+      \ifallowunsigned
+        \PackageWarningNoLine{thesis}{The PDF has \the\ReadonlyShipoutCounter\space
+          pages, more than the \thesisMaxPages\space the guide allows}%
+      \else
+        \PackageError{thesis}{The PDF has \the\ReadonlyShipoutCounter\space pages,
+          more than the \thesisMaxPages\space the guide allows}{Check that each
+          signed scan has as many pages as its form (worksheet 2, declaration 1,
+          consultation log 1), or shorten the text.}%
+      \fi
+    \else
+      \PackageWarningNoLine{thesis}{The PDF has \the\ReadonlyShipoutCounter\space
+        pages, more than the \thesisMaxPages\space the guide allows}%
+    \fi
+  \fi}
+
+\endinput

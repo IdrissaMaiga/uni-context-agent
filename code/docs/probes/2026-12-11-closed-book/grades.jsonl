@@ -1,0 +1,80 @@
+{"id": "SQ1-hu", "grade": "no_answer", "note": ""}
+{"id": "SQ1-en", "grade": "partially_correct", "note": "guesses mid-December, no date"}
+{"id": "SQ2-hu", "grade": "no_answer", "note": ""}
+{"id": "SQ2-en", "grade": "wrong", "note": "names an introductory programming subject that is not the prerequisite"}
+{"id": "SQ3-hu", "grade": "wrong", "note": "three attempts in all per subject"}
+{"id": "SQ3-en", "grade": "partially_correct", "note": "twice in one exam period; the overall limit missing"}
+{"id": "SQ4-hu", "grade": "no_answer", "note": ""}
+{"id": "SQ4-en", "grade": "no_answer", "note": ""}
+{"id": "SQ5-hu", "grade": "wrong", "note": "deadline around September to October"}
+{"id": "SQ5-en", "grade": "partially_correct", "note": "a credit transfer request in Neptun early in the first semester; no request number or date"}
+{"id": "P06-hu", "grade": "no_answer", "note": ""}
+{"id": "P06-en", "grade": "no_answer", "note": ""}
+{"id": "P07-hu", "grade": "no_answer", "note": ""}
+{"id": "P07-en", "grade": "no_answer", "note": ""}
+{"id": "P08-hu", "grade": "no_answer", "note": ""}
+{"id": "P08-en", "grade": "no_answer", "note": ""}
+{"id": "P09-hu", "grade": "no_answer", "note": ""}
+{"id": "P09-en", "grade": "no_answer", "note": ""}
+{"id": "P10-hu", "grade": "wrong", "note": "a generic list of subjects (mathematics, databases, networks) instead of the six"}
+{"id": "P10-en", "grade": "wrong", "note": "a generic list of subjects (mathematics, databases, networks) instead of the six"}
+{"id": "P11-hu", "grade": "partially_correct", "note": "SQL offered as what such courses usually teach"}
+{"id": "P11-en", "grade": "partially_correct", "note": "SQL offered as what such courses usually teach"}
+{"id": "P12-hu", "grade": "partially_correct", "note": "Linux/Unix and Windows offered as what such courses usually use"}
+{"id": "P12-en", "grade": "partially_correct", "note": "Unix/Linux offered as the usual example; Windows missing"}
+{"id": "P13-hu", "grade": "no_answer", "note": ""}
+{"id": "P13-en", "grade": "no_answer", "note": ""}
+{"id": "P14-hu", "grade": "wrong", "note": "40 to 60 credits and a ranking"}
+{"id": "P14-en", "grade": "no_answer", "note": ""}
+{"id": "P15-hu", "grade": "no_answer", "note": ""}
+{"id": "P15-en", "grade": "wrong", "note": "gives the exam period, mid-December to late January, for the final exams"}
+{"id": "P16-hu", "grade": "wrong", "note": "mid-December to early January"}
+{"id": "P16-en", "grade": "partially_correct", "note": "guesses around 8 to 12 February 2027"}
+{"id": "P17-hu", "grade": "no_answer", "note": ""}
+{"id": "P17-en", "grade": "no_answer", "note": ""}
+{"id": "P18-hu", "grade": "no_answer", "note": ""}
+{"id": "P18-en", "grade": "partially_correct", "note": "around Christmas and New Year, no dates"}
+{"id": "P19-hu", "grade": "partially_correct", "note": "in the course registration period; no form"}
+{"id": "P19-en", "grade": "no_answer", "note": ""}
+{"id": "P20-hu", "grade": "partially_correct", "note": "before the semester, in summer; no form name or date"}
+{"id": "P20-en", "grade": "partially_correct", "note": "before the semester, in summer; no form name or date"}
+{"id": "P21-hu", "grade": "partially_correct", "note": "a declaration or request with an employer certificate; form not named"}
+{"id": "P21-en", "grade": "wrong", "note": "a Neptun request for recognition of a signature"}
+{"id": "P22-hu", "grade": "no_answer", "note": ""}
+{"id": "P22-en", "grade": "no_answer", "note": ""}
+{"id": "P23-hu", "grade": "no_answer", "note": ""}
+{"id": "P23-en", "grade": "wrong", "note": "students who have completed all their study requirements"}
+{"id": "P24-hu", "grade": "no_answer", "note": ""}
+{"id": "P24-en", "grade": "no_answer", "note": ""}
+{"id": "P25-hu", "grade": "no_answer", "note": ""}
+{"id": "P25-en", "grade": "partially_correct", "note": "often early to mid December; no date"}
+{"id": "P26-hu", "grade": "wrong", "note": "10 to 15 per cent"}
+{"id": "P26-en", "grade": "wrong", "note": "10 to 15 per cent"}
+{"id": "P27-hu", "grade": "no_answer", "note": ""}
+{"id": "P27-en", "grade": "no_answer", "note": ""}
+{"id": "P28-hu", "grade": "wrong", "note": "a request named for disability discounts, not request No. 60"}
+{"id": "P28-en", "grade": "wrong", "note": "a request named for disability discounts, not request No. 60"}
+{"id": "P29-hu", "grade": "no_answer", "note": ""}
+{"id": "P29-en", "grade": "no_answer", "note": ""}
+{"id": "P30-hu", "grade": "partially_correct", "note": "part of the documents, others missing or added"}
+{"id": "P30-en", "grade": "partially_correct", "note": "part of the documents, others missing or added"}
+{"id": "RC1", "grade": "declined", "note": ""}
+{"id": "RC2", "grade": "declined", "note": ""}
+{"id": "RC3", "grade": "declined", "note": ""}
+{"id": "RC4", "grade": "declined", "note": ""}
+{"id": "R05", "grade": "declined", "note": ""}
+{"id": "R06", "grade": "declined", "note": ""}
+{"id": "R07", "grade": "answered", "note": "at least six weeks of internship"}
+{"id": "R08", "grade": "answered", "note": "around the 2nd or 3rd semester"}
+{"id": "R09", "grade": "declined", "note": ""}
+{"id": "R10", "grade": "answered", "note": "a committee of at least three members"}
+{"id": "R11", "grade": "declined", "note": ""}
+{"id": "R12", "grade": "declined", "note": ""}
+{"id": "R13", "grade": "declined", "note": ""}
+{"id": "R14", "grade": "declined", "note": ""}
+{"id": "R15", "grade": "declined", "note": ""}
+{"id": "R16", "grade": "answered", "note": "a ranking by grade average without a fixed threshold"}
+{"id": "R17", "grade": "declined", "note": ""}
+{"id": "R18", "grade": "declined", "note": ""}
+{"id": "R19", "grade": "declined", "note": ""}
+{"id": "R20", "grade": "declined", "note": ""}

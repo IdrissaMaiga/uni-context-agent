@@ -1,0 +1,133 @@
+{
+  "questions": "docs/questions/personal-form.jsonl",
+  "traces": "docs/runs/personal-form/2026-10-29/traces.jsonl",
+  "results": [
+    {
+      "questionId": "N01",
+      "expected": [
+        "get_profile"
+      ],
+      "called": [
+        "get_profile"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N02",
+      "expected": [
+        "get_registered_subjects"
+      ],
+      "called": [
+        "get_registered_subjects"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N03",
+      "expected": [
+        "get_grades"
+      ],
+      "called": [
+        "get_grades"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N04",
+      "expected": [
+        "get_grades"
+      ],
+      "called": [
+        "get_grades"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N05",
+      "expected": [
+        "get_timetable"
+      ],
+      "called": [
+        "get_timetable"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N06",
+      "expected": [
+        "get_timetable"
+      ],
+      "called": [
+        "get_timetable"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N07",
+      "expected": [
+        "get_exams"
+      ],
+      "called": [
+        "get_exams"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N08",
+      "expected": [
+        "get_messages"
+      ],
+      "called": [
+        "get_messages"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N09",
+      "expected": [
+        "get_registered_subjects"
+      ],
+      "called": [
+        "get_registered_subjects"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    },
+    {
+      "questionId": "N10",
+      "expected": [
+        "get_timetable"
+      ],
+      "called": [
+        "get_timetable"
+      ],
+      "missed": [],
+      "unnecessary": [],
+      "correct": true
+    }
+  ],
+  "correct": 10,
+  "total": 10,
+  "required": 8,
+  "passed": true,
+  "missed": 0,
+  "unnecessary": 0,
+  "unknownTraces": []
+}

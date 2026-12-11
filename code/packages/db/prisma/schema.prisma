@@ -1,0 +1,788 @@
+// Data model of architecture.md, Section 4. Relational tables are managed by Prisma Migrate; the
+// vector tables at the end are external (prisma.config.ts) and declared only so that the client
+// knows them and Migrate ignores them.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../generated"
+  moduleFormat           = "esm"
+  runtime                = "nodejs"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 4.1 Content
+
+enum SourceKind {
+  page
+  file
+  listing
+  upload
+  // Text an administrator pasted, stored as a plain-text file and parsed as text blocks; it has no
+  // public address, so its location is `text:<id>` (migration 20261021090000_sources)
+  text
+}
+
+enum ReviewPolicy {
+  review
+  auto
+}
+
+enum DocumentType {
+  regulation
+  curriculum
+  subject_sheet
+  timetable
+  calendar
+  procedure
+}
+
+enum DocumentStatus {
+  pending_review
+  active
+  excluded
+  missing
+}
+
+enum Language {
+  hu
+  en
+}
+
+enum ParseStatus {
+  pending
+  parsed
+  failed
+}
+
+enum ChunkStrategy {
+  structure
+  fixed
+  semantic
+}
+
+model Source {
+  id                  String          @id @default(uuid(7)) @db.Uuid
+  name                String
+  kind                SourceKind
+  // The URL; for an upload, the public URL where the original is published. Unique, so that two
+  // administrators cannot register the same address at once (round 2 of the audit, gap 3)
+  location            String          @unique
+  // Listing only: the path prefix and the file types of the links to follow
+  includePrefix       String?
+  includeTypes        String[]
+  // Re-check interval in minutes; null means manual only
+  checkInterval       Int?
+  reviewPolicy        ReviewPolicy    @default(review)
+  // Defaults the fetcher gives discovered documents
+  defaultDocumentType DocumentType?
+  defaultProgrammes   String[]
+  defaultLanguage     Language?
+  defaultValidity     String?
+  enabled             Boolean         @default(true)
+  createdById         String?         @db.Uuid
+  createdBy           User?           @relation("SourceCreatedBy", fields: [createdById], references: [id])
+  createdAt           DateTime        @default(now())
+  updatedById         String?         @db.Uuid
+  updatedBy           User?           @relation("SourceUpdatedBy", fields: [updatedById], references: [id])
+  updatedAt           DateTime        @updatedAt
+  lastCheckedAt       DateTime?
+  lastChangeAt        DateTime?
+  // HTTP status or error of the last check
+  lastStatus          String?
+  // Validators of the last answer, for conditional requests
+  etag                String?
+  lastModified        String?
+  // Checks that failed in a row (an HTTP error, a refused URL, a 404); three or more mark the source
+  // on the admin page, and a successful check resets it (Section 5.1)
+  consecutiveFailures Int             @default(0)
+  // Optimistic concurrency of the admin page's edits: the ETag, sent back in If-Match (Section 3.2)
+  version             Int             @default(1)
+  documents           Document[]
+  tags                SourceTag[]
+  jobs                IngestionJob[]
+  events              RegistryEvent[]
+
+  @@index([enabled, lastCheckedAt])
+}
+
+model Document {
+  id                String            @id @default(uuid(7)) @db.Uuid
+  sourceId          String            @db.Uuid
+  source            Source            @relation(fields: [sourceId], references: [id])
+  canonicalUrl      String
+  title             String
+  documentType      DocumentType
+  programmes        String[]
+  language          Language
+  validFrom         DateTime?         @db.Date
+  validTo           DateTime?         @db.Date
+  status            DocumentStatus    @default(pending_review)
+  // Metadata fields an administrator set by hand; the fetcher derives the others again
+  lockedFields      String[]
+  firstSeenAt       DateTime          @default(now())
+  currentVersionId  String?           @unique @db.Uuid
+  currentVersion    DocumentVersion?  @relation("CurrentVersion", fields: [currentVersionId], references: [id])
+  // The version of this document in the other corpus language (S01 and S02, Section 6.5). The link
+  // is stored on one of the two documents, either one; a document has at most one such version.
+  languageVersionId String?           @unique @db.Uuid
+  languageVersion   Document?         @relation("LanguageVersion", fields: [languageVersionId], references: [id], onDelete: SetNull)
+  languageVersionOf Document?         @relation("LanguageVersion")
+  // Optimistic concurrency of the admin page's metadata edits, as on Source (Section 3.2)
+  version           Int               @default(1)
+  // Whether the public API may serve it; a pasted text starts internal until an administrator
+  // marks it public (Section 6.6)
+  isPublic          Boolean           @default(true)
+  // Validators of the last answer for this document's own address, for the conditional requests of
+  // the linked documents of a listing (a page or file source keeps them on its Source row)
+  etag              String?
+  lastModified      String?
+  versions          DocumentVersion[] @relation("DocumentVersions")
+  tags              DocumentTag[]
+  jobs              IngestionJob[]
+
+  @@unique([sourceId, canonicalUrl])
+  @@index([status, documentType])
+}
+
+model DocumentVersion {
+  id             String             @id @default(uuid(7)) @db.Uuid
+  documentId     String             @db.Uuid
+  document       Document           @relation("DocumentVersions", fields: [documentId], references: [id], onDelete: Cascade)
+  // Starts at 1 per document
+  version        Int
+  contentHash    String
+  // Original file on the data volume
+  filePath       String
+  mimeType       String
+  pageCount      Int?
+  // Pages whose text came from OCR
+  ocrPages       Int[]
+  parseWarnings  String[]
+  fetchedAt      DateTime           @default(now())
+  uploadedById   String?            @db.Uuid
+  uploadedBy     User?              @relation("VersionUploadedBy", fields: [uploadedById], references: [id])
+  parseStatus    ParseStatus        @default(pending)
+  // Null while current
+  supersededAt   DateTime?
+  currentOf      Document?          @relation("CurrentVersion")
+  transcriptions OcrTranscription[]
+  chunks         Chunk[]
+  guide          SourceGuide?
+
+  @@unique([documentId, version])
+  @@index([contentHash])
+}
+
+model OcrTranscription {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  documentVersionId String          @db.Uuid
+  documentVersion   DocumentVersion @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  page              Int
+  model             String
+  provider          String
+  text              String
+  createdAt         DateTime        @default(now())
+
+  @@unique([documentVersionId, page])
+}
+
+// The source guide of one document version (Section 4.1): a short summary and the key topics in
+// the language of the source, with an English version, generated once per version by the configured
+// generator. A table of its own, so that a guide of the frozen snapshot never touches its chunk rows.
+model SourceGuide {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  documentVersionId String          @unique @db.Uuid
+  documentVersion   DocumentVersion @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  language          Language
+  summary           String
+  topics            String[]
+  // Null when the source is in English, whose summary and topics are already English
+  summaryEn         String?
+  topicsEn          String[]
+  model             String
+  // The configured endpoint slug that served the guide (near-ai/fp8), or the configured list when
+  // the response named no endpoint
+  provider          String
+  // The endpoint's display name as OpenRouter's response gives it (Near AI); null when not named
+  servedBy          String?
+  inputTokens       Int             @default(0)
+  outputTokens      Int             @default(0)
+  // From the model's published price; null when the price is unknown
+  costUsd           Float?
+  createdAt         DateTime        @default(now())
+}
+
+model Tag {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  // Lower case, the form the API uses
+  slug        String        @unique
+  labelHu     String
+  labelEn     String
+  // Optional facet that orders the library: topic, audience, unit
+  group       String?
+  description String?
+  colour      String?
+  version     Int           @default(1)
+  createdById String?       @db.Uuid
+  createdBy   User?         @relation("TagCreatedBy", fields: [createdById], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  sources     SourceTag[]
+  documents   DocumentTag[]
+}
+
+model SourceTag {
+  sourceId String @db.Uuid
+  source   Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  tagId    String @db.Uuid
+  tag      Tag    @relation(fields: [tagId], references: [id])
+
+  @@id([sourceId, tagId])
+  @@index([tagId])
+}
+
+model DocumentTag {
+  documentId String   @db.Uuid
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  tagId      String   @db.Uuid
+  tag        Tag      @relation(fields: [tagId], references: [id])
+
+  @@id([documentId, tagId])
+  @@index([tagId])
+}
+
+model Chunk {
+  id                   String             @id @default(uuid(7)) @db.Uuid
+  documentVersionId    String             @db.Uuid
+  documentVersion      DocumentVersion    @relation(fields: [documentVersionId], references: [id], onDelete: Cascade)
+  chunkConfigurationId String             @db.Uuid
+  chunkConfiguration   ChunkConfiguration @relation(fields: [chunkConfigurationId], references: [id])
+  chunkIndex           Int
+  text                 String
+  // Heading path and passage-prefix reserve included (Section 5.4)
+  tokenCount           Int
+  contentHash          String
+  headingPath          String[]
+  sectionNumber        String?
+  page                 Int?
+  // Span of the body in the normalised text of the document version (Sections 4.1 and 10.1)
+  bodyStart            Int
+  bodyEnd              Int
+  // Copied from the document for filtering
+  language             Language
+  programmes           String[]
+  documentType         DocumentType
+  validFrom            DateTime?          @db.Date
+  validTo              DateTime?          @db.Date
+  tags                 String[]
+
+  @@unique([documentVersionId, chunkConfigurationId, chunkIndex])
+  @@index([chunkConfigurationId, contentHash])
+}
+
+// One BM25 index generation per row (Sections 5.6 and 5.7): the number is claimed here before the
+// file is written, so the laptop's command line and the server's worker, which write to different
+// data directories, never write two different files under one number. `origin` is `build` for a
+// whole-corpus build of the command line (the evaluation builds among them) and `job` for an index
+// job of the worker; the cleanup removes only `job` generations.
+model IndexGeneration {
+  id                   String             @id @default(uuid(7)) @db.Uuid
+  chunkConfigurationId String             @db.Uuid
+  chunkConfiguration   ChunkConfiguration @relation(fields: [chunkConfigurationId], references: [id])
+  generation           Int
+  origin               String
+  host                 String
+  createdAt            DateTime           @default(now())
+
+  @@unique([chunkConfigurationId, generation])
+}
+
+model ChunkConfiguration {
+  id          String                @id @default(uuid(7)) @db.Uuid
+  name        String                @unique
+  strategy    ChunkStrategy
+  // Cap in tokens, heading path and passage-prefix reserve included
+  size        Int
+  overlap     Int
+  // Pinned tokeniser identifier, the same for every configuration of the evaluation
+  tokeniser   String
+  chunks      Chunk[]
+  active      ActiveConfiguration[]
+  jobs        IngestionJob[]
+  runs        EvaluationRun[]
+  generations IndexGeneration[]
+}
+
+// The vector table of a configuration is chunk_embedding_<name>, so the name is a slug
+model EmbeddingConfiguration {
+  id             String                @id @default(uuid(7)) @db.Uuid
+  name           String                @unique
+  model          String
+  // Base URL of an OpenAI-compatible embeddings API
+  endpoint       String
+  // Upstream provider the request is pinned to; part of the configuration (Section 4.1)
+  provider       String
+  dimensions     Int
+  passagePrefix  String                @default("")
+  queryPrefix    String                @default("")
+  maxInputTokens Int
+  // Cosine evidence threshold, null until calibrated
+  threshold      Float?
+  active         ActiveConfiguration[]
+  jobs           IngestionJob[]
+  runs           EvaluationRun[]
+}
+
+model RerankerConfiguration {
+  id                String                @id @default(uuid(7)) @db.Uuid
+  name              String                @unique
+  model             String
+  endpoint          String
+  provider          String
+  depth             Int                   @default(10)
+  maxDocumentTokens Int                   @default(256)
+  // Relevance evidence threshold, null until calibrated
+  threshold         Float?
+  active            ActiveConfiguration[]
+  runs              EvaluationRun[]
+}
+
+// 4.2 Users and conversations
+
+enum Role {
+  student
+  administrator
+}
+
+enum ProfileOrigin {
+  manual
+  neptun
+}
+
+enum ModuleKind {
+  neptun
+  email
+  calendar
+  lms
+  custom
+}
+
+enum ModuleStatus {
+  active
+  expired
+  unlinked
+}
+
+enum MessageRole {
+  user
+  assistant
+  tool
+}
+
+enum Branch {
+  document
+  personal
+}
+
+model User {
+  id               String            @id @default(uuid(7)) @db.Uuid
+  email            String            @unique
+  // Full name, asked at registration; nullable so that earlier accounts and administrators stay
+  // valid, and the completion gate asks a student without one (Section 8.5)
+  name             String?
+  passwordHash     String
+  role             Role              @default(student)
+  createdAt        DateTime          @default(now())
+  profile          StudentProfile?
+  modules          ModuleLink[]
+  credentials      ModuleCredential[]
+  conversations    Conversation[]
+  createdSources   Source[]          @relation("SourceCreatedBy")
+  updatedSources   Source[]          @relation("SourceUpdatedBy")
+  uploadedVersions DocumentVersion[] @relation("VersionUploadedBy")
+  createdTags      Tag[]             @relation("TagCreatedBy")
+  requestedJobs    IngestionJob[]    @relation("JobRequestedBy")
+  sessions         Session[]
+}
+
+// One assistant login (Section 9). The id is the `sid` claim of the access token, kept across
+// rotation and the key of the in-process session store (Section 8.2). Only the SHA-256 of the
+// refresh token is stored; the previous hash lets a reused refresh token end the session.
+model Session {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @db.Uuid
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshHash  String    @unique
+  previousHash String?
+  createdAt    DateTime  @default(now())
+  rotatedAt    DateTime  @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+
+  @@index([userId])
+  @@index([previousHash])
+}
+
+// Only settings the student confirms are kept; no Neptun record value is stored (Section 4.4)
+model StudentProfile {
+  userId                    String        @id @db.Uuid
+  user                      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // The known programme the student's text resolves to: the value the retrieval filter reads; null
+  // when the text names no known programme, so that no programme filter applies (Section 8.5)
+  programme                 String?
+  // The programme and the specialisation as the student typed them (free text, Section 8.5)
+  programmeText             String?
+  // The known specialisation the text resolves to, or the text itself
+  specialisation            String?
+  specialisationText        String?
+  semester                  Int?
+  answerLanguage            Language      @default(hu)
+  personalisation           Boolean       @default(true)
+  programmeOrigin           ProfileOrigin @default(manual)
+  programmeConfirmedAt      DateTime?
+  specialisationOrigin      ProfileOrigin @default(manual)
+  specialisationConfirmedAt DateTime?
+  semesterOrigin            ProfileOrigin @default(manual)
+  semesterConfirmedAt       DateTime?
+  version                   Int           @default(1)
+  updatedAt                 DateTime      @updatedAt
+}
+
+// The state of a linked module, without any secret (Section 8.2)
+model ModuleLink {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  userId          String       @db.Uuid
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module          ModuleKind
+  status          ModuleStatus
+  scopes          String[]
+  linkedAt        DateTime     @default(now())
+  lastRefreshedAt DateTime?
+  expiresAt       DateTime?
+
+  @@unique([userId, module])
+}
+
+// The kept credentials of a linked module (Section 8.2, the kept link of Thu 22 Oct 2026): the Neptun
+// code, the password and the granted scopes sealed under the server key, so that every session of
+// the account links by itself. The sealed text is null once Neptun refused the credentials.
+model ModuleCredential {
+  userId        String     @db.Uuid
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module        ModuleKind
+  ciphertext    String?
+  savedAt       DateTime   @default(now())
+  lastUsedAt    DateTime?
+  lastOutcome   String?
+  lastOutcomeAt DateTime?
+
+  @@id([userId, module])
+}
+
+model Conversation {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?
+  // Generated only from turns without Neptun tool results (Section 7.5)
+  synopsis  String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  @@index([userId, updatedAt])
+}
+
+model Message {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  conversationId String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  text           String
+  language       Language?
+  branch         Branch?
+  toolNames      String[]
+  // Document traces carry the full retrieval trace; personal traces only identifiers and error codes
+  trace          Json?
+  citedChunkIds  String[]     @db.Uuid
+  // Denormalised copy of what the sources panel shows (Section 4.2)
+  citedSources   Json?
+  createdAt      DateTime     @default(now())
+  feedback       Feedback[]
+
+  @@index([conversationId, createdAt])
+}
+
+model Feedback {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  messageId String   @db.Uuid
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@index([messageId])
+}
+
+// 4.3 Operations
+
+enum IngestionStage {
+  fetch
+  parse
+  chunk
+  embed
+  index
+  switch
+  // The source guide of the current version, after the switch (Section 4.1)
+  guide
+  // A discovery run of the admin page (Section 5.1); trigger `discovery`
+  discover
+}
+
+enum IngestionStatus {
+  queued
+  running
+  succeeded
+  failed
+  skipped_unchanged
+}
+
+enum IngestionTrigger {
+  schedule
+  administrator
+  discovery
+}
+
+enum RegistrySubject {
+  source
+  document
+  tag
+  // A whole-corpus job request; the subject id is the id of the job
+  corpus
+  // A discovery run and its candidates; the subject id is the id of the run
+  discovery
+  // An account an administrator managed (password reset, role, removal); the subject id is the
+  // id of the user (migration 20261027120000_user_management)
+  user
+}
+
+enum RegistryAction {
+  created
+  edited
+  disabled
+  fetched
+  unchanged
+  changed
+  discovered
+  approved
+  enabled
+  excluded
+  missing
+  failed
+  uploaded
+  reindexed
+  tagged
+  untagged
+  deleted
+  accepted
+  rejected
+}
+
+enum RetrievalMethod {
+  bm25
+  dense
+  hybrid
+}
+
+model IngestionJob {
+  id                       String                  @id @default(uuid(7)) @db.Uuid
+  // Null for a whole-corpus run
+  sourceId                 String?                 @db.Uuid
+  source                   Source?                 @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  // Null for a source run
+  documentId               String?                 @db.Uuid
+  document                 Document?               @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  stage                    IngestionStage
+  status                   IngestionStatus         @default(queued)
+  trigger                  IngestionTrigger
+  requestedById            String?                 @db.Uuid
+  requestedBy              User?                   @relation("JobRequestedBy", fields: [requestedById], references: [id])
+  startedAt                DateTime?
+  finishedAt               DateTime?
+  error                    String?
+  documentsCount           Int                     @default(0)
+  chunksCount              Int                     @default(0)
+  chunkConfigurationId     String?                 @db.Uuid
+  chunkConfiguration       ChunkConfiguration?     @relation(fields: [chunkConfigurationId], references: [id])
+  embeddingConfigurationId String?                 @db.Uuid
+  embeddingConfiguration   EmbeddingConfiguration? @relation(fields: [embeddingConfigurationId], references: [id])
+  createdAt                DateTime                @default(now())
+  // Who runs the job: "worker:<name>" for the queue worker, "cli:<host>:<pid>" for the command line;
+  // the worker's start-up recovery fails only its own running jobs and stale ones (Section 3.3)
+  claimedBy                String?
+
+  @@index([status, stage, createdAt])
+  @@index([sourceId])
+  @@index([documentId])
+}
+
+// The change history of the registry; holds no personal data beyond an administrator's user id
+model RegistryEvent {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  subject   RegistrySubject
+  subjectId String          @db.Uuid
+  // Null for a tag
+  sourceId  String?         @db.Uuid
+  source    Source?         @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  // "fetcher" or the id of an administrator
+  actor     String
+  action    RegistryAction
+  detail    Json?
+  at        DateTime        @default(now())
+
+  @@index([subject, subjectId, at])
+  @@index([sourceId, at])
+}
+
+enum DiscoveryOrigin {
+  sitemap
+  crawl
+  web
+}
+
+enum CandidateStatus {
+  proposed
+  accepted
+  rejected
+  duplicate
+}
+
+// A discovery run of the admin page (Section 5.1): a topic, the worker job that runs it, and the
+// candidate sources it found on the allowed hosts and, when asked, through a web search
+model DiscoveryRun {
+  id            String               @id @default(uuid(7)) @db.Uuid
+  topic         String
+  // Lower case and trimmed, so that a later run of the same topic finds its rejections
+  topicKey      String
+  webSearch     Boolean              @default(false)
+  jobId         String?              @unique @db.Uuid
+  status        IngestionStatus      @default(queued)
+  requestedById String?              @db.Uuid
+  createdAt     DateTime             @default(now())
+  finishedAt    DateTime?
+  error         String?
+  // Counts and costs of the run: pages fetched, candidates embedded, web results, USD
+  stats         Json?
+  candidates    DiscoveryCandidate[]
+
+  @@index([topicKey, createdAt])
+  @@index([createdAt])
+}
+
+model DiscoveryCandidate {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  runId     String          @db.Uuid
+  run       DiscoveryRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
+  url       String
+  title     String
+  // pdf, docx, xlsx, html, text or other, from the MIME type or the extension
+  type      String
+  snippet   String?
+  score     Float
+  origin    DiscoveryOrigin
+  status    CandidateStatus @default(proposed)
+  // The source an accepted candidate became, or the existing source of a duplicate
+  sourceId  String?         @db.Uuid
+  decidedBy String?         @db.Uuid
+  decidedAt DateTime?
+
+  @@unique([runId, url])
+  @@index([url, status])
+}
+
+// Single row (id = 1, enforced by a check constraint in the migration), read once per request
+model ActiveConfiguration {
+  id                       Int                    @id @default(1)
+  chunkConfigurationId     String                 @db.Uuid
+  chunkConfiguration       ChunkConfiguration     @relation(fields: [chunkConfigurationId], references: [id])
+  embeddingConfigurationId String                 @db.Uuid
+  embeddingConfiguration   EmbeddingConfiguration @relation(fields: [embeddingConfigurationId], references: [id])
+  retrievalMethod          RetrievalMethod
+  rerankingEnabled         Boolean                @default(false)
+  rerankerConfigurationId  String?                @db.Uuid
+  rerankerConfiguration    RerankerConfiguration? @relation(fields: [rerankerConfigurationId], references: [id])
+  contextTokenBudget       Int
+  // N candidates per branch
+  candidates               Int
+  rrfK                     Int
+  // Names the BM25 index file the retrieval module must have loaded (Section 5.6)
+  bm25Generation           Int
+  activatedAt              DateTime               @default(now())
+}
+
+model EvaluationRun {
+  id                       String                 @id @default(uuid(7)) @db.Uuid
+  name                     String
+  stage                    String
+  chunkConfigurationId     String                 @db.Uuid
+  chunkConfiguration       ChunkConfiguration     @relation(fields: [chunkConfigurationId], references: [id])
+  embeddingConfigurationId String                 @db.Uuid
+  embeddingConfiguration   EmbeddingConfiguration @relation(fields: [embeddingConfigurationId], references: [id])
+  retrievalMethod          RetrievalMethod
+  reranking                Boolean
+  rerankerConfigurationId  String?                @db.Uuid
+  rerankerConfiguration    RerankerConfiguration? @relation(fields: [rerankerConfigurationId], references: [id])
+  rrfK                     Int
+  questionSetChecksum      String
+  corpusSnapshotDate       DateTime               @db.Date
+  // Code tag of the parsers and chunkers
+  codeTag                  String
+  seed                     Int
+  startedAt                DateTime               @default(now())
+  finishedAt               DateTime?
+  summary                  Json?
+  results                  EvaluationResult[]
+}
+
+model EvaluationResult {
+  runId          String        @db.Uuid
+  run            EvaluationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  questionId     String
+  rankedChunkIds String[]      @db.Uuid
+  metrics        Json
+  latencyMs      Int
+
+  @@id([runId, questionId])
+}
+
+// Vector tables (Section 4.1): one per embedding configuration, created by the raw SQL migration
+// and listed as external in prisma.config.ts. Queried through $queryRaw, never through the client API.
+
+model ChunkEmbeddingE5Large {
+  chunkId              String                      @id @map("chunk_id") @db.Uuid
+  chunkConfigurationId String                      @map("chunk_configuration_id") @db.Uuid
+  embedding            Unsupported("vector(1024)")
+
+  @@map("chunk_embedding_e5_large")
+}
+
+model ChunkEmbeddingBgeM3 {
+  chunkId              String                      @id @map("chunk_id") @db.Uuid
+  chunkConfigurationId String                      @map("chunk_configuration_id") @db.Uuid
+  embedding            Unsupported("vector(1024)")
+
+  @@map("chunk_embedding_bge_m3")
+}
+
+model ChunkEmbeddingQwen34b {
+  chunkId              String                       @id @map("chunk_id") @db.Uuid
+  chunkConfigurationId String                       @map("chunk_configuration_id") @db.Uuid
+  embedding            Unsupported("halfvec(2560)")
+
+  @@map("chunk_embedding_qwen3_4b")
+}

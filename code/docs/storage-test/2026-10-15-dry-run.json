@@ -1,0 +1,404 @@
+{
+ "mode": "dry run",
+ "startedAt": "2026-10-15T19:43:59.308Z",
+ "verdict": "dry run (not a decision): rejected",
+ "configuration": {
+  "chunk": {
+   "name": "structure-512-64",
+   "strategy": "structure",
+   "size": 512,
+   "overlap": 64,
+   "tokeniser": "FacebookAI/xlm-roberta-base@e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+  },
+  "embedding": {
+   "name": "e5_large",
+   "model": "intfloat/multilingual-e5-large",
+   "provider": "DeepInfra",
+   "dimensions": 1024,
+   "passagePrefix": "passage: ",
+   "queryPrefix": "query: "
+  },
+  "retrieval": {
+   "method": "hybrid",
+   "candidates": 30,
+   "rrfK": 10,
+   "reranking": false
+  },
+  "hnsw": {
+   "m": 16,
+   "efConstruction": 64,
+   "efSearch": 100,
+   "iterativeScan": "strict_order"
+  }
+ },
+ "snapshot": {
+  "manifest": "corpus/snapshot-manifest.json",
+  "dumps": [
+   "corpus/dump/snapshot-2026-10-12.jsonl",
+   "corpus/dump/subjects-2026-10-14.jsonl"
+  ]
+ },
+ "corpus": {
+  "documents": 103,
+  "chunks": 1464,
+  "passageTokens": 422610,
+  "queryTokens": 1354,
+  "queries": 50,
+  "filterSets": [
+   {
+    "name": "none",
+    "filters": {}
+   },
+   {
+    "name": "date",
+    "filters": {
+     "date": "2026-10-19"
+    }
+   },
+   {
+    "name": "programme+date",
+    "filters": {
+     "programme": "Mérnökinformatikus BSc (nappali, F tanterv)",
+     "date": "2026-10-19"
+    }
+   },
+   {
+    "name": "regulation+date",
+    "filters": {
+     "documentTypes": [
+      "regulation"
+     ],
+     "date": "2026-10-19"
+    }
+   },
+   {
+    "name": "subject+curriculum+programme",
+    "filters": {
+     "documentTypes": [
+      "subject_sheet",
+      "curriculum"
+     ],
+     "programme": "Mérnökinformatikus BSc (nappali, F tanterv)"
+    }
+   },
+   {
+    "name": "calendar+date",
+    "filters": {
+     "documentTypes": [
+      "calendar"
+     ],
+     "date": "2026-10-19"
+    }
+   }
+  ]
+ },
+ "estimate": {
+  "tokens": 423964,
+  "usd": 0.00423964,
+  "minutes": 12.61797619047619
+ },
+ "embedding": {
+  "model": null,
+  "note": "seeded random unit vectors (seed 20261019); queries are the vector of their source chunk moved by noise 0.8; no model call",
+  "seconds": 0.06
+ },
+ "timings": {
+  "chunkingSeconds": 1.95,
+  "secondChunkingSeconds": 1.87,
+  "rowsSeconds": 1.66,
+  "vectorsSeconds": 12.68,
+  "reindexSeconds": 0.78,
+  "bm25": {
+   "buildSeconds": 0.15,
+   "writeSeconds": 0.04,
+   "loadSeconds": 0.05,
+   "heapDeltaMb": 1,
+   "fileBytes": 251975
+  },
+  "recallSeconds": 74.74,
+  "explainSeconds": 359.88
+ },
+ "recall": {
+  "none": {
+   "lists": 100,
+   "hnswMeanRecall": 0.959,
+   "hnswMinRecall": 0.8666666666666667,
+   "plannedMeanRecall": 1,
+   "complete": 100,
+   "meanEligible": 30
+  },
+  "date": {
+   "lists": 100,
+   "hnswMeanRecall": 0.96,
+   "hnswMinRecall": 0.8666666666666667,
+   "plannedMeanRecall": 1,
+   "complete": 100,
+   "meanEligible": 30
+  },
+  "programme+date": {
+   "lists": 100,
+   "hnswMeanRecall": 0.96,
+   "hnswMinRecall": 0.8666666666666667,
+   "plannedMeanRecall": 1,
+   "complete": 100,
+   "meanEligible": 30
+  },
+  "regulation+date": {
+   "lists": 100,
+   "hnswMeanRecall": 0.963,
+   "hnswMinRecall": 0.8666666666666667,
+   "plannedMeanRecall": 1,
+   "complete": 100,
+   "meanEligible": 30
+  },
+  "subject+curriculum+programme": {
+   "lists": 100,
+   "hnswMeanRecall": 0.977,
+   "hnswMinRecall": 0.8666666666666667,
+   "plannedMeanRecall": 1,
+   "complete": 100,
+   "meanEligible": 15.5
+  },
+  "calendar+date": {
+   "lists": 100,
+   "hnswMeanRecall": 0.997,
+   "hnswMinRecall": 0.6666666666666666,
+   "plannedMeanRecall": 1,
+   "complete": 99,
+   "meanEligible": 1.5
+  }
+ },
+ "plansUsingHnswBySet": {
+  "none": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  },
+  "date": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  },
+  "programme+date": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  },
+  "regulation+date": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  },
+  "subject+curriculum+programme": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  },
+  "calendar+date": {
+   "planned": 0,
+   "forced": 100,
+   "of": 100
+  }
+ },
+ "latency": {
+  "retrieveThroughTunnelMs": {
+   "n": 600,
+   "mean": 580.509,
+   "p50": 552.705,
+   "p95": 800.766,
+   "max": 1801.556
+  },
+  "bm25Ms": {
+   "n": 600,
+   "mean": 0.162,
+   "p50": 0.146,
+   "p95": 0.312,
+   "max": 0.445
+  },
+  "denseThroughTunnelMs": {
+   "n": 600,
+   "mean": 580.298,
+   "p50": 552.433,
+   "p95": 800.674,
+   "max": 1801.465
+  },
+  "denseServerMs": {
+   "n": 600,
+   "mean": 8.099,
+   "p50": 7.361,
+   "p95": 14.715,
+   "max": 146.337
+  },
+  "denseServerForcedHnswMs": {
+   "n": 600,
+   "mean": 11.667,
+   "p50": 9.984,
+   "p95": 18.576,
+   "max": 206.05
+  },
+  "roundTripMs": {
+   "n": 50,
+   "mean": 49.164,
+   "p50": 45.434,
+   "p95": 64.762,
+   "max": 136.591
+  }
+ },
+ "reproducibility": {
+  "chunkSetDeterministic": true,
+  "identicalBm25": 300,
+  "identicalDense": 300,
+  "identicalFused": 300,
+  "requests": 300
+ },
+ "bm25RebuildEqual": true,
+ "sizes": {
+  "vectorTableBytes": 20668416,
+  "hnswIndexBytes": 12001280,
+  "chunkTableBytes": 2777088
+ },
+ "restore": {
+  "dumpSeconds": 1.461,
+  "restoreSeconds": 1.873,
+  "dumpBytes": 7846333,
+  "vectorRows": 1464,
+  "restoredVectorRows": 1464,
+  "vectorChecksumEqual": true,
+  "chunkRows": 1464,
+  "restoredChunkRows": 1464,
+  "hnswIndexRestored": true,
+  "memoryBytes": 336248832,
+  "memoryPeakBytes": 411549696,
+  "memoryLimitBytes": 4294967296
+ },
+ "criteria": [
+  {
+   "id": "R1",
+   "title": "Chunking of both dumps (laptop)",
+   "measured": "1.95 s",
+   "threshold": "<= 300 s",
+   "outcome": "pass"
+  },
+  {
+   "id": "R2",
+   "title": "Load of the rows and vectors with the HNSW index in place",
+   "measured": "14.34 s",
+   "threshold": "<= 600 s",
+   "outcome": "pass"
+  },
+  {
+   "id": "R3",
+   "title": "Full HNSW rebuild (REINDEX) on the KVM8",
+   "measured": "0.78 s",
+   "threshold": "<= 300 s",
+   "outcome": "pass"
+  },
+  {
+   "id": "R4",
+   "title": "Embedding of the chunks and queries",
+   "measured": "not run; estimate 423964 tokens, USD 0.0042, 12.6 min",
+   "threshold": "<= USD 0.05 and <= 45 min",
+   "outcome": "not run"
+  },
+  {
+   "id": "B1",
+   "title": "BM25 index build",
+   "measured": "0.15 s",
+   "threshold": "<= 60 s",
+   "outcome": "pass"
+  },
+  {
+   "id": "B2",
+   "title": "BM25 index file load",
+   "measured": "0.05 s",
+   "threshold": "<= 5 s",
+   "outcome": "pass"
+  },
+  {
+   "id": "B3",
+   "title": "BM25 index file size",
+   "measured": "0.24 MB",
+   "threshold": "<= 50 MB",
+   "outcome": "pass"
+  },
+  {
+   "id": "F1",
+   "title": "HNSW recall@30 against exact search, per filter set (HNSW path forced)",
+   "measured": "mean 0.959 (lowest set), min 0.667; HNSW in 600 of 600 forced plans",
+   "threshold": "mean >= 0.95 per set, every list >= 0.8, HNSW in every forced plan",
+   "outcome": "fail"
+  },
+  {
+   "id": "F2",
+   "title": "Filtered dense lists (planned and forced HNSW) as long as the exact lists",
+   "measured": "599 of 600",
+   "threshold": "all",
+   "outcome": "fail"
+  },
+  {
+   "id": "F3",
+   "title": "BM25 filtering in scoring equals filtering afterwards",
+   "measured": "300 of 300",
+   "threshold": "all",
+   "outcome": "pass"
+  },
+  {
+   "id": "F4",
+   "title": "BM25 file, vector table and Chunk rows hold the same chunks",
+   "measured": "equal",
+   "threshold": "equal",
+   "outcome": "pass"
+  },
+  {
+   "id": "L1",
+   "title": "Dense query, server-side time, p95",
+   "measured": "14.715 ms",
+   "threshold": "<= 50 ms",
+   "outcome": "pass"
+  },
+  {
+   "id": "L2",
+   "title": "BM25 search, p95 (laptop)",
+   "measured": "0.312 ms",
+   "threshold": "<= 50 ms",
+   "outcome": "pass"
+  },
+  {
+   "id": "D1",
+   "title": "Reproducibility: chunk set and rankings of two runs",
+   "measured": "chunk set equal; identical BM25 300, dense 300, fused 300 of 300",
+   "threshold": "all identical",
+   "outcome": "pass"
+  },
+  {
+   "id": "K1",
+   "title": "Backup and restore (pg_dump, pg_restore into a scratch database; BM25 file rebuilt from the rows)",
+   "measured": "3.3 s; vectors 1464/1464, checksum equal, HNSW restored; BM25 rebuild byte-identical",
+   "threshold": "<= 300 s, all equal",
+   "outcome": "pass"
+  },
+  {
+   "id": "S1",
+   "title": "Simplicity: no migration, no new table, no new service; database within its memory limit",
+   "measured": "migrations 4 -> 4, tables 27 -> 27, memory peak 392.48 of 4096 MB",
+   "threshold": "unchanged; peak below the limit",
+   "outcome": "pass"
+  }
+ ],
+ "code": {
+  "commit": "26dff4cbbd2805f185b082e17f35dfa4791e1d8a",
+  "dirty": true
+ },
+ "machine": {
+  "laptop": {
+   "cpu": "Intel(R) Core(TM) i7-14650HX",
+   "cpus": 24,
+   "memoryGb": 64,
+   "platform": "win32 10.0.26200",
+   "arch": "x64",
+   "node": "24.21.0"
+  },
+  "database": "KVM8, rag-db (pgvector/pgvector:0.8.6-pg17), limit 2 CPUs and 4 GB, through the SSH tunnel"
+ },
+ "finishedAt": "2026-10-15T19:57:39.011Z"
+}

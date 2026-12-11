@@ -1,0 +1,83 @@
+{
+  "metric": "recall@5",
+  "stratum": "both-language",
+  "questions": 24,
+  "pairs": 12,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-384-0-bge_m3-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-bge_m3-dense",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/model/fixed-384-0-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.875,
+      "leader": false,
+      "interval": {
+        "difference": -0.041666666666666664,
+        "lower": "-Infinity",
+        "upper": 0.11231637379224627,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.09649802426406819,
+        "degenerate": 1140
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 1,
+      "worse": 1,
+      "tied": 10
+    },
+    {
+      "id": "fixed-384-0-bge_m3-dense",
+      "mean": 0.9166666666666666,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "mean": 0.875,
+      "leader": false,
+      "interval": {
+        "difference": -0.041666666666666664,
+        "lower": "-Infinity",
+        "upper": 0.08906146247928265,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.0743235487513204,
+        "degenerate": 318
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 1,
+      "worse": 2,
+      "tied": 9
+    }
+  ],
+  "leader": "fixed-384-0-bge_m3-dense",
+  "selected": "fixed-384-0-e5_large-dense"
+}

@@ -1,0 +1,4 @@
+configuration,mean,leader,difference,lower,upper,interval_method,standard_error,degenerate_resamples,better,worse,tied,sign_p,distinguished
+fixed-384-0-e5_large-hybrid,0.6083333333333333,false,-0.125,-0.2345237084303364,-0.03587019491127705,paired cluster bootstrap-t,0.049057203297806315,1,1,8,21,0.0390625,true
+fixed-384-0-bge_m3-hybrid,0.65,false,-0.08333333333333333,-0.19160377268903883,0.012101496217778743,paired cluster bootstrap-t,0.04844319658134832,0,2,7,21,0.1796875,false
+fixed-384-0-qwen3_4b-hybrid,0.7333333333333333,true,,,,,,,0,0,0,,false

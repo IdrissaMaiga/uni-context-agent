@@ -1,0 +1,95 @@
+%% Consultation log: the form of the guide's Appendix 8, element by element
+%% (the positions are explained in thesis.sty, "Official forms"), with its
+%% four rows.  The applicable choice is underlined in the title line and in
+%% the course sentence, as the form's footnote asks.  The logo and the
+%% faculty line follow the faculty's Word template Consultation-log.docx
+%% (April 2026): its logo picture (figures/oe-logo-log.png) and the faculty
+%% name in 8 bp upright type (the template misspells it "Isformatics").
+%% Row 1 carries the consultation held on 14 Sept 2026; the other date
+%% cells, which hold the grey prompt "Dátum" of the template's date fields,
+%% stay empty until a consultation is held for them, and so is "Number of
+%% the work" until the faculty gives the number.  Each value follows its
+%% label and the full stops of the form run on to the end of the line, on
+%% the page grid of Word's dotted leaders (each dotted field is a paragraph
+%% from the page edge, indented to its column); a title longer than its
+%% line continues on the next line inside the same row, so every row keeps
+%% its place.  In the final PDF the signed scan replaces this page (see
+%% \signedpage in main.tex).
+\ifdefstrequal{\thesisEducationalID}{\thesisEducationalIDplaceholder}{%
+  \PackageWarningNoLine{thesis}{Educational ID number (\string\thesisEducationalID) still holds
+    the placeholder "\thesisEducationalIDplaceholder" on the consultation log}}{}
+\formpage{%
+  % frame and header row
+  \formrule{84.744}{86.78}{539.16}{87.26}%
+  \formrule{84.744}{86.78}{85.224}{668.5}%
+  \formrule{538.68}{86.78}{539.16}{668.5}%
+  \formrule{84.744}{121.7}{539.16}{122.18}%
+  \formrule{84.744}{668.02}{539.16}{668.5}%
+  \formimage{87.8}{87.2}{50.2}{28.0}{oe-logo-log}%
+  \formtext[r]{535.1}{113.7}{\fontsize{8bp}{9.2bp}\selectfont \formnokern{\thesisFaculty}}%
+  \formtext[c]{311.8}{131.5}{\fontsize{9bp}{10.35bp}\selectfont\bfseries
+    \formul[0.0952em]{\formnokern{THESIS}}\formnokern{/THESIS PROJECT/THESIS WORK}}%
+  \formtext[c]{311.8}{154.3}{\fontsize{15.96bp}{18.35bp}\selectfont\bfseries \formnokern{Consultation log}}%
+  % fields in two columns
+  \formfont{11.04}{12.7}%
+  \formpar{0}{175.1}{284.4}{\leftskip=87.9bp\relax\parfillskip=0pt Student{}'{}s name: \thesisAuthor\formleaders}%
+  \formpar{0}{175.1}{535.6}{\leftskip=357.3bp\relax\parfillskip=0pt Number of the work:\ \formleaders}%
+  \formpar{0}{200.1}{284.4}{\leftskip=87.9bp\relax\parfillskip=0pt Educational ID number: \thesisEducationalID\formleaders}%
+  \formtext{357.3}{200.1}{Name of program, specialization:}%
+  \formpar{0}{225.0}{284.4}{\leftskip=87.9bp\relax\parfillskip=0pt Neptun ID: \thesisNeptun\formleaders}%
+  \formpar{0}{225.0}{535.6}{\leftskip=358.9bp\relax\parfillskip=0pt \formfit{176.4bp}{\thesisProgram,}\formleaders}%
+  \formpar{0}{250.0}{284.4}{\leftskip=87.9bp\relax\parfillskip=0pt Registration number: \thesisRegNo\formleaders}%
+  \formpar{0}{250.0}{535.6}{\leftskip=358.9bp\relax\parfillskip=0pt \formfit{176.4bp}{\thesisSpecialization}\formleaders}%
+  % fields across the page
+  \formpar{0}{278.4}{535.6}{\RaggedRight\leftskip=87.9bp\relax\parfillskip=0pt
+    Title of the thesis/thesis work in Hungarian: \thesisTitleHU\formleaders}%
+  \formpar{0}{303.4}{535.6}{\RaggedRight\leftskip=87.9bp\relax\parfillskip=0pt
+    Title of the thesis/thesis work in English: \thesisTitleEN\formleaders}%
+  \formpar{0}{331.7}{535.6}{\leftskip=87.9bp\relax\parfillskip=0pt
+    Name of the internal (faculty) supervisor: \thesisSupervisor\formleaders}%
+  \formpar{0}{356.7}{535.6}{\leftskip=87.9bp\relax\parfillskip=0pt
+    Name of the external supervisor:\ifdefempty{\thesisExternalSupervisor}{}{ \thesisExternalSupervisor}\formleaders}%
+  \formpar{0}{381.6}{535.6}{\leftskip=87.9bp\relax\parfillskip=0pt
+    Place of work of external consultant:\ifdefempty{\thesisExternalWorkplace}{}{ \thesisExternalWorkplace}\formleaders}%
+  % table: shaded header row, rules, headings, row numbers
+  {\color[gray]{0.949}%
+   \formrule{85.224}{396.886}{112.944}{423.55}%
+   \formrule{113.42}{396.886}{183.284}{423.55}%
+   \formrule{183.77}{396.886}{438.46}{423.55}%
+   \formrule{438.94}{396.886}{538.684}{423.55}}%
+  \formrule{84.744}{396.29}{539.16}{396.77}%
+  \formrule{84.744}{423.55}{539.16}{424.03}%
+  \formrule{84.744}{445.27}{539.16}{445.75}%
+  \formrule{84.744}{467.11}{539.16}{467.59}%
+  \formrule{84.744}{488.83}{539.16}{489.31}%
+  \formrule{84.744}{510.55}{539.16}{511.03}%
+  \formrule{112.94}{396.29}{113.42}{511.03}%
+  \formrule{183.29}{396.29}{183.77}{511.03}%
+  \formrule{438.46}{396.29}{438.94}{511.03}%
+  % headings in bold italic small capitals: 9 bp capitals, word spaces
+  % and lower-case letters in the 6.96 bp size (\formsc is one such space)
+  {\fontsize{9bp}{10.35bp}\selectfont\bfseries\itshape
+   \def\formsc{{\fontsize{6.96bp}{8bp}\selectfont\ }}%
+   \formtext{88.7}{410.5}{OCC.}%
+   \formtext[c]{148.3}{410.5}{D{\fontsize{6.96bp}{8bp}\selectfont ATE}}%
+   \formtext[c]{311.1}{410.5}{T{}OPIC\formsc AND\formsc C{}ONTENT\formsc OF\formsc THE\formsc C{}ONSUL{}T{}A{}TION}%
+   \formtext[c]{488.8}{405.3}{SIGN{}A{}TURE\formsc OF\formsc SU-}%
+   \formtext[c]{488.8}{415.6}{PERVISOR}}%
+  {\fontsize{9.96bp}{11.45bp}\selectfont
+   \formtext{98.5}{435.3}{1.}%
+   \formtext{98.5}{457.0}{2.}%
+   \formtext{98.5}{478.7}{3.}%
+   \formtext{98.5}{500.6}{4.}%
+   % row 1: Consultation 1, held on Teams
+   \formtext[c]{148.3}{435.3}{14 Sept 2026}%
+   \formtext{187.0}{435.3}{\formfit{248bp}{Thesis description, worksheet, milestones, IP SCAN}}}%
+  % text below the table: kerned, as on the declaration; no ligatures
+  \formtext{87.9}{524.7}{The Consultation Log must be signed by any supervisor at least four times during each consultation.}%
+  \formtext{87.9}{543.3}{The supervisor may conf{}irm participation if the student arrives prepared, i.e., a substantive consulta-}%
+  \formtext{87.9}{556.0}{tion has taken place.}%
+  \formtext{87.9}{590.0}{The student has fulf{}illed the requirements of the \formul{Thesis}/Diploma Project/Thesis work course(s).}%
+  \formtext{87.9}{625.5}{\formissued}%
+  \formrule{361.63}{638.74}{538.68}{639.7}%
+  \formtext[c]{450.15}{650.0}{internal (faculty) supervisor}%
+  \formtext{87.9}{660.8}{\fontsize{6bp}{6.9bp}\selectfont * The appropriate underlined.}%
+}

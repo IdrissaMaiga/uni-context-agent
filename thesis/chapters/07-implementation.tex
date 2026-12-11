@@ -1,0 +1,118 @@
+\chapter{Implementation}\label{ch:implementation}
+
+This chapter describes how the design of Chapter~\ref{ch:architecture} was realised in the deployed build.
+
+\section{Technology Stack and Project Structure}\label{sec:impl-stack}
+
+The software is one pnpm workspace with two applications and nine packages. Under \texttt{apps}, \texttt{web} is the Next.js application and \texttt{worker} the ingestion worker. The package \texttt{shared} holds the block model, the configuration loader and the contracts for chunks, filters and the public interface. The model adapters are in \texttt{models}, the parsers, chunkers and pipeline stages in \texttt{ingestion}, and the database schema with the dense search in \texttt{db}. BM25, fusion, the reranking step, the evidence gate and context assembly form \texttt{retrieval}. The prompt, the tool loop and the answer stream form \texttt{generation}, beside \texttt{neptun}, \texttt{profile} and the evaluation harness in \texttt{eval}. The package \texttt{retrieval} imports neither the database nor a model, which reach it as injected functions.
+
+Everything is written in TypeScript~7 for Node.js~24. The packages have no build step. Node.js runs the TypeScript sources directly by stripping the types, and the compiler, restricted to erasable syntax, only checks them. Next.js compiles the same sources for the web application and emits a standalone server for the image.
+
+The web application uses Next.js~16~\cite{nextjs2026docs} with React~19. The database client is Prisma~7, and the database image provides PostgreSQL~17 with pgvector 0.8.6~\cite{postgresql2026docs,pgvector2026}. Model calls go through the AI SDK~7~\cite{aisdk2026docs} with its OpenRouter provider~\cite{openrouter2026docs}, except the reranker, which is called at the rerank endpoint of the gateway directly. The parsers use pdf.js~\cite{pdfjs2026}, cheerio~\cite{cheerio2026}, mammoth~\cite{mammoth2026} and exceljs~\cite{exceljs2026}. Zod validates external input, and Vitest~5 runs the tests.
+
+\section{Backend Services}\label{sec:impl-backend}
+
+\subsection{API Service and Endpoint Design}\label{sec:impl-api}
+
+The route handlers, most of them under \texttt{apps/web/app/api}, form the interface of the server. A route file checks the session and the limits and passes the request to a handler, in most cases in \texttt{apps/web/lib}, which receives its stores and services as arguments. The stores have a Prisma implementation and an in-memory one, so the handlers are tested without a database. Request bodies are parsed with Zod schemas.
+
+The routes form six groups: authentication with the account, the chat with its conversations and ratings, the profile with the Neptun link, the administrator's routes, the public read-only interface, and a health route. The chat route checks the access token, the CSRF token and the question limit of the account, and then returns the event stream of Section~\ref{sec:arch-memory}.
+
+A public read-only interface offers the retrieval alone, without generation and without account data. One resource returns the context blocks and the evidence decision for a question, and further resources list the sources, the documents and the tags. Its contract is a set of Zod schemas in \texttt{shared}. An OpenAPI~3.1 document is generated from them, and so are the definitions of the three read-only tools of a Model Context Protocol endpoint. Both forms call the same core functions and are limited per client address.
+
+\subsection{Ingestion Service and Job Scheduling}\label{sec:impl-ingestion}
+
+The worker (\texttt{apps/worker/src/loop.ts}) polls the job table and runs one job at a time. A job is claimed in a single \texttt{UPDATE} statement of the ingestion package whose subquery locks the oldest queued row with \texttt{FOR UPDATE SKIP LOCKED}, so two workers cannot take the same job. On a schedule the loop enqueues a fetch job for every source whose check interval has passed, and it fails jobs that have run beyond a stale limit.
+
+The stages of Section~\ref{sec:arch-ingestion} are modules of \texttt{packages/ingestion/src/pipeline}. The parser is selected from the content: the PDF marker, or the ZIP signature together with the name of the main part of a DOCX or XLSX file. HTML is recognised from its markup or its declared type, and plain text from its declared type alone. Pages sent to OCR are rendered with the WebAssembly image decoders of pdf.js, because without them the JBIG2 and JPEG~2000 images of scanned pages render blank.
+
+The chunk configurations of Section~\ref{sec:arch-chunking} sit behind one function, \texttt{chunkDocument}, with three strategies: structure, fixed and semantic. The embed stage writes the vector cache after every batch, so an interrupted build resumes without paying twice. The BM25 index is one compressed JSON file per chunk configuration and generation, opened with a flag that refuses an existing file.
+
+\subsection{Retrieval, Generation and Neptun Modules}\label{sec:impl-services}
+
+Retrieval is the function \texttt{retrieve} of \texttt{packages/retrieval}, to which \texttt{retrieveContext} adds context assembly. The BM25 index, the dense search, the embedder and the reranker are passed in, so the chat, the public interface and the evaluation harness call the same code with their own wiring. BM25 is an inverted index in memory, scored in TypeScript, with Snowball stemmers compiled to WebAssembly. Dense search is one SQL query that applies the filters in its \texttt{WHERE} clause and sets the two HNSW parameters of Section~\ref{sec:arch-storage} for its transaction only (Listing~\ref{lst:impl-dense}).
+
+\begin{lstlisting}[caption={Dense search with the HNSW parameters set per transaction (\texttt{packages/db/src/dense.ts}, trimmed)}, label={lst:impl-dense}]
+export async function searchDense(db: PrismaClient, options: DenseQueryOptions): Promise<DenseHitRow[]> {
+  const { sql, params } = denseSearchSql(options);
+  return db.$transaction(async tx => {
+    await tx.$executeRawUnsafe(`SET LOCAL hnsw.ef_search = ${HNSW_EF_SEARCH}`);
+    await tx.$executeRawUnsafe(`SET LOCAL hnsw.iterative_scan = strict_order`);
+    const rows = await tx.$queryRawUnsafe<Array<{ chunkId: string; similarity: number | string }>>(sql, ...params);
+    return rows.map(row => ({ chunkId: row.chunkId, similarity: Number(row.similarity) }));
+  });
+}
+\end{lstlisting}
+
+The active configuration is the production configuration of Section~\ref{sec:eval-results}, in which each subject row of a curriculum table is a record with its column names. The document processor recovers the two-level header of those tables, and the records are made when the chunks are cut, so the stored parse is unchanged. Activating a configuration changes configuration data only. The lexical branch and the fusion are implemented on the same path and are used by the evaluation and the tests, but the active configuration does not select them.
+
+One answer is produced in \texttt{packages/generation/src/pipeline.ts}: rewrite, retrieval, gate, tool loop and post-check. The loop is the \texttt{ToolLoopAgent} of the AI SDK, at temperature zero with a fixed seed. Text deltas pass through a sentence buffer, and each typed event is encoded as one server-sent event. Every adapter of \texttt{packages/models} bounds its requests with a timeout.
+
+Figure~\ref{fig:impl-sequence} follows one personal question through this pipeline. The \texttt{sources} event leaves before the generator is called. The post-check runs only after the last sentence has been sent, which is why the \texttt{done} event can replace the answer (Section~\ref{sec:arch-memory}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/impl-sequence}
+  \caption[Sequence of one answer that reads Neptun]{UML sequence diagram of one answer that reads Neptun. Solid arrows are calls, and dashed arrows are returns and stream events. The rewrite of a follow-up, which precedes retrieval, is omitted. Own figure.}
+  \label{fig:impl-sequence}
+\end{figure}
+
+The package \texttt{neptun} defines the port interface \texttt{NeptunPort} with authentication, renewal, logout and six read methods. The live adapter adds an HTTP client, the response schemas and a scrubber that redacts tokens and the Neptun code in any remaining string. The six tools of Table~\ref{tab:spec-tools} are AI SDK tool definitions, and their results are parsed with Zod schemas that drop every field they do not name. The simulator implements the same port for the automated tests.
+
+\section{Data Model and Persistence}\label{sec:impl-data}
+
+The schema (\texttt{packages/db/prisma/schema.prisma}) has 31 models, applied by 13 migrations (Figure~\ref{fig:arch-data-model} shows the main ones). They cover content (sources, documents, versions, chunks and tags), accounts (users, sessions, profiles, and module links), conversations with their messages and ratings, and operation (ingestion jobs, registry events, configurations and evaluation runs).
+
+The three vector tables, one per embedding model, are created by a hand-written SQL migration, because a vector column has a fixed dimension. Qwen3-Embedding-4B has 2,560 dimensions, above the 2,000 up to which the migration uses the full-precision type, so its table has the half-precision type. The tables are declared to Prisma as external and are read through raw queries only. The \texttt{ActiveConfiguration} table holds one row with a fixed key, and a \texttt{Message} row stores the retrieval trace and the copy of the cited sources as JSON.
+
+\section{Web User Interface}\label{sec:impl-ui}
+
+\subsection{Page Structure, Chat Flow and Source Display}\label{sec:impl-ui-chat}
+
+The interface uses the App Router of Next.js with three route groups: the authentication pages, the chat with the profile page, and the administrator's area. Styling is plain CSS without a framework, and every text comes from a Hungarian or an English catalogue.
+
+The chat is one client component with a few child components. It posts the question, reads the event stream from the response body and applies each event to the state of the exchange through a function of \texttt{lib/chat/state.ts}, which is tested without a browser. On a wide screen the sources panel is a column beside the chat, and on a narrow one it opens as a sheet from the bottom. A citation in the text selects its source card, which shows the stored passage and links to the document at that passage. A small Markdown renderer of the project displays the answer and produces only React elements and text nodes. Figure~\ref{fig:res-chat} shows an answer with its citations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ui-chat}
+  \caption[The chat with a cited answer]{The chat answering a Hungarian question on a requirement (task T3 of the acceptance test), with numbered citations, the sources button and the rating, and the cited passage open in the sources panel. Own screenshot, cropped.}\label{fig:res-chat}
+\end{figure}
+
+\subsection{Administrative Interface and Accessibility}\label{sec:impl-ui-admin}
+
+The administrator's area has seven views under one set of tabs: an overview with the active configuration, then sources, tags, jobs, history, ratings and accounts. An uploaded file is accepted only when its content, or for plain text its declared type, names a supported format. The role is checked twice, in the request proxy and again on the server for every page of the area. Figure~\ref{fig:impl-admin} shows the overview.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ui-admin}
+  \caption[The overview of the administrator's area]{The overview of the administrator's area with the tabs of its seven views, holding the 103 document versions of the frozen snapshot. Own screenshot, cropped.}\label{fig:impl-admin}
+\end{figure}
+
+Every question and answer carries its own \texttt{lang} attribute, so a screen reader can read Hungarian text inside an English page with Hungarian rules. A polite live region carries the streamed answer, the modal panels keep the focus inside and return it on closing, and focus is always shown by a visible outline. The style sheet honours the reduced-motion preference, and the pages were checked at five widths from 360 to 1,920 pixels.
+
+\section{Security Implementation}\label{sec:impl-security}
+
+\subsection{Authentication and Session Handling}\label{sec:impl-auth}
+
+Passwords are hashed with Argon2id from the cryptography module of Node.js~24 and stored as a string that carries its parameters. A login creates a session row and three cookies. The access token is a short-lived JWT signed with HS256 in an HTTP-only cookie. The refresh token is sent only to the authentication routes, is stored as a SHA-256 hash and is replaced at every refresh. An old token presented after a short grace period revokes the session, and rotation never extends the fixed lifetime of a session. The third cookie holds a CSRF token. A mutating request must return it in a form field or a header, and its \texttt{Origin} header must name the application's own host.
+
+The request proxy of Next.js~16 (\texttt{proxy.ts}) runs before every page and route outside the public interface. It verifies the access token without reading the database, applies the route decision by role and refuses oversized bodies. It also counts the mutating requests of an account and sets a Content Security Policy with a nonce per request.
+
+\subsection{Secrets, Input Validation, Prompt Injection and Logging}\label{sec:impl-injection}
+
+Secrets live in one environment file outside version control and reach the containers through the Compose file.
+
+Three guards act where data cross a boundary. Towards the model gateway, a middleware around the generator (\texttt{guardLanguageModel} in \texttt{packages/models}) serialises the prompt and the tool definitions of every request and refuses one that contains the token, a cookie or the Neptun code of the linked student. Towards the web, the URL guard of the fetcher resolves a host, accepts public addresses only and hands the checked address to the connection, so a name cannot resolve differently between check and request. Towards the application, request limits are counted in memory, per account for questions and per address for login attempts.
+
+Against prompt injection, beside the rule of Section~\ref{sec:arch-prompt}, the prompt builder escapes the block delimiters inside document text, so a document cannot close its block and continue as instructions. Logging is one JSON line per event with a request identifier. No question text, tool value, personal datum or credential may enter a line.
+
+\section{Key Design Decisions and Trade-Offs}\label{sec:impl-decisions}
+
+Four implementation decisions carried an accepted cost. Running the sources without a build step gives the worker, the tests and the web application one form of the code, at the price of a restricted language subset. Keeping BM25 in the application gives full control over the tokeniser and applies the filters during scoring, but each process holds the index in memory. The job queue is a table in PostgreSQL and not a separate service, which saves a container on a small server, while a new job waits for the next poll. Keeping the Neptun sessions and the personal answer texts in process memory keeps them off the disk and out of every backup, and no Neptun password is stored. It also limits the web application to one replica.
+
+\section{Development Process, Tooling and Challenges}\label{sec:impl-process}
+
+The code was developed in a private Git repository, whose tags fix the states that the thesis measures: the evaluation builds, the test suite and the build of the acceptance test. Its final state is public at \url{https://github.com/IdrissaMaiga/uni-context-agent} together with the question set and the run outputs. AI coding harnesses, at first on a local model, were used to build parts of the system, and the author reviewed every change.
+
+Two problems shaped the code. First, hosted calls could hang: in the dry run, embedding calls took 16 to 23\,s with no bound, which led to the timeouts of Section~\ref{sec:impl-services}. Second, timing the live chat showed 25\,s for a short refusal, because the answer call did not request minimal reasoning, and with that option a short answer took 2.3\,s.

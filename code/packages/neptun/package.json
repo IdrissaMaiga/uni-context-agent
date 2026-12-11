@@ -1,0 +1,17 @@
+{
+  "name": "@rag/neptun",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "live-check": "node scripts/live-check.ts",
+    "uat-key": "node scripts/uat-key.ts"
+  },
+  "dependencies": {
+    "ai": "^7.0.128",
+    "zod": "^4.6.6"
+  }
+}

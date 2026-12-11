@@ -1,0 +1,58 @@
+{
+  "metric": "recall@budget",
+  "stratum": null,
+  "questions": 60,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/semantic-512-records-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.6,
+      "leader": false,
+      "interval": {
+        "difference": -0.3,
+        "lower": -0.45909428725854673,
+        "upper": -0.168362700679274,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.0692737365436039,
+        "degenerate": 0
+      },
+      "signP": 0.000244140625,
+      "distinguished": true,
+      "better": 0,
+      "worse": 13,
+      "tied": 17
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "mean": 0.9,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    }
+  ],
+  "leader": "semantic-512-records-qwen3_4b-dense-rerank512",
+  "selected": "semantic-512-records-qwen3_4b-dense-rerank512"
+}

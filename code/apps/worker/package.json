@@ -1,0 +1,16 @@
+{
+  "name": "@rag/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "worker": "node src/main.ts",
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@rag/db": "workspace:*",
+    "@rag/ingestion": "workspace:*",
+    "@rag/models": "workspace:*",
+    "@rag/shared": "workspace:*"
+  }
+}

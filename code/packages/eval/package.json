@@ -1,0 +1,30 @@
+{
+  "name": "@rag/eval",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "storage-test": "node src/cli/storage-test.ts",
+    "storage-test-f1": "node src/cli/storage-test-f1.ts",
+    "evaluate": "node src/cli/evaluate.ts",
+    "rerank-timing": "node src/cli/rerank-timing.ts",
+    "check-questions": "node src/cli/check-questions.ts",
+    "answer-probe": "node src/cli/answer-probe.ts",
+    "injection-check": "node src/cli/injection-check.ts",
+    "split": "node src/cli/split.ts",
+    "convert-questions": "node src/cli/convert-questions.ts",
+    "closed-book": "node src/cli/closed-book.ts"
+  },
+  "dependencies": {
+    "@rag/db": "workspace:*",
+    "@rag/generation": "workspace:*",
+    "@rag/ingestion": "workspace:*",
+    "@rag/models": "workspace:*",
+    "@rag/retrieval": "workspace:*",
+    "@rag/shared": "workspace:*",
+    "zod": "4.6.6"
+  }
+}

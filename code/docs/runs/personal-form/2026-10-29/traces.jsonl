@@ -1,0 +1,10 @@
+{"questionId":"N01","toolsCalled":["get_profile"]}
+{"questionId":"N02","toolsCalled":["get_registered_subjects"]}
+{"questionId":"N03","toolsCalled":["get_grades"]}
+{"questionId":"N04","toolsCalled":["get_grades"]}
+{"questionId":"N05","toolsCalled":["get_timetable"]}
+{"questionId":"N06","toolsCalled":["get_timetable","get_timetable"]}
+{"questionId":"N07","toolsCalled":["get_exams"]}
+{"questionId":"N08","toolsCalled":["get_messages"]}
+{"questionId":"N09","toolsCalled":["get_registered_subjects"]}
+{"questionId":"N10","toolsCalled":["get_timetable"]}

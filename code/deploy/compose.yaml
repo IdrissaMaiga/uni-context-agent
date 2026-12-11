@@ -1,0 +1,160 @@
+# The assistant's own Compose project on the server (docs/architecture.md, Section 11): the KVM8 until
+# 12 Nov 2026, iditechs-2-hetzner since (deploy/README.md).
+# The server is shared with other services, so every container binds to localhost only,
+# carries a resource limit, and uses this project's own network and volumes. The database runs
+# here since 12 Oct 2026; the web application (the walking skeleton) since 15 Oct 2026 and the
+# ingestion worker since 19 Oct 2026, both built on the server from the sources in ./src
+# (tools/deploy-web.ps1, deploy/update-web.sh). The Caddy site block is live since Mon 19 Oct 2026. Development reaches both through SSH forwards:
+#   ssh -i <SERVER_SSH_KEY> -N -L 5433:127.0.0.1:5433 -L 3100:127.0.0.1:3100 root@<SERVER_HOST>
+name: rag-assistant
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.6-pg17
+    container_name: rag-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is set in deploy/.env on the server}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_wal_size=2GB
+    ports:
+      - 127.0.0.1:5433:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    shm_size: 1g
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 4g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./src
+      dockerfile: apps/web/Dockerfile
+    image: rag-assistant/web:latest
+    container_name: rag-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # The database over the project's network; the password and the signing key are in .env
+      DATABASE_URL: postgresql://rag:${POSTGRES_PASSWORD}@db:5432/rag
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is set in .env on the server}
+      FILES_DIR: /data/files
+      # The pinned XLM-R tokeniser that cuts the reranker's documents (Section 6.3), on the data volume
+      # that the worker shares, whatever path the standalone build gives the source files
+      TOKENISER_CACHE_DIR: /data/files/.cache/tokenisers
+      # The live adapter over the student web (student's decision of Thu 22 Oct 2026: real Neptun
+      # data everywhere a user sees them); the simulator serves the automated tests only. The
+      # base URL is the Óbuda instance unless .env names another
+      NEPTUN_MODE: live
+      NEPTUN_BASE_URL: ${NEPTUN_BASE_URL:-}
+      # The question is embedded on every request, so the key reaches the web service as well;
+      # the base URL is OpenRouter's API unless .env names another
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is set in .env on the server}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-}
+      # Registration accepts any e-mail address (student's decision, 19 Oct 2026); a comma-separated
+      # list of domains in .env would limit it
+      REGISTRATION_DOMAINS: ${REGISTRATION_DOMAINS:-}
+      # The generator comes from .env (GLM-5.3-Flash on inceptron/fp8 since Mon 19 Oct 2026, with
+      # near-ai/fp8 second since Wed 21 Oct 2026 and first since Thu 22 Oct 2026; GENERATOR_PROVIDER
+      # is the comma-separated list);
+      # while GENERATOR_MODEL is empty the chat answers that no generator is configured. The base URL
+      # and key are read only with GENERATOR_BACKEND=openai-compatible (a local server)
+      GENERATOR_BACKEND: ${GENERATOR_BACKEND:-openrouter}
+      GENERATOR_MODEL: ${GENERATOR_MODEL:-}
+      GENERATOR_PROVIDER: ${GENERATOR_PROVIDER:-}
+      GENERATOR_BASE_URL: ${GENERATOR_BASE_URL:-}
+      GENERATOR_API_KEY: ${GENERATOR_API_KEY:-}
+      # The limits of the public API and the address its documents name (Section 11); empty means
+      # the defaults (20/minute,500/day, 2000 model calls a day, the public host name). The two
+      # dates announce the end of /api/v1/ with Deprecation and Sunset once they are set
+      PUBLIC_RATE_LIMIT: ${PUBLIC_RATE_LIMIT:-}
+      PUBLIC_DAILY_MODEL_CALLS: ${PUBLIC_DAILY_MODEL_CALLS:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      PUBLIC_API_DEPRECATION: ${PUBLIC_API_DEPRECATION:-}
+      PUBLIC_API_SUNSET: ${PUBLIC_API_SUNSET:-}
+      PUBLIC_API_DEPRECATION_LINK: ${PUBLIC_API_DEPRECATION_LINK:-}
+      # The type check of a pasted link goes out under the fetcher's rules and user agent (Section 5.1)
+      FETCH_ALLOWED_HOSTS: ${FETCH_ALLOWED_HOSTS:-uni-obuda.hu}
+      FETCH_CONTACT: ${FETCH_CONTACT:-administrator@example.org}
+      # Chat retrieval behaviour (Section 6.1); empty means the defaults
+      CHAT_CROSS_LINGUAL: ${CHAT_CROSS_LINGUAL:-}
+      CHAT_UPCOMING_DOCUMENTS: ${CHAT_UPCOMING_DOCUMENTS:-}
+      CHAT_LANGUAGE_PREFERENCE: ${CHAT_LANGUAGE_PREFERENCE:-}
+      NODE_OPTIONS: --max-old-space-size=1536
+    ports:
+      - 127.0.0.1:3100:3000
+    volumes:
+      - files:/data/files
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2g
+
+  worker:
+    build:
+      context: ./src
+      dockerfile: apps/worker/Dockerfile
+    image: rag-assistant/worker:latest
+    container_name: rag-worker
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://rag:${POSTGRES_PASSWORD}@db:5432/rag
+      FILES_DIR: /data/files
+      # The tokeniser and the vector cache on the data volume, so that a redeploy neither fetches the
+      # tokeniser again nor pays for a vector twice (Sections 5.4 and 5.5)
+      TOKENISER_CACHE_DIR: /data/files/.cache/tokenisers
+      VECTOR_CACHE_DIR: /data/files/.cache/embeddings
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is set in .env on the server}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-}
+      OCR_MODEL: ${OCR_MODEL:-}
+      OCR_PROVIDER: ${OCR_PROVIDER:-}
+      OCR_BACKEND: ${OCR_BACKEND:-}
+      OCR_BASE_URL: ${OCR_BASE_URL:-}
+      OCR_API_KEY: ${OCR_API_KEY:-}
+      FETCH_ALLOWED_HOSTS: ${FETCH_ALLOWED_HOSTS:-uni-obuda.hu}
+      # The contact address in the fetcher's user agent (architecture.md, Section 5.1), so a site
+      # owner can reach the operator; .env may name another
+      FETCH_CONTACT: ${FETCH_CONTACT:-administrator@example.org}
+      # The generator writes source guides after indexing (Section 5.8), configured as for web
+      GENERATOR_BACKEND: ${GENERATOR_BACKEND:-openrouter}
+      GENERATOR_MODEL: ${GENERATOR_MODEL:-}
+      GENERATOR_PROVIDER: ${GENERATOR_PROVIDER:-}
+      GENERATOR_BASE_URL: ${GENERATOR_BASE_URL:-}
+      GENERATOR_API_KEY: ${GENERATOR_API_KEY:-}
+      NODE_OPTIONS: --max-old-space-size=1536
+    volumes:
+      - files:/data/files
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 2g
+
+volumes:
+  pgdata:
+  files:

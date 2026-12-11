@@ -1,0 +1,84 @@
+{
+  "name": "fixed-256-64-e5_large-bm25",
+  "stage": "stage1",
+  "startedAt": "2026-10-28T16:53:35.240Z",
+  "configuration": {
+    "chunk": {
+      "name": "fixed-256-64",
+      "strategy": "fixed",
+      "size": 256,
+      "overlap": 64,
+      "tokeniser": "FacebookAI/xlm-roberta-base@e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "bm25Generation": 1
+    },
+    "embedding": {
+      "name": "e5_large",
+      "model": "intfloat/multilingual-e5-large",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "provider": "DeepInfra",
+      "servedBy": [
+        "DeepInfra"
+      ],
+      "dimensions": 1024,
+      "passagePrefix": "passage: ",
+      "queryPrefix": "query: ",
+      "maxInputTokens": 512
+    },
+    "reranker": null,
+    "retrieval": {
+      "method": "bm25",
+      "candidates": 30,
+      "rrfK": 10,
+      "contextBudget": 3000,
+      "reranking": false,
+      "languagePreference": "context"
+    }
+  },
+  "configurationHashes": {
+    "chunk": "00a122431598ab468f19c45d750ed810436f15d9238b86fd0a3f67f86e30fa57",
+    "embedding": "f1d5caeb5ecf581d1f037954a67dda900f59cec9f25ee66c6c4a96fa141bbfeb",
+    "reranker": null,
+    "retrieval": "439b85b703ccc1fc85ca777da66f296f1f1eefaad5d0fb5e5e0d3a73515a7641",
+    "build": "7b1c340eb8f9401e3ca60a8f764d5b91d13f78e135a92ae36eed74b944e4dcbe"
+  },
+  "evidenceGate": false,
+  "questionSet": {
+    "checksum": "79e25993bd26981b24afd5e90fd4ef6cb4bde216e092908b265a95608577e020",
+    "questions": 58,
+    "file": "docs/questions/question-set-2026-10-28.jsonl",
+    "split": "evaluation"
+  },
+  "snapshot": {
+    "date": "2026-10-15",
+    "checksum": "9c5e1802904a1be4ff14144ca36436fa7493db3414bb7b3a1891a2b3482bd76c",
+    "dumps": [
+      {
+        "path": "corpus/dump/snapshot-2026-10-12.jsonl",
+        "sha256": "52f3cd20121da75edf34dfba34c58759b17c2b6db0ed60002ae9bb6cd3ac1895"
+      },
+      {
+        "path": "corpus/dump/subjects-2026-10-14.jsonl",
+        "sha256": "13f94232a34cbc7c54f02c71c05b1f3861adc7d41354c53f8163184d9edf4bc1"
+      }
+    ]
+  },
+  "code": {
+    "commit": "cd523f53c50dd796409e239570a7ffd19f0474e9",
+    "dirty": false
+  },
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "cpus": 24,
+    "memoryGb": 64,
+    "platform": "win32 10.0.26200",
+    "arch": "x64",
+    "node": "24.21.0"
+  },
+  "seed": 20261015,
+  "codeTag": {
+    "name": "eval-code-2026-10-19",
+    "commit": "5e7f13820830b5dcd6183ffec12cee2af768a440"
+  },
+  "unlocated": [],
+  "relocated": []
+}

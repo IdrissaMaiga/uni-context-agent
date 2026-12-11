@@ -1,0 +1,751 @@
+=== page 1 ===
+heti
+heti
+óra
+óra
+NMXMA1HBNF
+Matematikai alapismeretek 
+4
+6
+1
+NMXAN1HBNF
+Analízis I.
+4
+4
+2
+NMXAN2HBNE
+Analízis II.
+6
+6
+2
+Igen
+NMXAN2HBNF
+Analízis II.
+4
+4
+3
+NIXBI1HBNE
+Bevezetés az informatikába
+3
+4
+1
+NMXDM1HBNE
+Diszkrét matematika és lineáris algebra I.
+5
+6
+1
+NMXDM2HBNE
+Diszkrét matematika és lineáris algebra II.
+5
+5
+2
+Igen
+NMXDM1HBNF
+Diszkrét matematika és lineáris algebra 
+4
+4
+2
+NMXVS1HBNE
+Valószínűségszámítás és matematikai statisztika
+4
+5
+4
+Igen
+NMXVMSHBNF
+Valószínűségszámítás és matematikai statisztika
+4
+5
+4
+Nincs megfelelő
+NBXTM1HBNF
+Tanulásmódszertan
+3
+6
+1
+KVXFI1HBNE
+Fizika
+3
+5
+2
+igen
+KTXFI1HBNF
+Fizika
+3
+4
+1
+KVEVI1HBNE
+Villamosságtan *
+3
+5
+1
+igen
+NKXEAIHBNF
+Elektronikai alapismeretek
+3
+5
+2
+Nincs megfelelő
+NBXVP1HBNF
+Vállalkozásszervezés és projektmenedzsment
+4
+4
+4
+Nincs megfelelő
+NBXTF1HBNF
+Tutorálás felkészítő és projektdokumentációs technikák
+3
+5
+2
+Nincs megfelelő
+NBXTUTHBNF
+Tutorálás
+2
+4
+3
+GGXKG1HBNE
+Makroökonómia
+2
+2
+1
+Nincs megfelelő
+GGXKG2HBNE
+Mikroökonómia
+2
+2
+2
+Nincs megfelelő
+GSXVG0HBNE
+Vállalkozás gazdaságtan *
+4
+4
+3
+Nincs megfelelő
+GVXME1HBNE
+Menedzsment alapjai
+2
+3
+5
+Nincs megfelelő
+GGXJA1HBNE
+Államigazgatási és jogi ismeretek *
+2
+3
+6
+Nincs megfelelő
+NNXIK2HBNE
+Infokommunikációs technikák
+1
+2
+4
+Nincs megfelelő
+NSXPP1HBNF
+Problémamegoldás programozással
+4
+6
+1
+NSXSFAHBNF
+Szoftverfejlesztés alapjai
+5
+6
+2
+NIXSF2HBNE
+Szoftvertervezés és -fejlesztés II.
+6
+6
+2
+Igen
+NSXAA1HBNF
+Algoritmusok és adatszerkezetek *
+5
+5
+3
+NSXHF1HBNE
+Haladó fejlesztési technikák
+3
+4
+3
+Igen
+NSXHSFHBNF
+Haladó szoftverfejlesztés *
+4
+4
+3
+NSXJW1HBNE
+Java alapú webfejlesztés
+2
+3
+3
+Nincs megfelelő
+NIXAB0HBNE
+Adatbázisok
+4
+5
+3
+Igen
+NKXAB1HBNF
+Adatbázisok
+4
+5
+2
+NSXMP1HBNF
+Mobilprogramozás *
+3
+4
+5
+NSXST1HBNF
+Szoftvertechnológia
+2
+4
+4
+NIXSS1HBNE
+Szakmai szigorlat
+0
+0
+3
+Igen
+NBXSS1HBNF
+Szakmai szigorlat
+0
+0
+4
+NIXRE1HBNE
+Rendszerelmélet
+3
+5
+3
+Igen
+NBXRE1HBNF
+Rendszerelmélet
+3
+4
+4
+NIEEL0HBNE
+Elektronika *
+4
+4
+2
+Igen
+NKXEL1HBNF
+Elektronika
+4
+5
+3
+NIXDR0HBNE
+Digitális rendszerek
+4
+5
+3
+Igen
+NKXDR1HBNF
+Digitális rendszerek
+4
+4
+3
+NIESA1HBNE
+Számítógép architektúrák alapjai *
+4
+4
+5
+NIXKA1HBNE
+Korszerű számítógép architektúrák I.
+2
+2
+6
+NIXKA2HBNE
+Korszerű számítógép architektúrák II.
+2
+2
+7
+Igen
+NKXKSAHBNF
+Korszerű számítógép architektúrák
+2
+4
+6
+Nincs megfelelő
+NSXMI1HBNF
+Mesterséges intelligencia *
+4
+5
+4
+NIEOR1HBNE
+Operációs rendszerek *
+5
+5
+3
+Igen
+NKXOR1HBNF
+Operációs rendszerek *
+5
+5
+4
+NIXSH0HBNE
+Számítógép hálózatok
+4
+4
+2
+Igen
+NKXSH1HBNF
+Számítógép hálózatok
+4
+4
+3
+Nincs megfelelő
+NSXFSSHBNF
+Full-stack szoftverfejlesztés *
+4
+5
+4
+NIXIR0HBNE
+Intelligens rendszerek
+3
+3
+4
+Nincs megfelelő
+NIXVI0HBNE
+Vállalati információs rendszerek
+4
+4
+5
+Nincs megfelelő
+NIEIB0HBNE
+Informatikai biztonság *
+4
+4
+4
+Igen
+NBXIB1HBNF
+Informatikai biztonság *
+4
+5
+5
+NDPPM1HBNF
+Projektmunka I.
+3
+4
+5
+NDPPM2HBNF
+Projektmunka II.
+4
+4
+6
+NNDSD1HBNE
+Szakdolgozat I.
+0
+6
+6
+NNDSD2HBNE
+Szakdolgozat II.
+0
+9
+7
+Kötelezően választható szakmai tárgyak I. *
+10
+12
+Igen
+Kötelezően választható szakmai tárgyak
+12
+Kötelezően választható szakmai tárgyak II. *
+4
+6
+Nincs megfelelő
+Szabadon választható tárgyak ****
+8
+10
+Igen
+Szabadon választható tárgyak
+10
+Komplett Specializáció ***
+24
+30
+Specializáció 3
+20
+25
+E3-tanterv
+Ekvivalens? 
+(igen/nem/ nincs 
+megfelelő)
+F tanterv
+Kód
+Tantárgyak
+kredit
+félév
+Kód
+Tantárgyak
+kredit
+6
+1
+félév
+NMXAN1HBNE
+Matematika I. - Analízis I.
+6
+6
+1
+Mindkettőt 
+megkapja.
+Mindkettőt 
+megkapja.
+Ha elvégezte 
+mindkettőt.
+NMXIMAHBNF
+Az informatika matematikai alapjai
+5
+NIXSF1HBNE
+Szoftvertervezés és -fejlesztés I.
+6
+6
+1
+4
+5
+NIXSG1HBNE
+Szoftvertechnológia és grafikus felhasználói interfész tervezése
+5
+5
+4
+Mindkettőt 
+megkapja.
+Igen
+Ha elvégezte 
+mindkettőt.
+NKXSA1HBNF
+Számítógép architektúrák alapjai *
+3
+NNPPR1HBNE
+Projektmunka I-IV
+4
+8
+4-7
+Ha elvégezte 
+mindkettőt.
+NDDSD1HBNF
+Szakdolgozat 
+0
+15
+7
+
+=== page 2 ===
+heti
+heti
+óra
+óra
+NAXIT3IBNE
+Irányítástechnika 
+3
+4
+Igen
+NBXIT1HBNF
+Irányítástechnika 
+3
+5
+NIXBE1IBNE
+Beágyazott és érzékelőalapú rendszerek
+3
+4
+Igen
+NKXBE1HBNF
+Beágyazott és érzékelőalapú rendszerek
+3
+5
+NBXRT1IBNE
+Robottechnika alapjai
+3
+4
+Igen
+NBXRT1HBNF
+Robottechnika alapjai
+5
+6
+NIXBP1IBNE
+Beágyazott eszközök programozása I.
+3
+4
+Nem
+NKXBP1HBNF
+Beágyazott eszközök programozása, kommunikációs protokollok
+3
+5
+NIEBP2IBNE
+Beágyazott eszközök programozása II. *
+3
+4
+Nincs megfelelő
+NBXRP1IBNE
+Bevezetés a robot programozásba 
+2
+3
+Nincs megfelelő
+NBERI1IBNE
+Robotirányítás *
+2
+3
+Nincs megfelelő
+NIXSI1IBNE
+Szenzorhálózatok, IoT rendszerek
+3
+4
+Igen
+NKXSI1HBNF
+Szenzorhálózatok, IoT rendszerek
+3
+4
+GGXVP1GBNE
+Vállalkozások pénzügyei, számvitel alapjai 
+3
+3
+Nincs megfelelő
+NIXKD1GBNE
+Korszerű adatbázisok
+4
+5
+igen
+NKXKD1HBNF
+Korszerű adatbázisok
+4
+5
+NIXAT1GBNE
+Adattárházak és üzleti intelligencia
+5
+8
+igen
+NKXAT1HBNF
+Adattárházak és üzleti intelligencia
+4
+5
+NIEBD1GBNE
+Big data algoritmusok és programozás *
+4
+5
+igen
+NKXBD1HBNF
+Big Data és felhő alapú szolgáltatások
+4
+5
+NIXER1GBNE
+ERP I. 
+2
+2
+Nincs megfelelő
+NIEER2GBNE
+ERP II. *
+4
+7
+Nincs megfelelő
+Nincs megfelelő
+NKXHA1HBNF
+Haladó adatelemzés
+4
+5
+Nincs megfelelő
+NKXBA1HBNF
+Bevezetés az adattudományba
+4
+5
+NIXHT1FBNE
+Hálózati technológiák I.
+3
+4
+Nincs megfelelő
+4
+5
+NIXVT1FBNE
+Virtualizált tárolórendszerek
+2
+4
+Nincs megfelelő
+NIXFS1FBNE
+Felhőszolgáltatások I.
+2
+3
+NIEFS2FBNE
+Felhőszolgáltatások II. *
+2
+2
+NIXSH1FBNE
+Számítógép hálózatok és felhők biztonsága
+4
+5
+Igen
+NKXSH1HBNF
+Számítógép hálózatok és felhők biztonsága
+4
+5
+9
+12
+NIXIS1FBNE
+Informatikai rendszerek és szolgáltatások biztonsága
+4
+5
+Igen
+NBXIS1HBNF
+Informatikai rendszerek és szolgáltatások biztonsága
+4
+5
+NIEIB1FBNE
+Intézményi informatikai biztonság *
+5
+7
+Nincs megfelelő
+9
+12
+NIXHT2FBNE
+Hálózati technológiák II.
+4
+5
+Igen
+NKXHT1HBNF
+Hálózati technológiák
+NIEVA1FBNE
+Virtuális hálózatok és adatközpontok technológiái *
+5
+7
+Igen
+NKXVA1HBNF
+Virtuális hálózatok és adatközpontok technológiái *
+4
+5
+NAXITMHBNE
+Innovatív technológiák matematikai alapjai
+3
+3
+Nincs megfelelő
+NKXBATHBNE
+Bevezetés az adattudományba
+4
+5
+Igen
+NKXBA1HBNF
+Bevezetés az adattudományba
+4
+5
+NBXBG1HBNE
+Bevezetés a gépi tanulásba
+3
+4
+Nincs megfelelő
+NBXGL1HBNE
+Gépi látás és képfeldolgozás
+3
+4
+Igen
+NBXGL1HBNF
+Gépi látás és képfeldolgozás az egészségügyben
+3
+5
+NBXFR1HBNE
+Robotprogramozás ROS környezetben
+3
+4
+Igen
+NBXFR1HBNF
+Fejlett robotprogramozás ROS környezetben
+4
+5
+NSXMG1HBNE
+Mély gépi tanulás
+2
+3
+Igen
+NSXMG1HBNF
+Mély gépi tanulás
+3
+5
+NKXFM1HBNE
+Felhő alapú mesterséges intelligencia megoldások
+2
+2
+Nincs megfelelő
+NKXBD1HBNE
+Big Data (BD algoritmusok és programozás)
+4
+5
+Igen
+NKXBF1HBNF
+Big Data és felhő alapú szolgáltatások
+4
+5
+NIXPP1SBNE
+Párhuzamos és elosztott rendszerek programozása
+4
+5
+Igen
+NSXPP1HBNF
+Párhuzamos és elosztott rendszerek programozása
+4
+5
+NIXNR1SBNE
+Nagy rendszerek fejlesztésének technológiája
+2
+3
+Igen
+NSXNR1HBNF
+Nagy rendszerek fejlesztésének technológiája
+3
+4
+NIXAP1SBNE
+Adatpárhuzamos programozás
+2
+3
+Igen
+NSXAP1HBNF
+Adatpárhuzamos programozás
+2
+4
+NIXST3SBNE
+Modern szoftvertechnológia
+2
+2
+Igen
+NSXST3HBNF
+Modern szoftvertechnológia
+2
+4
+NIEHA1SBNE
+Haladó algoritmusok
+3
+4
+Igen
+NSXHA1HBNF
+Haladó algoritmusok
+4
+4
+Nincs megfelelő
+NSXBF1HBNF
+Backend és frontend fejlesztés
+4
+4
+NIETE1SBNE
+Tesztelés
+2
+3
+Nincs megfelelő
+Informatikai biztonság sáv
+Hálózatok sáv
+Mesterséges Intelligencia specializáció (I)
+Mesterséges Intelligencia specializáció (I)
+Szoftvertervezés és -fejlesztés specializáció (S)
+Szoftvertervezés és -fejlesztés specializáció (S)
+IoT, beágyazott rendszerek és robotika specializáció (I)
+IoT, beágyazott rendszerek és robotika specializáció (I)
+Big Data és üzleti intelligencia specializáció (G)
+Big Data és üzleti intelligencia specializáció (G)
+Felhő szolgáltatási technológiák és IT biztonság specializáció (F)
+Felhő szolgáltatási technológiák és IT biztonság specializáció (F)
+Ha elvégezte 
+mindkettőt.
+NKXFS1HBNF
+Felhőszolgáltatások 
+4
+5
+félév
+E3-tanterv
+Ekvivalens? 
+(igen/nem/ nincs 
+megfelelő)
+F tanterv
+Kód
+Tantárgyak
+kredit
+félév
+Kód
+Tantárgyak
+kredit

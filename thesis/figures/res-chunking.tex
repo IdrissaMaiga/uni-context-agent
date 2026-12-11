@@ -1,0 +1,24 @@
+% Chunking comparison (Table data of all-questions/chunking): Recall@budget per chunk configuration and method
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=4cm,
+  ybar=1.5pt, bar width=10pt,
+  ymin=0, ymax=0.9, ytick={0,0.2,0.4,0.6,0.8},
+  yticklabel style={font=\thesisfigfont, /pgf/number format/fixed, /pgf/number format/precision=1},
+  ylabel={Recall@budget}, ylabel style={font=\thesisfigfont},
+  symbolic x coords={fixed-384-0,fixed-512-64,fixed-256-64,structure-512-64,semantic-512},
+  xtick=data, xticklabel style={font=\scriptsize\ttfamily, align=center},
+  xticklabels={{fixed-384-0\\\normalfont(common base)},fixed-512-64,fixed-256-64,structure-512-64,semantic-512},
+  enlarge x limits=0.12, axis x line*=bottom, axis y line*=left,
+  ymajorgrids, grid style={gray!25},
+  point meta=explicit symbolic,
+  nodes near coords, nodes near coords style={font=\scriptsize, rotate=90, anchor=west, inner sep=1.5pt},
+  legend style={at={(0.5,1.0)}, anchor=south, legend columns=3, draw=none, font=\thesisfigfont, /tikz/every even column/.append style={column sep=8pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.3cm,0.12cm);},
+]
+\addplot[draw=black, fill=white] coordinates {(fixed-384-0,0.500)[0.500] (fixed-512-64,0.542)[\textbf{0.542}] (fixed-256-64,0.500)[0.500] (structure-512-64,0.533)[0.533] (semantic-512,0.517)[0.517]};
+\addplot[draw=black, fill=gray!45] coordinates {(fixed-384-0,0.600)[0.600*] (fixed-512-64,0.700)[0.700] (fixed-256-64,0.700)[0.700] (structure-512-64,0.683)[0.683] (semantic-512,0.758)[\textbf{0.758}]};
+\addplot[draw=black, fill=gray!85!black] coordinates {(fixed-384-0,0.608)[0.608*] (fixed-512-64,0.675)[0.675] (fixed-256-64,0.667)[0.667] (structure-512-64,0.650)[0.650] (semantic-512,0.700)[\textbf{0.700}]};
+\legend{BM25, Dense, Hybrid}
+\end{axis}
+\end{tikzpicture}

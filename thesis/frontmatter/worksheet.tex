@@ -1,0 +1,104 @@
+%% Worksheet (thesis description): the form of the guide's Appendix 5,
+%% filled in with the agreed description, Thesis_Description_IdrissaMaiga_2026.docx
+%% (project root), word for word.  The layout is the guide's, on its two
+%% pages: the first page is copied element by element (positions explained
+%% in thesis.sty, "Official forms"), and the second runs as text with the
+%% guide's margins, line spacing and order of elements.  Word sets the form
+%% without kerning, ligatures or hyphenation, and so does this page.
+%% The words are those of the DOCX where the two differ: the title
+%% "THESIS", the labels "Subjects of the final exam:" and "The task:", the
+%% spelling "Obuda University" (the guide's page has "Univesrity"), the
+%% supervisor's name in Western order (\thesisSupervisorWorksheet) and the
+%% name of the head of institute.  The subjects of the final exam are left
+%% blank: the faculty's degree group enters them on the form (Dr. Kail,
+%% 9 Sept 2026), so the field is not filled from the DOCX.  The institute's
+%% full name replaces the
+%% guide's word "Institute" and is centred under the faculty line, as in the
+%% DOCX.  The DOCX holds the signature lines of the two supervisors twice (a
+%% table, then the same two lines as text); they are printed once.  In the
+%% final PDF the signed, stamped sheet replaces these pages as a scan (see
+%% \signedpage in main.tex).
+\formpage{%
+  \formfont{12}{13.8}%
+  \formtext{176.4}{66.4}{\formnokern{Obuda University}}%
+  \formtext{139.1}{86.2}{\formnokern{\thesisFaculty}}%
+  \formtext[c]{240.95}{106.0}{\formnokern{\thesisInstitute}}%
+  \formtext[c]{311.85}{238.3}{\formarial{18}{20.7}\formnokern{THESIS}}%
+  \formtext{85.1}{338.6}{\formnokern{Name of the student:}}%
+  \formtext{227.0}{338.6}{\bfseries \formnokern{\thesisAuthor}}%
+  \formtext{85.1}{358.4}{\formnokern{Registration number:}}%
+  \formtext{227.0}{358.4}{\formnokern{\thesisRegNo}}%
+  \formtext{85.1}{378.3}{\formnokern{Neptun's code:}}%
+  \formtext{227.0}{378.3}{\formnokern{\thesisNeptun}}%
+  \formtext{85.1}{437.6}{\formnokern{Title of the thesis:}}%
+  \formtext{85.1}{477.2}{\bfseries \formnokern{\thesisTitleEN}}%
+  \formtext{85.1}{596.0}{\formnokern{Internal supervisor}}%
+  \formtext{227.0}{596.0}{\formnokern{\thesisSupervisorWorksheet}}%
+  \formtext{85.1}{615.9}{\formnokern{External supervisor:}}%
+  \formtext{85.1}{675.3}{\formnokern{Deadline:}}%
+  \formtext{227.0}{675.3}{\formnokern{\thesisDeadline}}%
+  \formtext{85.1}{734.8}{\formnokern{Subjects of the final exam:}}%
+}
+% The second page: the guide's text area (left 85.1 bp, right 56.7 bp,
+% first baseline at 66.4 bp), 12 bp type on a 13.8 bp leading and 6 bp after
+% each paragraph, so that one paragraph follows the other every 19.8 bp as
+% on the form; \formblank is one empty paragraph of the form.  The task and
+% the list are set in 11 bp with a 10 bp bullet, the sizes of the agreed
+% DOCX.  To keep the form on its two pages, the list heading follows the
+% task text directly, and one empty line stands after the list (the form
+% has three), before the validity line (four) and before the approval line
+% (two).
+\newgeometry{left=85.1bp,right=56.7bp,top=56.4bp,textheight=711.6bp,
+  headheight=0pt,headsep=0pt,footskip=0pt}
+\thispagestyle{empty}
+\begingroup
+\formfont{12}{13.8}%
+\setlength{\topskip}{10bp}%
+\setlength{\parskip}{6bp}%
+\setlength{\parindent}{0pt}%
+\formsetup
+\RaggedRight
+\hyphenpenalty=10000
+\newcommand{\formblank}{\leavevmode\par}%
+\formblank
+\textbf{\formnokern{The task:}}\par
+{\formfont{11}{12.65}\formsetup\ifdefined\pdfnoligatures\pdfnoligatures\font\fi
+Large language models (LLMs) have made natural-language interfaces practical for information access, but their use in institutional settings is limited by hallucination and the lack of up-to-date, organization-specific knowledge. Retrieval-Augmented Generation (RAG) addresses this by grounding model responses in retrieved documents from a controlled knowledge base. University administration is a natural application area: students routinely need information scattered across course catalogs, regulations, timetables, and administrative systems, which is time-consuming to locate and often outdated by the time it is found.\par
+The goal of the thesis is to design and implement a web-based intelligent assistant for university students based on Retrieval-Augmented Generation. The system builds a searchable knowledge base from university data sources, e.g., course catalogs, academic regulations, timetables, and the Neptun student information system, and uses large language models to answer questions about courses, requirements, deadlines, and administrative processes. The thesis presents the system architecture, the ingestion and retrieval pipeline, the web interface, and the university admin, e.g., Neptun API integration, and evaluates the result through functional and user acceptance testing and a comparison of retrieval accuracy across embedding and chunking strategies.\par}
+\textbf{\formnokern{The thesis must contain}}:\par
+% the list of the form: bullet 18 bp and text 36 bp from the margin, the
+% first bullet 27.6 bp below the heading, 13.8 bp from the last item to
+% the next line
+{\formfont{11}{12.65}\formsetup\ifdefined\pdfnoligatures\pdfnoligatures\font\fi
+\begin{itemize}[leftmargin=36bp,labelindent=18bp,labelwidth=18bp,labelsep=0pt,
+  align=left,topsep=8.95bp,partopsep=0pt,parsep=0pt,itemsep=0.8bp,
+  label={\raisebox{0.35bp}{\fontsize{10bp}{12bp}\selectfont$\bullet$}}]
+  \item A literature review of Retrieval-Augmented Generation, vector databases, embedding models, and LLM integration architectures.
+  \item A requirements analysis and specification for the university assistant application.
+  \item The system architecture: document ingestion pipeline, vector storage, retrieval mechanism, LLM-based response generation and integration with the university admin, e.g., Neptun API.
+  \item The implementation of the web-based user interface and backend services, with key design decisions and technologies used.
+  \item The testing methodology and results: functional and user acceptance testing, and a comparison of RAG strategies (chunking, embedding models, retrieval methods) by retrieval accuracy.
+  \item Conclusions and recommendations for future development and deployment.
+\end{itemize}\par}
+\vspace{-14.95bp}%
+\formblank
+{\centering \formnokern{Place of stamp}\par}
+\formblank
+\formblank
+% dotted lines typed as on the form: full stops 3 bp apart, the three-dot
+% character 4 bp apart
+\hfill\formdots{51bp}\formdots[4bp]{36bp}\formdots{3bp}\par
+\hfill\formnokern{\thesisHeadOfInstitute}\par
+\hspace*{345.1bp}\formnokern{head of institute}\par
+\formblank
+\formnokern{This specification is valid until:} \textbf{\formnokern{\thesisValidUntil}}\par
+\formnokern{OE HKR Section 54, paragraph (10)}\par
+\formblank
+\formnokern{I consider the thesis suitable for submission:}\par
+\formblank
+\formblank
+\hspace*{34.2bp}\rlap{\formdots[4bp]{72bp}\formdots{6bp}}\hspace*{303.3bp}\formdots{6bp}\formdots[4bp]{96bp}\formdots{3bp}\par
+\hspace*{34.2bp}\rlap{\formnokern{external supervisor}}\hspace*{303.3bp}\formnokern{internal supervisor}\par
+\endgroup
+\clearpage
+\restoregeometry

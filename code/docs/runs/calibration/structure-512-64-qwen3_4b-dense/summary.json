@@ -1,0 +1,184 @@
+{
+  "answerable": 12,
+  "refusal": 10,
+  "means": {
+    "recall@1": 0.5416666666666666,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.75,
+    "recall@10": 0.9583333333333334,
+    "mrr@10": 0.58125,
+    "ndcg@10": 0.7135288259926513,
+    "recall@budget": 0.8333333333333334
+  },
+  "byKind": {
+    "administrative_processes": {
+      "count": 2,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    },
+    "courses": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.125,
+        "recall@3": 0.25,
+        "recall@5": 0.5,
+        "recall@10": 0.875,
+        "mrr@10": 0.11875,
+        "ndcg@10": 0.4265346812009486,
+        "recall@budget": 0.5
+      }
+    },
+    "deadlines": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 1,
+        "mrr@10": 0.625,
+        "ndcg@10": 0.7140517967770055,
+        "recall@budget": 1
+      }
+    },
+    "requirements": {
+      "count": 2,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    }
+  },
+  "byStratum": {
+    "both-language": {
+      "count": 4,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    },
+    "one-language": {
+      "count": 8,
+      "means": {
+        "recall@1": 0.3125,
+        "recall@3": 0.5,
+        "recall@5": 0.625,
+        "recall@10": 0.9375,
+        "mrr@10": 0.371875,
+        "ndcg@10": 0.5702932389889771,
+        "recall@budget": 0.75
+      }
+    },
+    "other-language-only": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.625,
+        "recall@3": 0.625,
+        "recall@5": 0.625,
+        "recall@10": 1,
+        "mrr@10": 0.55625,
+        "ndcg@10": 0.7399993224861682,
+        "recall@budget": 0.625
+      }
+    }
+  },
+  "byLanguage": {
+    "hu": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.3333333333333333,
+        "recall@3": 0.5833333333333334,
+        "recall@5": 0.75,
+        "recall@10": 0.9166666666666666,
+        "mrr@10": 0.45833333333333326,
+        "ndcg@10": 0.600391436994524,
+        "recall@budget": 0.9166666666666666
+      }
+    },
+    "en": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.75,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 1,
+        "mrr@10": 0.7041666666666666,
+        "ndcg@10": 0.8266662149907787,
+        "recall@budget": 0.75
+      }
+    }
+  },
+  "hitLanguage": {
+    "budget": {
+      "same": 7,
+      "other": 2,
+      "both": 0,
+      "none": 3
+    },
+    "at5": {
+      "same": 5,
+      "other": 2,
+      "both": 1,
+      "none": 4
+    }
+  },
+  "latency": {
+    "median": 4947.349300000002,
+    "q1": 4260.848950000007,
+    "q3": 5848.765224999991,
+    "p95": 6797.008644999998
+  },
+  "branchLatency": {
+    "bm25": {
+      "median": 0.0016500000019732397,
+      "q1": 0.0006999999895924702,
+      "q3": 0.003474999999980355,
+      "p95": 0.005474999999387364
+    },
+    "dense": {
+      "median": 4523.274499999992,
+      "q1": 3830.5690499999982,
+      "q3": 5444.057600000004,
+      "p95": 6375.323030000008
+    },
+    "rerank": {
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "p95": 0
+    },
+    "translate": null
+  },
+  "identicalTranslations": null,
+  "usage": {
+    "startedAt": "2026-12-09T03:43:57.460Z",
+    "finishedAt": "2026-12-09T03:45:52.682Z",
+    "seconds": 115.22,
+    "queryEmbedding": {
+      "requests": 22,
+      "tokens": 1498,
+      "usd": 0.00002996,
+      "servedBy": [
+        "DeepInfra"
+      ]
+    },
+    "rerankServedBy": [],
+    "rerankRetries": []
+  }
+}

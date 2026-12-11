@@ -1,0 +1,28 @@
+\chapter{Neptun Requests}\label{app:interfaces}
+
+Table~\ref{tab:appa-endpoints} lists every data endpoint of the Neptun student web that the code can reach under \texttt{/ujhallgato/api/}, against the tools of Table~\ref{tab:spec-tools}. All are GET requests parsed with a response schema, and no endpoint in the code writes data. The two exam lists were empty outside the exam period, so their schemas are kept loose. In the author's own session the official student web itself sent all of them except the specialization list (Figure~\ref{fig:appa-network}, without the session cookie and personal values).
+
+\begin{table}[H]
+\centering
+\caption{Neptun endpoints behind the six read-only tools}\label{tab:appa-endpoints}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Tool & Endpoints & Requests per call \\
+\midrule
+\texttt{get\_profile} & \texttt{MyTrainings}, \texttt{dashboard/actualterm}, \texttt{Specialization/\allowbreak GetSpecializationListData} & 3 \\
+\texttt{get\_registered\_subjects} & \texttt{TakenSubjects/Terms}, \texttt{TakenSubjects} (paged, per term) & 2 \\
+\texttt{get\_grades} & \texttt{TakenSubjects/Terms}, \texttt{TakenSubjects}, \texttt{SubjectCourse/\allowbreak GetSubjectDetails} (field \texttt{subjectResult}) & 1, then 1 per semester and per subject \\
+\texttt{get\_exams} & \texttt{Exam/GetTerms}, \texttt{ExamRegistration/GetExamSubjects}, \texttt{ExamRegistration/GetExamsList}, \texttt{ExamRegisteredExams/\allowbreak GetRegisteredExamsList} & 3 and 1 per subject \\
+\texttt{get\_timetable} & \texttt{RegisteredCourses/GetTerms}, \texttt{RegisteredCourses/\allowbreak GetRegisteredCourses}, \texttt{SubjectCourse/\allowbreak GetCourseTimetableDetails} & 2 and 1 per course \\
+\texttt{get\_messages} & \texttt{Message/GetReceivedMessages}, \texttt{Messages/\{id\}/Posts} & 1 and up to 50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/neptun-network.png}
+\caption{Network log of the official Neptun student web in the author's browser}\label{fig:appa-network}
+\end{figure}

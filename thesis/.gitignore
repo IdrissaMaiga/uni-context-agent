@@ -1,0 +1,28 @@
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.fls
+*.fdb_latexmk
+*.toc
+*.lof
+*.lot
+*.lol
+*.pdf
+# keep figure PDFs and the scanned signed pages under version control
+!figures/**/*.pdf
+!frontmatter/*-signed.pdf
+# the papers of the literature review, named by their refs.bib keys
+!papers/*.pdf
+*-SAVE-ERROR
+# throwaway wrapper for final-mode preview builds (see thesis.sty header)
+_final.*
+build.log
+# Python caches of tools/: never committed
+__pycache__/

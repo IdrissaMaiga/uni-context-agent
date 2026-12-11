@@ -1,0 +1,116 @@
+\chapter{Testing}\label{ch:testing}
+
+This chapter gives the methods of the functional tests, of the search over retrieval configurations and of the user acceptance test.
+
+\section{Testing Methodology}\label{sec:eval-overview}
+
+The system is tested in eight parts (Table~\ref{tab:eval-levels}), against the criteria of Table~\ref{tab:spec-quality}, and Chapter~\ref{ch:results} reports the outcomes. The comparison selects the production configuration, which the refusal and latency checks then examine.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parts of the testing and what each addresses}\label{tab:eval-levels}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Part & Method & Addresses \\
+\midrule
+Functional tests & Unit and integration tests, traced to the requirements (Section~\ref{sec:eval-functional}) & Must and Should requirements \\
+Retrieval comparison & A search over configurations on a frozen snapshot and question set (Section~\ref{sec:eval-retrieval}) & RQ1 to RQ3, FR15, NFR12 \\
+Refusal & Threshold calibrated and gate checked on all 80 questions & FR7 \\
+Answer check & The 80 questions through the chat path, graded against reference answers and cited passages & FR6, FR7 \\
+Tool choice & Ten questions on a student's own Neptun record in the live chat & FR11 \\
+Retrieval latency & Five repetitions per question on the deployment server & NFR1 \\
+User acceptance test & Eight task scenarios on the deployed build, pass or fail (Section~\ref{sec:eval-uat}) & NFR2, NFR3 \\
+Security & Injection attempts and scripted HTTP checks on the deployment & NFR7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No model runs on the project's machines. The models are called through OpenRouter~\cite{openrouter2026docs}, each request pinned to an upstream provider, which each run records. The comparative runs were started on the development laptop (Intel Core i7-14650HX, 64\,GB of memory), with the database on the deployment server of that date reached through an SSH tunnel. The latency for NFR1 was measured on the present deployment server (Section~\ref{sec:arch-deployment}).
+
+\section{Functional Testing}\label{sec:eval-functional}
+
+\subsection{Test Environment and Automated Tests}\label{sec:eval-testenv}
+
+The tests are written with Vitest: unit tests beside each module, and integration tests of the chat, the profile, the retrieval service and the ingestion worker on in-memory stores. Apart from seven database-bound cases, no test needs a model, a network or a database. A scripted model replaces the generator, and the Neptun simulator serves these tests only. In its tagged state the suite holds 1,197 tests in 147 files. On the development laptop 1,190 passed and the 7 database-bound cases were skipped without the tunnel. Eleven browser tests of the signed-out pages and the public interface pass against the deployed build, and nine signed-in flows passed there in a scripted browser session.
+
+\subsection{Functional Test Matrix}\label{sec:eval-testmatrix}
+
+A traceability matrix, \texttt{code/docs/traceability.md} in the public repository (Section~\ref{sec:impl-process}), has one row for each of the 11 Must and 4 Should functional requirements (Table~\ref{tab:req-functional}) and the 12 non-functional requirements (Table~\ref{tab:req-nonfunctional}), 27 rows in all. A requirement counts as covered when a named test asserts its behaviour at least in part, and the parts that no test asserts are named. Requirements settled by a measurement or a check are classed by that instead. Table~\ref{tab:eval-matrix} summarises the kinds of evidence, with the tasks T1 to T8 of Table~\ref{tab:res-uat}, and Section~\ref{sec:res-functional} gives the outcome per requirement.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kinds of evidence in the traceability matrix, by group of requirements}\label{tab:eval-matrix}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Requirements & Automated tests & User test tasks & Measurement record \\
+\midrule
+FR1 to FR4 & Parsers, ingestion stages, chunking and indexing & T1, T2 and T4, indirectly & None \\
+FR5 to FR9 & Retrieval, prompt, post-check and chat integration, with the scripted model & T1 to T5 & Answer check on the 80 questions (FR6, FR7), refusal check on the 80 questions (FR7) \\
+FR10, FR11 & Profile handlers and tools, on the simulator and on fixtures of the live adapter & T6 to T8 & Tool-choice check in the live chat (FR11) \\
+FR12, FR13, FR15, FR16 & Account, session, role, conversation and administration handlers, evaluation harness and metrics & Signing in, T8 & Comparative runs (FR15) \\
+NFR1 to NFR3 & Measuring session (NFR1), recording of the times, display of each Neptun read & T1 to T8 (NFR2, NFR3) & Latency sessions on the server (NFR1), answer times stored with the answers of the user test \\
+NFR4 to NFR7 & Interface texts, stored forms, payload guard, hashing, roles and rate limits & T1 to T8 (NFR4) & Other-language questions of the comparison (NFR4), injection and HTTP checks (NFR7) \\
+NFR8, NFR9 & Single interface behaviours (NFR8), none (NFR9) & None & Accessibility rule check and keyboard pass (NFR8), sampled container statistics (NFR9) \\
+NFR10 to NFR12 & Model adapters, unavailability notices, run manifest & None & Records of the comparative runs (NFR12) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Comparison of RAG Strategies by Retrieval Accuracy}\label{sec:eval-retrieval}
+
+The comparison is a search for the best retrieval configuration. It varies one factor at a time on a common base, which answers RQ1 to RQ3, and then widens the runs to find the overall winner.
+
+\subsection{Evaluation Question Set and Ground Truth}\label{sec:eval-dataset}
+
+The corpus is the snapshot of Table~\ref{tab:req-sources}, frozen and identified by a SHA-256 checksum beginning \texttt{9c5e1802904a}. Evaluation builds read its frozen block dumps, never the live addresses, and every run dates its questions to the snapshot.
+
+The question set holds 80 questions in two sets. The answerable set has 60 questions in 30 cross-lingual pairs, each stating one information need in Hungarian and in English: 8 pairs concern courses, 7 requirements, 8 deadlines and 7 administrative processes. The refusal set holds 20 independent near-miss questions, 10 in each language, which use the documents and vocabulary of the snapshot while their answer is absent. This is a design choice, and Section~\ref{sec:eval-threats} treats it as a limitation.
+
+Ground truth is a set of marked units: whole sentences, list items or table rows, each addressed by document version and block. The units of a question form groups. All units of a group are required, and any one complete group answers the question, so the two language versions of a regulation form two groups. A unit counts as retrieved when its character span lies within the union of the body spans of the retrieved chunks of its document version. For a question $q$ with groups $G_q$ and retrieved chunks $R$, recall is
+\begin{equation}
+  r(q, R) = \max_{g \in G_q} \frac{\lvert \{ u \in g : u \text{ is covered by } R \} \rvert}{\lvert g \rvert}.
+  \label{eq:eval-recall}
+\end{equation}
+
+The set was frozen before any comparative run, with the checksum of its file, beginning \texttt{79e25993bd26}, which every run verifies. All 80 questions serve every part of the evaluation: the sweep of the fusion constant, the comparisons, the calibration of the gate and the answer check. The set serves as a fixed benchmark: it ranks configurations on the same questions, and as the system is tuned on it over time it also shows which questions stay hard. Of the 30 pairs, 12 are answered in both language versions and 18 in one only, which gives 18 questions whose answer exists only in the other language. The public repository of Section~\ref{sec:impl-process} holds all 80 questions.
+
+\subsection{Experimental Factors}\label{sec:eval-factors}
+
+The search varies three factors, one per research question, and each comparison holds the others at a common base, the simplest configuration: fixed windows of 384 tokens without overlap and multilingual-e5-large (Table~\ref{tab:eval-stages}). The five chunk configurations of Section~\ref{sec:arch-chunking} are \texttt{fixed-256-64}, \texttt{fixed-384-0}, \texttt{fixed-512-64}, \texttt{structure-512-64} and \texttt{semantic-512}, where a name gives the strategy, the size limit in tokens and the overlap. The chunking comparison queries every build with all three methods. The model comparison runs the three models of Table~\ref{tab:lit-embedders} on the base chunks, and the method comparison runs each method on the base, without and with reranking at depth 10. The wider runs then pair the winning model and dense retrieval with every chunk configuration.
+
+\begin{table}[!htbp]
+\centering
+\caption{The comparisons of the search and their arms}\label{tab:eval-stages}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}>{\raggedleft\arraybackslash}p{0.9cm}@{}}
+\toprule
+Factor & Chunk configuration & Embedding model & Arms & Primary metric & Run slots \\
+\midrule
+Chunking (RQ1) & The five configurations & multilingual-e5-large & BM25, dense and hybrid, no reranking & Recall@budget & 15 \\
+Model (RQ2) & \texttt{fixed-384-0} & multilingual-e5-large, BGE-M3, Qwen3-Embedding-4B & Dense and hybrid per model & Recall@5 & 6 \\
+Method (RQ3) & \texttt{fixed-384-0} & multilingual-e5-large & Each method without and with Qwen3-Reranker-8B & Recall@budget & 6 \\
+Wider runs & The five, three also with records & Qwen3-Embedding-4B & Dense, without and with Qwen3-Reranker-8B & Recall@budget, then MRR@10 & 14 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every run uses the settings of the deployed retrieval (Chapter~\ref{ch:architecture}): $N = 30$ candidates per branch, a context budget of 3,000 tokens, BM25 with $k_1 = 1.2$ and $b = 0.75$, and $k = 10$ as the fusion constant of Equation~(\ref{eq:arch-rrf}), whose effect a sweep over $\{5, 10, 20, 60\}$ measures. Beside these runs, the dense arm of the method comparison is also run with the query translation of Section~\ref{sec:arch-query} off, on for the English questions and on for both languages, and on the production configuration with the translation of English questions.
+
+\subsection{Metrics, Procedure and Decision Rule}\label{sec:eval-procedure}
+
+Seven metrics are computed for each answerable question from Equation~(\ref{eq:eval-recall}). Recall@$k$, for $k \in \{1, 3, 5, 10\}$, applies it to the first $k$ chunks of the ranked list. Recall@budget applies it to the chunks that the production context assembler returns within 3,000 tokens, which is the context that the deployed chat builds. MRR@10 averages the reciprocal of the first rank, up to 10, at which the chunks retrieved so far hold a complete group~\cite{voorhees1999trec}. nDCG@10 is also recorded~\cite{jarvelin2002cumulated}. The primary metric is Recall@budget, except in the model comparison, whose chunk set is fixed and which uses Recall@5. Latency and the build time and size of each index are secondary measures.
+
+The evidence gate is off in every retrieval run, since it is measured separately. Each run reads builds pinned to the frozen snapshot and the tagged code, and it writes the manifest that NFR12 requires, with the checksums, the code commit, the models with their providers, the machine and the seed.
+
+Configurations are compared on the same questions by resampling pairs, because the two language versions of one information need are not independent observations. For each configuration, the difference from the winner is averaged within each pair. A paired cluster bootstrap-t with 10,000 resamples of complete pairs and a recorded seed then gives the 95 per cent interval of the mean difference over the 30 pairs~\cite{cameron2015practitioner}. Beside the interval, the exact two-sided sign test is computed on the untied pairs~\cite{urbano2019statistical}, and the counts of pairs better, worse and tied are reported.
+
+Within each comparison, the configuration with the highest mean of the primary metric is the winner, and MRR@10 breaks a tie. Another configuration is distinguished from it when its interval excludes zero and the sign test gives $p < 0.05$, and otherwise the margin lies within the uncertainty of 30 pairs. An arm is left out only for a stated, measured reason. The production configuration is the overall winner: the highest Recall@budget over the 60 answerable questions among the wider runs of Table~\ref{tab:res-wider}, with MRR@10 breaking the tie.
+
+\section{User Acceptance Testing}\label{sec:eval-uat}
+
+The user acceptance test takes the form that the resources of a thesis prototype allow. It accepts the prototype against eight scenarios on the deployed build and configuration, on one test account. Five scenarios concern the documents and three a student's own Neptun record, which a prototype may read only on its author's account until the university and the Neptun operator agree to the processing of student data. Each task is scored pass or fail against a key, without a usability claim (Section~\ref{sec:eval-uat-results}). A test in the full sense, in which a group of students accepts the system with their own questions and records, needs participants recruited and informed, accounts of their own and their questions handled as personal data, so it belongs to a production deployment (Section~\ref{sec:concl-future}).

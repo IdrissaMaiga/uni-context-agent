@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72">
+  <g transform="translate(4 4)">
+    <rect width="64" height="64" rx="14" fill="#1f2a6b"/>
+    <path d="M11 20.5c7-2.4 13.8-1.9 19.6 1.8V48c-5.8-3.5-12.6-4-19.6-1.6Z" fill="#ffffff"/>
+    <path d="M53 20.5c-7-2.4-13.8-1.9-19.6 1.8V48c5.8-3.5 12.6-4 19.6-1.6Z" fill="#ffffff"/>
+    <path d="M39 20.6V35l3.2-2.4 3.2 2.4V19.9" fill="#e8a33d"/>
+    <path d="M15.5 28.2c3.6-.9 7.2-.7 10.6.6M15.5 33.4c3.6-.9 7.2-.7 10.6.6M15.5 38.6c3.6-.9 7.2-.7 10.6.6" fill="none" stroke="#1f2a6b" stroke-width="1.7" stroke-linecap="round" opacity=".35"/>
+  </g>
+  <text x="84" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="27" font-weight="700" fill="#1f2a6b">Uni Context Agent</text>
+  <text x="85" y="58" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" fill="#566079">Óbuda University study assistant</text>
+</svg>

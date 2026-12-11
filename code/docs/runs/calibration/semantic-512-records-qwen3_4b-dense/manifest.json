@@ -1,0 +1,84 @@
+{
+  "name": "semantic-512-records-qwen3_4b-dense",
+  "stage": "3",
+  "startedAt": "2026-12-10T15:10:03.946Z",
+  "configuration": {
+    "chunk": {
+      "name": "semantic-512-records",
+      "strategy": "semantic",
+      "size": 512,
+      "overlap": 0,
+      "tokeniser": "FacebookAI/xlm-roberta-base@e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "bm25Generation": 1
+    },
+    "embedding": {
+      "name": "qwen3_4b",
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "provider": "DeepInfra",
+      "servedBy": [
+        "DeepInfra"
+      ],
+      "dimensions": 2560,
+      "passagePrefix": "",
+      "queryPrefix": "Instruct: Given a question from a university student, retrieve the passages of the university’s regulations, curricula, timetables and notices that answer it\nQuery: ",
+      "maxInputTokens": 32768
+    },
+    "reranker": null,
+    "retrieval": {
+      "method": "dense",
+      "candidates": 30,
+      "rrfK": 10,
+      "contextBudget": 3000,
+      "reranking": false,
+      "languagePreference": "context"
+    }
+  },
+  "configurationHashes": {
+    "chunk": "d3e6c2b04a0eeb09a5e967c2b3dda2947522e33bee72b03401c4476edeec5048",
+    "embedding": "b48c044d9ed8175290f7c0675b5fe2ce55a8f85a9eebc8a603cd91cd04bb5a88",
+    "reranker": null,
+    "retrieval": "7cca3c3d96e9d4f896700221de0cae479918d90152531968b907f69c6eba041f",
+    "build": "6d852239e018ae22720d177a898fb29e31828d7a3d54a7a225f25957416f6ade"
+  },
+  "evidenceGate": false,
+  "questionSet": {
+    "checksum": "79e25993bd26981b24afd5e90fd4ef6cb4bde216e092908b265a95608577e020",
+    "questions": 22,
+    "file": "docs/questions/question-set-2026-10-28.jsonl",
+    "split": "development"
+  },
+  "snapshot": {
+    "date": "2026-10-15",
+    "checksum": "9c5e1802904a1be4ff14144ca36436fa7493db3414bb7b3a1891a2b3482bd76c",
+    "dumps": [
+      {
+        "path": "corpus/dump/snapshot-2026-10-12.jsonl",
+        "sha256": "52f3cd20121da75edf34dfba34c58759b17c2b6db0ed60002ae9bb6cd3ac1895"
+      },
+      {
+        "path": "corpus/dump/subjects-2026-10-14.jsonl",
+        "sha256": "13f94232a34cbc7c54f02c71c05b1f3861adc7d41354c53f8163184d9edf4bc1"
+      }
+    ]
+  },
+  "code": {
+    "commit": "e94ff1c272d5b1afe9d4354d597016555ba6efe6",
+    "dirty": true
+  },
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "cpus": 24,
+    "memoryGb": 64,
+    "platform": "win32 10.0.26200",
+    "arch": "x64",
+    "node": "24.21.0"
+  },
+  "seed": 20261015,
+  "codeTag": {
+    "name": "eval-code-2026-10-19",
+    "commit": "5e7f13820830b5dcd6183ffec12cee2af768a440"
+  },
+  "unlocated": [],
+  "relocated": []
+}

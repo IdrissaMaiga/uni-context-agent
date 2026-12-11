@@ -1,0 +1,186 @@
+{
+  "answerable": 12,
+  "refusal": 10,
+  "means": {
+    "recall@1": 0.8333333333333334,
+    "recall@3": 1,
+    "recall@5": 1,
+    "recall@10": 1,
+    "mrr@10": 0.9166666666666666,
+    "ndcg@10": 0.9384882922619097,
+    "recall@budget": 1
+  },
+  "byKind": {
+    "administrative_processes": {
+      "count": 2,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    },
+    "courses": {
+      "count": 4,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    },
+    "deadlines": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.75,
+        "ndcg@10": 0.8154648767857288,
+        "recall@budget": 1
+      }
+    },
+    "requirements": {
+      "count": 2,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    }
+  },
+  "byStratum": {
+    "both-language": {
+      "count": 4,
+      "means": {
+        "recall@1": 1,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 1,
+        "ndcg@10": 1,
+        "recall@budget": 1
+      }
+    },
+    "one-language": {
+      "count": 8,
+      "means": {
+        "recall@1": 0.75,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.875,
+        "ndcg@10": 0.9077324383928644,
+        "recall@budget": 1
+      }
+    },
+    "other-language-only": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.75,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.875,
+        "ndcg@10": 0.9077324383928644,
+        "recall@budget": 1
+      }
+    }
+  },
+  "byLanguage": {
+    "hu": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.8333333333333334,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.9166666666666666,
+        "ndcg@10": 0.9384882922619097,
+        "recall@budget": 1
+      }
+    },
+    "en": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.8333333333333334,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.9166666666666666,
+        "ndcg@10": 0.9384882922619097,
+        "recall@budget": 1
+      }
+    }
+  },
+  "hitLanguage": {
+    "budget": {
+      "same": 7,
+      "other": 4,
+      "both": 1,
+      "none": 0
+    },
+    "at5": {
+      "same": 5,
+      "other": 4,
+      "both": 3,
+      "none": 0
+    }
+  },
+  "latency": {
+    "median": 2427.0625,
+    "q1": 2302.063125000003,
+    "q3": 2637.494349999999,
+    "p95": 3529.2865449999954
+  },
+  "branchLatency": {
+    "bm25": {
+      "median": 0.0009500000005573384,
+      "q1": 0.0006999999968684278,
+      "q3": 0.0018749999999272404,
+      "p95": 0.00287499999958527
+    },
+    "dense": {
+      "median": 1473.8458499999997,
+      "q1": 1337.505275000001,
+      "q3": 1626.4595249999988,
+      "p95": 2094.14327
+    },
+    "rerank": {
+      "median": 548.6701500000017,
+      "q1": 477.8179999999993,
+      "q3": 681.0278250000024,
+      "p95": 1015.3520099999998
+    },
+    "translate": null
+  },
+  "identicalTranslations": null,
+  "usage": {
+    "startedAt": "2026-12-10T14:57:37.107Z",
+    "finishedAt": "2026-12-10T14:58:35.515Z",
+    "seconds": 58.41,
+    "queryEmbedding": {
+      "requests": 22,
+      "tokens": 1498,
+      "usd": 0.00002996,
+      "servedBy": [
+        "DeepInfra"
+      ]
+    },
+    "rerankServedBy": [
+      "Fireworks"
+    ],
+    "rerankRetries": []
+  }
+}

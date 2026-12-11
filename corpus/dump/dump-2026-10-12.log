@@ -1,0 +1,17 @@
+$ node src/cli/dump-blocks.ts D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/dump/snapshot-2026-10-12.jsonl D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/ekvivalencia-e-f.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/for-newly-admitted-2026.html D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/golyaknak-2026-osz.html D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/hkr-en.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/hkr-hu.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/study-administration.html D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/szakdolgozat-tajekoztato-hu.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/szakmai-gyakorlat.html D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/tanev-rendje-2026-2027-1.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/tanev-rendje-2026-2027-2.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/tanterv-minf-bsc-nappali-f.pdf D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/tanterv-minf-bsc-nappali-f.xlsx D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/tanulmanyi-ugyek.html D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/thesis-guide-en.pdf
+OCR: google/gemini-2.5-flash-lite via OpenRouter, pinned to google-vertex/eu
+ekvivalencia-e-f.pdf: 102 blocks, 2 pages
+for-newly-admitted-2026.html: 69 blocks
+golyaknak-2026-osz.html: 94 blocks
+hkr-en.pdf: 3416 blocks, 220 pages, OCR pages 103, 194, 196, 197, 199
+hkr-hu.pdf: 4962 blocks, 289 pages, OCR pages 161, 167, 168, 173, 249
+study-administration.html: 14 blocks
+szakdolgozat-tajekoztato-hu.pdf: 401 blocks, 29 pages, OCR pages 13, 17
+szakmai-gyakorlat.html: 9 blocks
+tanev-rendje-2026-2027-1.pdf: 32 blocks, 2 pages
+tanev-rendje-2026-2027-2.pdf: 35 blocks, 2 pages
+tanterv-minf-bsc-nappali-f.pdf: 120 blocks, 2 pages
+tanterv-minf-bsc-nappali-f.xlsx: 138 blocks
+tanulmanyi-ugyek.html: 15 blocks
+thesis-guide-en.pdf: 376 blocks, 31 pages, OCR pages 18, 26
+Wrote 9783 blocks to D:/Projects/BSc_Thesis_RAG_Assistant/code/corpus/dump/snapshot-2026-10-12.jsonl

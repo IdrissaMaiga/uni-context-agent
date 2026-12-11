@@ -1,0 +1,55 @@
+% Main tables of the relational schema (Figure fig:arch-data-model, Chapter 6).
+% UML class diagram: each class is a table, shown by its name only.
+\begin{tikzpicture}[
+    every node/.style={font=\thesisfigfont},
+    tab/.style={thesisbox, sharp corners, text width=2.52cm, inner xsep=1.5pt, minimum height=8mm},
+    ref/.style={thesisarrow},
+    mul/.style={auto, inner sep=1.5pt, font=\thesisfigfont}]
+  % Content
+  \node[tab] (src) at (0,0) {Source};
+  \node[tab] (doc) at (3.05,0) {Document};
+  \node[tab] (ver) at (6.1,0) {DocumentVersion};
+  \node[tab] (chk) at (9.15,0) {Chunk};
+  \node[tab] (vec) at (12.2,0) {Vector table,\\one per model};
+  % Operation and configuration
+  \node[tab] (reg) at (0,-1.45) {RegistryEvent};
+  \node[tab] (job) at (3.05,-1.45) {IngestionJob};
+  \node[tab] (rrc) at (6.1,-1.45) {Reranker\-Configuration};
+  \node[tab] (ccf) at (9.15,-1.45) {Chunk\-Configuration};
+  \node[tab] (ecf) at (12.2,-1.45) {Embedding\-Configuration};
+  % Accounts, conversations, active configuration and evaluation
+  \node[tab] (ses) at (0,-3.1) {Session};
+  \node[tab] (usr) at (3.05,-3.1) {User};
+  \node[tab] (cnv) at (6.1,-3.1) {Conversation};
+  \node[tab] (act) at (9.15,-3.1) {Active\-Configuration};
+  \node[tab] (run) at (12.2,-3.1) {EvaluationRun};
+  \node[tab] (prf) at (0,-4.5) {StudentProfile};
+  \node[tab] (mod) at (3.05,-4.5) {ModuleLink};
+  \node[tab] (msg) at (6.1,-4.5) {Message};
+  \node[tab] (fbk) at (9.15,-4.5) {Feedback};
+  \node[tab] (res) at (12.2,-4.5) {EvaluationResult};
+  % The three configuration tables as one group
+  \begin{scope}[on background layer]
+    \node[thesisgroup, fit=(rrc)(ccf)(ecf), inner sep=4pt] (cfg) {};
+  \end{scope}
+  % References: an arrow points from a table to the table whose key it references, with the
+  % multiplicities of the association at its two ends
+  \draw[ref] (doc) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (src);
+  \draw[ref] (ver) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (doc);
+  \draw[ref] (chk) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (ver);
+  \draw[ref] (vec) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (chk);
+  \draw[ref] (reg) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (src);
+  \draw[ref] (job) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{0..1} (doc);
+  \draw[ref] (job.north west) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{0..1} (src.south east);
+  \draw[ref] (chk) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (ccf);
+  \draw[ref] (vec.south west) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (ccf.north east);
+  \draw[ref] (act) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (act |- cfg.south);
+  \draw[ref] (run) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (run |- cfg.south);
+  \draw[ref] (ses) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (usr);
+  \draw[ref] (cnv) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (usr);
+  \draw[ref] (prf.north east) -- node[mul,pos=0.17]{0..1} node[mul,swap,pos=0.83]{1} (usr.south west);
+  \draw[ref] (mod) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (usr);
+  \draw[ref] (msg) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (cnv);
+  \draw[ref] (fbk) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (msg);
+  \draw[ref] (res) -- node[mul,pos=0.17]{*} node[mul,swap,pos=0.83]{1} (run);
+\end{tikzpicture}

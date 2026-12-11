@@ -1,0 +1,358 @@
+{
+  "metric": "recall@5",
+  "stratum": null,
+  "questions": 60,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-256-64-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/fixed-256-64-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-256-64-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/fixed-256-64-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-256-64-records-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/fixed-256-64-records-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense-rerank",
+      "directory": "docs/runs/all-questions/wider/fixed-384-0-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 3
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/fixed-384-0-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 4
+    },
+    {
+      "id": "fixed-512-64-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/fixed-512-64-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 5
+    },
+    {
+      "id": "fixed-512-64-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/fixed-512-64-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 6
+    },
+    {
+      "id": "semantic-512-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/semantic-512-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 7
+    },
+    {
+      "id": "semantic-512-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/semantic-512-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 8
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/semantic-512-records-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 9
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/semantic-512-records-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 10
+    },
+    {
+      "id": "structure-512-64-qwen3_4b-dense-rerank",
+      "directory": "docs/runs/all-questions/wider/structure-512-64-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 11
+    },
+    {
+      "id": "structure-512-64-qwen3_4b-dense",
+      "directory": "docs/runs/all-questions/wider/structure-512-64-qwen3_4b-dense",
+      "latencyMedianMs": null,
+      "simplicity": 12
+    },
+    {
+      "id": "structure-512-64-records-qwen3_4b-dense-rerank512",
+      "directory": "docs/runs/all-questions/wider/structure-512-64-records-qwen3_4b-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 13
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-256-64-qwen3_4b-dense-rerank512",
+      "mean": 0.85,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": -0.1437726870239046,
+        "upper": 0.051480517610748594,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.049999999999999996,
+        "degenerate": 7
+      },
+      "signP": 0.21875,
+      "distinguished": false,
+      "better": 1,
+      "worse": 5,
+      "tied": 24
+    },
+    {
+      "id": "fixed-256-64-qwen3_4b-dense",
+      "mean": 0.7916666666666666,
+      "leader": false,
+      "interval": {
+        "difference": -0.10833333333333334,
+        "lower": -0.2761002283665215,
+        "upper": -0.015640439252509297,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.055815960584215465,
+        "degenerate": 4
+      },
+      "signP": 0.125,
+      "distinguished": false,
+      "better": 1,
+      "worse": 6,
+      "tied": 23
+    },
+    {
+      "id": "fixed-256-64-records-qwen3_4b-dense-rerank512",
+      "mean": 0.8833333333333333,
+      "leader": false,
+      "interval": {
+        "difference": -0.016666666666666666,
+        "lower": -0.0971614781922531,
+        "upper": 0.08372800204722891,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.04474277269919983,
+        "degenerate": 122
+      },
+      "signP": 0.625,
+      "distinguished": false,
+      "better": 1,
+      "worse": 3,
+      "tied": 26
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense-rerank",
+      "mean": 0.8,
+      "leader": false,
+      "interval": {
+        "difference": -0.1,
+        "lower": -0.2011834731470275,
+        "upper": -0.03934765277143349,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.035151560191662136,
+        "degenerate": 5
+      },
+      "signP": 0.015625,
+      "distinguished": true,
+      "better": 0,
+      "worse": 7,
+      "tied": 23
+    },
+    {
+      "id": "fixed-384-0-qwen3_4b-dense",
+      "mean": 0.725,
+      "leader": false,
+      "interval": {
+        "difference": -0.175,
+        "lower": -0.3306739380885574,
+        "upper": -0.07864134367697392,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.05512524923706264,
+        "degenerate": 1
+      },
+      "signP": 0.00390625,
+      "distinguished": true,
+      "better": 0,
+      "worse": 9,
+      "tied": 21
+    },
+    {
+      "id": "fixed-512-64-qwen3_4b-dense-rerank512",
+      "mean": 0.85,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": "-Infinity",
+        "upper": -0.002713375625653977,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.02785430072655777,
+        "degenerate": 418
+      },
+      "signP": 0.25,
+      "distinguished": false,
+      "better": 0,
+      "worse": 3,
+      "tied": 27
+    },
+    {
+      "id": "fixed-512-64-qwen3_4b-dense",
+      "mean": 0.85,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": "-Infinity",
+        "upper": -0.002713375625653977,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.02785430072655777,
+        "degenerate": 418
+      },
+      "signP": 0.25,
+      "distinguished": false,
+      "better": 0,
+      "worse": 3,
+      "tied": 27
+    },
+    {
+      "id": "semantic-512-qwen3_4b-dense-rerank512",
+      "mean": 0.9,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    },
+    {
+      "id": "semantic-512-qwen3_4b-dense",
+      "mean": 0.85,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": "-Infinity",
+        "upper": -0.012500000000000018,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.02785430072655777,
+        "degenerate": 416
+      },
+      "signP": 0.25,
+      "distinguished": false,
+      "better": 0,
+      "worse": 3,
+      "tied": 27
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense-rerank512",
+      "mean": 0.9,
+      "leader": false,
+      "interval": {
+        "difference": 0,
+        "lower": 0,
+        "upper": 0,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0,
+        "degenerate": 0
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 30
+    },
+    {
+      "id": "semantic-512-records-qwen3_4b-dense",
+      "mean": 0.85,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": "-Infinity",
+        "upper": -0.012500000000000018,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.02785430072655777,
+        "degenerate": 416
+      },
+      "signP": 0.25,
+      "distinguished": false,
+      "better": 0,
+      "worse": 3,
+      "tied": 27
+    },
+    {
+      "id": "structure-512-64-qwen3_4b-dense-rerank",
+      "mean": 0.8666666666666667,
+      "leader": false,
+      "interval": {
+        "difference": -0.03333333333333333,
+        "lower": "-Infinity",
+        "upper": 0.00013306772802968575,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.02316027779265504,
+        "degenerate": 1221
+      },
+      "signP": 0.5,
+      "distinguished": false,
+      "better": 0,
+      "worse": 2,
+      "tied": 28
+    },
+    {
+      "id": "structure-512-64-qwen3_4b-dense",
+      "mean": 0.8333333333333334,
+      "leader": false,
+      "interval": {
+        "difference": -0.06666666666666667,
+        "lower": -0.16135308196146658,
+        "upper": -0.015419592347612837,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.031562138431599954,
+        "degenerate": 125
+      },
+      "signP": 0.125,
+      "distinguished": false,
+      "better": 0,
+      "worse": 4,
+      "tied": 26
+    },
+    {
+      "id": "structure-512-64-records-qwen3_4b-dense-rerank512",
+      "mean": 0.8833333333333333,
+      "leader": false,
+      "interval": {
+        "difference": -0.016666666666666666,
+        "lower": "-Infinity",
+        "upper": 0.0032783881745722526,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.016666666666666666,
+        "degenerate": 3604
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 0,
+      "worse": 1,
+      "tied": 29
+    }
+  ],
+  "leader": "semantic-512-qwen3_4b-dense-rerank512",
+  "selected": "fixed-256-64-qwen3_4b-dense-rerank512"
+}

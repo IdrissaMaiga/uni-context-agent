@@ -1,0 +1,30 @@
+%% Cover page: the faculty's Word template Cover-page.docx (general-information
+%% page of the faculty, April 2026), which the Graduation Group's letter of
+%% 27 Nov 2026 requires ("cover page containing the two university logos").
+%% Positions were measured on the template as Word prints it, in bp from the
+%% top left corner (see "Official forms" in thesis.sty).  The two pictures are
+%% the template's own: the university logo (figures/oe-logo.png) and the
+%% faculty crest (figures/nik-crest.png, converted from CMYK to RGB).  A BSc
+%% thesis keeps "THESIS" ("For BSc students: Thesis"), so the template's
+%% choice "THESIS or THESIS WORK" and its footnote are not printed.  The red
+%% sample values of the template are filled in, in black; the foot keeps the
+%% bold of the template for "OE-NIK", the year and the two values.
+{\hypersetup{pdfview=Fit}\pdfbookmark[0]{Cover}{fm:cover}}
+\formpage{%
+  % the two logos and the name of the faculty
+  \formimage{76.2}{110.8}{122.25}{68.25}{oe-logo}%
+  \formimage{406.2}{111.2}{76.7}{95.15}{nik-crest}%
+  \formarial{10}{13.2}\bfseries
+  \formtext[c]{285.2}{140.2}{\formnokern{JOHN VON NEUMANN}}%
+  \formtext[c]{285.2}{153.4}{\formnokern{FACULTY OF INFORMATICS}}%
+  % type of work
+  \formtext[c]{297.64}{347.1}{\formfont{36}{41.4}\bfseries \formnokern{THESIS}}%
+  % foot of the page
+  \formarial{12}{13.8}%
+  \formtext{74.42}{707.74}{\bfseries \formnokern{OE-NIK}}%
+  \formtext{74.42}{731.5}{\bfseries \formnokern{\thesisYear}}%
+  \formtext{148.82}{707.74}{\formnokern{Student's name:}}%
+  \formtext[r]{520.97}{707.74}{\bfseries \formnokern{\thesisAuthor}}%
+  \formtext{148.82}{731.5}{\formnokern{Registration number:}}%
+  \formtext[r]{520.86}{731.5}{\bfseries \formnokern{\thesisRegNo}}%
+}

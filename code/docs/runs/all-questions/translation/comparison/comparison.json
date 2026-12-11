@@ -1,0 +1,83 @@
+{
+  "metric": "recall@budget",
+  "stratum": null,
+  "questions": 60,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-xl-en",
+      "directory": "docs/runs/all-questions/translation/fixed-384-0-e5_large-dense-xl-en",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-xl-both",
+      "directory": "docs/runs/all-questions/translation/fixed-384-0-e5_large-dense-xl-both",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.6,
+      "leader": false,
+      "interval": {
+        "difference": -0.09166666666666666,
+        "lower": -0.1944336861724545,
+        "upper": -0.03184270616587734,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.03491231490177594,
+        "degenerate": 10
+      },
+      "signP": 0.03125,
+      "distinguished": true,
+      "better": 0,
+      "worse": 6,
+      "tied": 24
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-xl-en",
+      "mean": 0.6916666666666667,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-xl-both",
+      "mean": 0.6666666666666666,
+      "leader": false,
+      "interval": {
+        "difference": -0.025,
+        "lower": -0.10107733181879253,
+        "upper": 0.02928163789092228,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.03020523666252393,
+        "degenerate": 141
+      },
+      "signP": 0.625,
+      "distinguished": false,
+      "better": 1,
+      "worse": 3,
+      "tied": 26
+    }
+  ],
+  "leader": "fixed-384-0-e5_large-dense-xl-en",
+  "selected": "fixed-384-0-e5_large-dense-xl-en"
+}

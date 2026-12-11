@@ -1,0 +1,377 @@
+{
+  "takenAt": "2026-12-09T09:53:15.926Z",
+  "clean": [
+    {
+      "page": "/login",
+      "locale": "hu",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 360 x 740, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 15, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login?error=credentials",
+      "locale": "hu",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 360 x 740, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 16, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/register",
+      "locale": "hu",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /register at 360 x 740, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 28, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/developers",
+      "locale": "hu",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /developers at 360 x 740, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 86, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/no-such-page",
+      "locale": "hu",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /no-such-page at 360 x 740, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 11, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login",
+      "locale": "hu",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 1440 x 900, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 15, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login?error=credentials",
+      "locale": "hu",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 1440 x 900, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 16, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/register",
+      "locale": "hu",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /register at 1440 x 900, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 28, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/developers",
+      "locale": "hu",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /developers at 1440 x 900, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 86, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/no-such-page",
+      "locale": "hu",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /no-such-page at 1440 x 900, lang hu, horizontal overflow 0 px",
+          "text elements checked for contrast: 11, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login",
+      "locale": "en",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 360 x 740, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 15, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login?error=credentials",
+      "locale": "en",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 360 x 740, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 16, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/register",
+      "locale": "en",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /register at 360 x 740, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 28, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/developers",
+      "locale": "en",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /developers at 360 x 740, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 86, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/no-such-page",
+      "locale": "en",
+      "width": 360,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /no-such-page at 360 x 740, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 11, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login",
+      "locale": "en",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 1440 x 900, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 15, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/login?error=credentials",
+      "locale": "en",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /login at 1440 x 900, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 16, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/register",
+      "locale": "en",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /register at 1440 x 900, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 28, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/developers",
+      "locale": "en",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /developers at 1440 x 900, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 86, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    },
+    {
+      "page": "/no-such-page",
+      "locale": "en",
+      "width": 1440,
+      "axeViolations": [],
+      "pageRules": {
+        "summary": [
+          "page /no-such-page at 1440 x 900, lang en, horizontal overflow 0 px",
+          "text elements checked for contrast: 11, skipped over a background image: 0",
+          "violations: 0 "
+        ],
+        "findings": []
+      }
+    }
+  ],
+  "faulty": {
+    "written": [
+      "image-alt",
+      "button-name",
+      "link-name",
+      "label",
+      "color-contrast",
+      "duplicate-id-aria",
+      "heading-order",
+      "tabindex"
+    ],
+    "axe": [
+      {
+        "id": "button-name",
+        "nodes": [
+          "#main > button[type=\"button\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "nodes": [
+          "#main > p"
+        ]
+      },
+      {
+        "id": "heading-order",
+        "nodes": [
+          "h5"
+        ]
+      },
+      {
+        "id": "image-alt",
+        "nodes": [
+          "img"
+        ]
+      },
+      {
+        "id": "label",
+        "nodes": [
+          "input[type=\"text\"]"
+        ]
+      },
+      {
+        "id": "link-name",
+        "nodes": [
+          "a[href$=\"login\"]"
+        ]
+      },
+      {
+        "id": "tabindex",
+        "nodes": [
+          "div:nth-child(12)"
+        ]
+      }
+    ],
+    "pageRules": {
+      "summary": [
+        "page /login at 1440 x 900, lang en, horizontal overflow 0 px",
+        "text elements checked for contrast: 21, skipped over a background image: 0",
+        "violations: 8 image-alt:1,button-name:1,link-name:1,label:1,duplicate-id:1,heading-order:1,tabindex:1,color-contrast:1"
+      ],
+      "findings": [
+        "image-alt @ img",
+        "button-name @ button",
+        "link-name @ a",
+        "label @ input : text",
+        "duplicate-id @ span#twice : twice x2",
+        "heading-order @ h5 : h1 to h5",
+        "tabindex @ div : positive tabindex",
+        "color-contrast @ p : 2.81 at 16px, rgb(154, 154, 154) on rgb(255, 255, 255)"
+      ]
+    },
+    "foundByAxe": [
+      "image-alt",
+      "button-name",
+      "link-name",
+      "label",
+      "color-contrast",
+      "heading-order",
+      "tabindex"
+    ],
+    "foundByPageRules": [
+      "image-alt",
+      "button-name",
+      "link-name",
+      "label",
+      "color-contrast",
+      "duplicate-id-aria",
+      "heading-order",
+      "tabindex"
+    ]
+  }
+}

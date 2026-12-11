@@ -1,0 +1,44 @@
+% Flow of the literature search and selection (Figure fig:lit-prisma, Chapter 3).
+\begin{tikzpicture}[
+    node distance=8mm and 7mm,
+    flowbox/.style={draw, rounded corners=2pt, align=center, font=\small,
+      text width=5.6cm, inner sep=4pt, minimum height=9mm, fill=white},
+    flowarrow/.style={-{Latex[length=2mm]}, thick},
+    phase/.style={font=\small\itshape, rotate=90, anchor=south}]
+  % Main column: database search
+  \node[flowbox] (ident) {Records identified by Google Scholar search\\
+    (16 keyword queries, 23 natural-language searches)\\ \textit{n}~=~1,184};
+  \node[flowbox, right=of ident] (other) {Records identified by other routes\\
+    (backward snowballing \textit{n}~=~17, title lookup \textit{n}~=~3)\\ \textit{n}~=~20};
+  \node[flowbox, below=12mm of other] (removed) {Records removed before screening:\\
+    duplicates \textit{n}~=~146\\ beyond the first 50 hits of a query \textit{n}~=~110};
+  \node[flowbox] (screened) at (ident |- removed.south) [yshift=-15mm] {Records screened\\ \textit{n}~=~928};
+  \node[flowbox] (excluded) at (other |- screened) {Records excluded on title and abstract\\
+    or after a closer look\\ \textit{n}~=~858};
+  \node[flowbox, below=of screened] (sought) {Reports sought for full text\\ \textit{n}~=~70};
+  \node[flowbox] (notret) at (other |- sought) {Reports not retrieved\\ \textit{n}~=~1};
+  \node[flowbox, below=10mm of sought] (assessed) {Reports assessed for eligibility\\
+    (69 from the search, 20 from other routes)\\ \textit{n}~=~89};
+  \node[flowbox] (exclft) at (other |- assessed) {Reports excluded at full text\\
+    (partly off topic \textit{n}~=~1, another domain \textit{n}~=~1)\\ \textit{n}~=~2};
+  \node[flowbox, below=of assessed] (included) {Studies included in the review\\
+    (67 from the search, 20 from other routes)\\ \textit{n}~=~87};
+  % Arrows of the main column
+  \draw[flowarrow] (ident) -- (screened);
+  \draw[flowarrow] (ident.south |- removed.west) -- (removed.west);
+  \draw[flowarrow] (screened) -- (excluded);
+  \draw[flowarrow] (screened) -- (sought);
+  \draw[flowarrow] (sought) -- (notret);
+  \draw[flowarrow] (sought) -- (assessed);
+  \draw[flowarrow] (assessed) -- (exclft);
+  \draw[flowarrow] (assessed) -- (included);
+  % Other routes join the assessed reports
+  \coordinate (mid) at ($(sought.south)!0.5!(assessed.north)$);
+  \draw[flowarrow] (other.east) -- ++(4mm,0) coordinate (o1)
+    |- ($(mid)+(1.8,0)$) -- ($(assessed.north)+(1.8,0)$);
+  % Phase labels
+  \coordinate (lx) at ($(ident.west)+(-2mm,0)$);
+  \node[phase] at (lx |- ident) {Identification};
+  \node[phase] at (lx |- sought) {Screening};
+  \node[phase] at (lx |- included) {Included};
+\end{tikzpicture}

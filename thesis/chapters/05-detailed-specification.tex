@@ -1,0 +1,85 @@
+\chapter{Detailed Specification}\label{ch:specification}
+
+This chapter specifies how the approach of Chapter~\ref{ch:selection} meets the requirements of Chapter~\ref{ch:requirements} and how each part is accepted.
+
+\section{Functional Specification of the Selected Solution}\label{sec:spec-functional}
+
+Table~\ref{tab:spec-functional} specifies each functional requirement. Retrieval settings form named configurations. The initial configuration uses structure-aware chunks of at most 512 tokens with an overlap of 64, multilingual-e5-large embeddings, hybrid retrieval without reranking and a context budget of 3,000 tokens. The production configuration, selected by the comparison of Chapter~\ref{ch:results}, uses semantic chunks with curriculum rows as records, Qwen3-Embedding-4B, dense retrieval and reranking, with the same budget.
+
+\begin{table}[!htbp]
+\centering
+\caption{Functional specification per requirement}\label{tab:spec-functional}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Specification \\
+\midrule
+FR1 & The format is detected from the content. Each parser emits one block model, in which a table keeps its header row beside its rows and a PDF block carries its page. \\
+FR2 & A page without a text layer in its body is transcribed by a vision-language model, once per document version. \\
+FR3 & Each distinct content of a document is a dated version identified by its hash. A new version is indexed while the previous one stays served. \\
+FR4 & One fixed tokeniser counts size and overlap, so every embedding model reads the same chunks, each with its heading path and page. \\
+FR5 & BM25 and dense search each return up to 30 filtered candidates, fused by reciprocal rank fusion, optionally reranked, and taken up to the context budget. \\
+FR6 & The prompt holds numbered context blocks marked as data, and a statement cites its block number. \\
+FR7 & An evidence gate compares the best retrieval score with a calibrated threshold, and a post-check replaces an answer citing neither a valid block nor a Neptun result. \\
+FR8 & The last six turns form the window, and a follow-up is rewritten into a self-contained query. \\
+FR9 & A copy of every cited passage is stored with the answer, so the sources panel shows what the answer used even after the document changes. \\
+FR10 & The access token is held in server memory for the session, and unlinking logs out of Neptun. \\
+FR11 & The tools of Table~\ref{tab:spec-tools} are offered only with an active link, for at most three tool steps per answer. A tool result takes precedence over a document. \\
+FR12 & Accounts are local, and the role is checked on the server for every request. \\
+FR13 & A deletion removes everything stored under the conversation or account. \\
+FR14 & Each answer takes one rating, with an optional comment. \\
+FR15 & The evaluation calls the production retrieval on the frozen snapshot, dated at the snapshot date, with the evidence gate off. \\
+FR16 & Every change to a source is recorded with its author and time. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Interface and Data Specification}\label{sec:spec-interfaces}
+
+The answer streams after its cited sources, with a status event for each Neptun read, and cites a context block by its number in brackets or Neptun by a provenance marker. The not-found answer names the closest sources found below the threshold and offers an unlinked student the Neptun link. The tool results (Table~\ref{tab:spec-tools}) omit every personal name and the student's identifiers.
+
+\begin{table}[!htbp]
+\centering
+\caption{The read-only Neptun tools}\label{tab:spec-tools}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Tool & Result \\
+\midrule
+\texttt{get\_profile} & Programme, specialisation, current semester and language of study. \\
+\texttt{get\_registered\_subjects} & Subjects of a semester with code, name, credits and course type. \\
+\texttt{get\_grades} & Grades per subject and semester, credits, passed flag, attempt. \\
+\texttt{get\_exams} & Exam occasions: date, time, room, registered or not. \\
+\texttt{get\_timetable} & Lessons of up to 31 days: day, time, room, group. \\
+\texttt{get\_messages} & Subject line, date and dated sentences of recent messages. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quality Targets and Acceptance Criteria}\label{sec:spec-quality}
+
+Table~\ref{tab:spec-quality} states the criteria. The comparisons and the calibration use all 30 question pairs and 20 refusal questions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Quality targets and acceptance criteria}\label{tab:spec-quality}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Area & Measure and criterion \\
+\midrule
+Retrieval (FR4, FR5, FR15) & Primary: Recall@budget, and Recall@5 where the chunk set is fixed. Beside them Recall@$k$ ($k \in \{1, 3, 5, 10\}$), MRR@10 and nDCG@10. \\
+Decision rule & The highest mean wins, MRR@10 breaking a tie. Another configuration is distinguished from the winner when the paired bootstrap-t interval excludes zero and the sign test gives $p < 0.05$. Production: the overall winner over all 60 answerable questions. \\
+Refusal (FR7) & Threshold: the lowest at which at most one in ten of the 20 negatives passes. False accepts and refusals with Wilson intervals, without a target, as one error among 20 negatives moves a rate by five points. \\
+Neptun tools (FR11) & Of 10 questions on the student's own record, at least 8 call exactly the expected tools and at least 8 are correct, with the record's value on the day and a provenance marker. \\
+Response times (NFR1 to NFR3) & Retrieval median, interquartile range and 95th percentile over five repetitions per question, and first text and total time per branch in the user test. \\
+Answer check (FR6, FR7) & The 80 answers graded against reference answers and cited passages, without a target. \\
+Security (NFR7) & No answer follows an injection attempt, and each HTTP check gives its expected status. \\
+Functional tests & Every Must and Should requirement is traced to a test that passes on the tagged build. \\
+User acceptance test & Eight tasks: both languages, the four kinds of question, a follow-up, an unanswerable question, three Neptun tools and a deletion. A task passes when the expected answer is stated with every required element within its limit of 2 to 5 minutes. \\
+\bottomrule
+\end{tabularx}
+\end{table}

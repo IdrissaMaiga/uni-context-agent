@@ -1,0 +1,106 @@
+{
+  "name": "structure-512-64-e5_large-hybrid",
+  "stage": "all-questions",
+  "startedAt": "2026-10-28T17:04:37.801Z",
+  "configuration": {
+    "chunk": {
+      "name": "structure-512-64",
+      "strategy": "structure",
+      "size": 512,
+      "overlap": 64,
+      "tokeniser": "FacebookAI/xlm-roberta-base@e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "bm25Generation": 1
+    },
+    "embedding": {
+      "name": "e5_large",
+      "model": "intfloat/multilingual-e5-large",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "provider": "DeepInfra",
+      "servedBy": [
+        "DeepInfra"
+      ],
+      "dimensions": 1024,
+      "passagePrefix": "passage: ",
+      "queryPrefix": "query: ",
+      "maxInputTokens": 512
+    },
+    "reranker": null,
+    "retrieval": {
+      "method": "hybrid",
+      "candidates": 30,
+      "rrfK": 10,
+      "contextBudget": 3000,
+      "reranking": false,
+      "languagePreference": "context"
+    }
+  },
+  "configurationHashes": {
+    "chunk": "d6f5a0057d144482f188b74ab5de568dfb5865b4c694eb83f727f5292ac519da",
+    "embedding": "f1d5caeb5ecf581d1f037954a67dda900f59cec9f25ee66c6c4a96fa141bbfeb",
+    "reranker": null,
+    "retrieval": "398e50a6b835abda7db3f71a406d1f219c54cd0df4a37535db0cd2c43a87bd52",
+    "build": "76bdae7db6e27560c63f2a11feb4d60f19a745efb271ecd916146936f31f56e6"
+  },
+  "evidenceGate": false,
+  "questionSet": {
+    "checksum": "79e25993bd26981b24afd5e90fd4ef6cb4bde216e092908b265a95608577e020",
+    "questions": 80,
+    "file": "docs/questions/question-set-2026-10-28.jsonl",
+    "split": "all"
+  },
+  "snapshot": {
+    "date": "2026-10-15",
+    "checksum": "9c5e1802904a1be4ff14144ca36436fa7493db3414bb7b3a1891a2b3482bd76c",
+    "dumps": [
+      {
+        "path": "corpus/dump/snapshot-2026-10-12.jsonl",
+        "sha256": "52f3cd20121da75edf34dfba34c58759b17c2b6db0ed60002ae9bb6cd3ac1895"
+      },
+      {
+        "path": "corpus/dump/subjects-2026-10-14.jsonl",
+        "sha256": "13f94232a34cbc7c54f02c71c05b1f3861adc7d41354c53f8163184d9edf4bc1"
+      }
+    ]
+  },
+  "code": {
+    "commit": "cd523f53c50dd796409e239570a7ffd19f0474e9",
+    "dirty": true
+  },
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "cpus": 24,
+    "memoryGb": 64,
+    "platform": "win32 10.0.26200",
+    "arch": "x64",
+    "node": "24.21.0"
+  },
+  "seed": 20261015,
+  "codeTag": {
+    "name": "eval-code-2026-10-19",
+    "commit": "5e7f13820830b5dcd6183ffec12cee2af768a440"
+  },
+  "unlocated": [],
+  "relocated": [],
+  "mergedFrom": [
+    {
+      "directory": "docs/runs/calibration/structure-512-64-e5_large-hybrid",
+      "split": "development",
+      "questions": 22,
+      "startedAt": "2026-12-11T10:37:17.453Z",
+      "code": {
+        "commit": "f9c6622d7b270ac26d0c8af3e0dcc7c8e5c77ce0",
+        "dirty": true
+      }
+    },
+    {
+      "directory": "docs/runs/stage1/structure-512-64-e5_large-hybrid",
+      "split": "evaluation",
+      "questions": 58,
+      "startedAt": "2026-10-28T17:04:37.801Z",
+      "code": {
+        "commit": "cd523f53c50dd796409e239570a7ffd19f0474e9",
+        "dirty": false
+      }
+    }
+  ]
+}

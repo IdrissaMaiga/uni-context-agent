@@ -1,0 +1,158 @@
+{
+  "metric": "recall@budget",
+  "stratum": "hu",
+  "questions": 30,
+  "pairs": 30,
+  "seed": 20261015,
+  "resamples": 10000,
+  "intervalMethod": "paired cluster bootstrap-t",
+  "runs": [
+    {
+      "id": "fixed-384-0-e5_large-bm25",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-bm25",
+      "latencyMedianMs": null,
+      "simplicity": 0
+    },
+    {
+      "id": "fixed-384-0-e5_large-bm25-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-bm25-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 1
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense",
+      "latencyMedianMs": null,
+      "simplicity": 2
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-dense-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 3
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-hybrid",
+      "latencyMedianMs": null,
+      "simplicity": 4
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid-rerank512",
+      "directory": "docs/runs/all-questions/method/fixed-384-0-e5_large-hybrid-rerank512",
+      "latencyMedianMs": null,
+      "simplicity": 5
+    }
+  ],
+  "latencyFile": null,
+  "comparisons": [
+    {
+      "id": "fixed-384-0-e5_large-bm25",
+      "mean": 0.6666666666666666,
+      "leader": false,
+      "interval": {
+        "difference": -0.13333333333333333,
+        "lower": -0.30699092727587185,
+        "upper": 0.004977239475262629,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.0755566824346887,
+        "degenerate": 8
+      },
+      "signP": 0.125,
+      "distinguished": false,
+      "better": 1,
+      "worse": 6,
+      "tied": 23
+    },
+    {
+      "id": "fixed-384-0-e5_large-bm25-rerank512",
+      "mean": 0.75,
+      "leader": false,
+      "interval": {
+        "difference": -0.05,
+        "lower": -0.20215466363758505,
+        "upper": 0.05856327578184459,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.06041047332504788,
+        "degenerate": 156
+      },
+      "signP": 0.625,
+      "distinguished": false,
+      "better": 1,
+      "worse": 3,
+      "tied": 26
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense",
+      "mean": 0.7,
+      "leader": false,
+      "interval": {
+        "difference": -0.1,
+        "lower": -0.351432676485372,
+        "upper": -0.018350341907227424,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.05028653529707437,
+        "degenerate": 123
+      },
+      "signP": 0.125,
+      "distinguished": false,
+      "better": 0,
+      "worse": 4,
+      "tied": 26
+    },
+    {
+      "id": "fixed-384-0-e5_large-dense-rerank512",
+      "mean": 0.7166666666666667,
+      "leader": false,
+      "interval": {
+        "difference": -0.08333333333333333,
+        "lower": "-Infinity",
+        "upper": -0.00946473272453606,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.04844319658134832,
+        "degenerate": 445
+      },
+      "signP": 0.25,
+      "distinguished": false,
+      "better": 0,
+      "worse": 3,
+      "tied": 27
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid",
+      "mean": 0.7833333333333333,
+      "leader": false,
+      "interval": {
+        "difference": -0.016666666666666666,
+        "lower": "-Infinity",
+        "upper": 0.0032783881745722353,
+        "resamples": 10000,
+        "method": "paired cluster bootstrap-t",
+        "standardError": 0.016666666666666653,
+        "degenerate": 3626
+      },
+      "signP": 1,
+      "distinguished": false,
+      "better": 0,
+      "worse": 1,
+      "tied": 29
+    },
+    {
+      "id": "fixed-384-0-e5_large-hybrid-rerank512",
+      "mean": 0.8,
+      "leader": true,
+      "interval": null,
+      "signP": null,
+      "distinguished": false,
+      "better": 0,
+      "worse": 0,
+      "tied": 0
+    }
+  ],
+  "leader": "fixed-384-0-e5_large-hybrid-rerank512",
+  "selected": "fixed-384-0-e5_large-bm25"
+}

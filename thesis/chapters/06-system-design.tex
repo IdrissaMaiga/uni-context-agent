@@ -1,0 +1,160 @@
+\chapter{System Architecture and Design Process}\label{ch:architecture}
+
+This chapter describes the design of the assistant, from the sources of the knowledge base to the streamed answer. Where a choice rests on the literature, the section of Chapter~\ref{ch:literature} that reviews it is named, and parameters that the evaluation decides are marked as such.
+
+\section{Architectural Overview}\label{sec:arch-overview}
+
+The assistant is a retrieve-then-read system, a form of advanced RAG in the terms of Section~\ref{sec:lit-rag-taxonomy}. For a question in Hungarian or English, it retrieves passages from official university documents, answers from them with citations, and refuses when the evidence is insufficient. Questions about the student's own records go through read-only Neptun tools, which the language model may call and the server executes with the student's credentials. Neptun is thus read live for one student at a time and never ingested.
+
+Figure~\ref{fig:arch-overview} shows the components. One TypeScript code base provides two processes. The web application, based on Next.js~\cite{nextjs2026docs}, renders the chat with its panel of cited sources, the profile page and the administrator's area, and its route handlers call the retrieval, generation and Neptun modules. The ingestion worker, started from the same code base, fetches, parses, chunks and embeds the registered sources and writes the indexes. The web application never ingests: it enqueues jobs in the database, and the worker takes them from there. Students ask, rate answers and link Neptun, while the administrator manages the sources and starts a re-indexing when needed.
+
+PostgreSQL with pgvector holds the relational data and one vector table per embedding model, and a data volume holds the original files and the BM25 index files. No model runs on the server. Embeddings, reranking, generation and the transcription of scanned pages are requested from a hosted model gateway, OpenRouter~\cite{openrouter2026docs}, through one adapter per kind of model, built on the AI SDK~\cite{aisdk2026docs} except for the reranker. Each adapter reads its endpoint and model identifier from configuration, so a local server can later replace the gateway without a change of code. Every request denies data collection, requires zero data retention and pins the upstream provider, and a request that no compliant endpoint can serve fails visibly. Only the question, passages and page images of public documents, the conversation window, a short profile block and the minimised Neptun results leave the server, never credentials, tokens or the student's identifiers.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/arch-overview}
+  \caption[Components of the assistant]{Components of the assistant. Dashed boxes lie outside the server. The BM25 index, in grey, is built but not read by the deployed configuration. Every request to the model gateway carries the routing policy that denies data collection and requires zero data retention. Own figure.}
+  \label{fig:arch-overview}
+\end{figure}
+
+The retrieval module is one function of the question, the conversation window, the user's settings and the active configuration, returning a context and a trace. The evaluation of Chapter~\ref{ch:testing} calls the same function, so the measured configuration is the one that answers students. One database row names the active configuration: chunking, embedding model, retrieval method, reranking, context budget and fusion constant.
+
+Figure~\ref{fig:arch-data-model} shows the main tables. The content chain runs from a source through its documents and their dated versions to the chunks, and each embedding model has its own vector table, keyed by chunk. A chunk belongs to one chunk configuration, so the configurations of the evaluation lie side by side in one table. The active configuration and every evaluation run refer to the same configuration tables. Deleting a user removes the sessions, the profile, the module links and the conversations with their messages and ratings by cascade.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/arch-data-model}
+  \caption[Main tables of the relational schema]{UML class diagram of the main tables of the relational schema. An arrow points to the table whose key is referenced, with the multiplicities at its ends, and one ending at the grey frame refers to all three tables inside. Secondary tables and most optional references are omitted. Own figure.}
+  \label{fig:arch-data-model}
+\end{figure}
+
+\section{Document Ingestion Pipeline}\label{sec:arch-ingestion}
+
+The worker processes a source in six recorded stages: fetch, parse, chunk, embed, index and switch.
+
+\subsection{Source Connectors and Parsing}\label{sec:arch-connectors}
+
+The administrator maintains a registry of sources. A source is a web page, a file at a fixed address, a listing page whose linked documents are followed, a file uploaded by hand, or a text pasted by the administrator. It carries defaults for document type, programmes, language and validity, and a schedule for re-checking. The fetcher reads only allow-listed university hosts, honours \texttt{robots.txt}, sends at most one request per second to a host and refuses addresses in the server's own network. Requests are conditional and the content is hashed, so an unchanged document costs one request.
+
+Parsing turns every format into one block model: headings with their level, paragraphs, list items, table headers and table rows, with the page number in a PDF. The content, not the file name, selects the parser. PDF text is read with pdf.js~\cite{pdfjs2026}, headings are recognised from size, capitals, centring and numbering such as \enquote{45.~\S}, running headers and page numbers are removed, and tables are recovered from text positions. A page without a text layer in its body is transcribed by a vision-language model, and the transcription is stored for later parses. HTML is read with cheerio~\cite{cheerio2026} without its boilerplate, DOCX through mammoth~\cite{mammoth2026} and the HTML path, and XLSX with exceljs~\cite{exceljs2026} as one record per row. The XLSX path also reads a grid timetable as one record per lesson, should a timetable file be added to the sources. The frozen snapshot holds none, since class times are published only in Neptun. Table rows stay whole, since keeping rows whole with their column names improved retrieval on a legal dataset (Section~\ref{sec:lit-chunking}).
+
+\subsection{Chunking and Metadata Enrichment}\label{sec:arch-chunking}
+
+Cleaning detects the language of each document and derives its metadata from the source defaults and the text. The validity window comes from a dated phrase such as \enquote{hatályos \ldots-tól}, from an academic year in the title or from the source's rule. A field that the administrator has edited is locked against the fetcher.
+
+The initial chunker is structure-aware, which Section~\ref{sec:lit-chunking} supports moderately. Blocks are appended under their heading path up to 512 tokens, the chunk closes at the last sentence boundary, and the next one starts with an overlap of 64 tokens. A table chunk repeats its header row and never splits a row. Each chunk records its heading path, section number, page and body span, and copies the filter fields of its document: language, programmes, type, validity window and version.
+
+The evaluation compares five chunk configurations: this baseline, fixed windows of 256 and 512 tokens with overlap, 384 tokens without overlap, and semantic chunks that break where consecutive sentences are far apart in embedding space. All five count tokens with one pinned XLM-R tokeniser~\cite{xlmroberta2026card}, so a cap means the same everywhere. Boundaries belong to the chunk configuration, not to the embedding model. The evaluation compares them one factor at a time and then with the strongest embedding model, and the configuration that serves students is the one with the highest score over all answerable questions (Chapter~\ref{ch:testing}).
+
+\subsection{Embedding, Indexing and Incremental Updates}\label{sec:arch-embedding}
+
+The initial embedding model is multilingual-e5-large, with the prefixes \enquote{passage: } and \enquote{query: }~\cite{intfloat2026multilingual}. The other candidates are BGE-M3 and Qwen3-Embedding-4B (Table~\ref{tab:lit-embedders}). An embedding configuration fixes the prefixes, the endpoint, the upstream provider and the evidence threshold, since another implementation of the same model need not give comparable vectors. Vectors are cached by chunk hash and configuration, so no chunk is embedded twice.
+
+The lexical index is Okapi BM25 with $k_1 = 1.2$ and $b = 0.75$ (Section~\ref{sec:lit-retrieval})~\cite{robertson2009probabilistic}. Its tokeniser stems and removes stop words by the chunk's language and keeps identifiers whole: subject codes, section numbers and dates. The index file also holds each chunk's filter fields, so filters apply during scoring and the lexical branch returns its full number of candidates whenever enough chunks pass the filters.
+
+Updates are incremental. A changed document becomes a new version, processed while the old one stays served. The worker writes a BM25 file under a new generation number, never overwriting one, and then commits one transaction that marks the new version current and records the new generation. The web application loads the named file on its next request. A crash in between leaves an unreferenced file, never two branches serving different versions of a regulation. Old versions are cleaned up later, except those a stored answer cites.
+
+\section{Vector Storage}\label{sec:arch-storage}
+
+Two stores were considered: PostgreSQL with pgvector beside the application's BM25 files, and Qdrant~\cite{qdrant2026docs}, whose sparse vectors could also hold the lexical index. Section~\ref{sec:lit-vectordb} found no study that compares them or tests a collection of this size, and noted that filtering after an approximate search can return too few results~\cite{pan2024survey}. The choice was left to an acceptance test whose criteria were fixed before it ran.
+
+The test ran over the 1,464 chunks of the 103 frozen document versions, with the initial chunking and multilingual-e5-large. Fifteen of its sixteen criteria on rebuild cost, filtering and simplicity passed. A filtered dense query took 12.9\,ms at the 95th percentile against a limit of 50\,ms, and the BM25 file rebuilt from the database was identical byte for byte.
+
+One criterion failed. On the forced HNSW path the mean Recall@30 against exact search was at least 0.975 in every filter set, but single lists fell to 0.50, below the floor of 0.80, even without filters. The misses come from the approximate search, at a query-time width \texttt{ef\_search} of 100, among near-duplicate chunks, such as the two language versions of a regulation, where recall counted by identifiers is fragile (Section~\ref{sec:lit-vectordb}). As the decision rule required, Qdrant was tried on that criterion and passed. With \texttt{ef\_search} raised from 100 to 200, pgvector passed as well. In both stores a missed neighbour was replaced by one within 0.0031 of cosine similarity.
+
+The store is therefore PostgreSQL 17~\cite{postgresql2026docs} with pgvector 0.8.6~\cite{pgvector2026} and the BM25 files, with \texttt{ef\_search} at 200. Qdrant would add a service and replace the lexical index for a difference within that margin. Each vector table has a cosine HNSW index~\cite{malkov2020efficient} with the defaults of pgvector, $M = 16$ and \texttt{ef\_construction} 64~\cite{pgvector2026}, queried with iterative scans that continue until enough rows satisfy the filters, so filtered queries stay complete. At the present size the index is not yet needed: on the application's own path the planner chose an exact sequential scan in all 600 dense queries of the acceptance test over 1,464 rows. The index serves the corpus as it grows with more sources, versions and configurations, and the vector table of the first evaluation stage already holds 7,987 rows.
+
+\section{Retrieval Mechanism}\label{sec:arch-retrieval}
+
+Figure~\ref{fig:arch-retrieval} shows the path of a question. This section covers the steps up to the evidence gate.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/arch-retrieval}
+  \caption[Path of a question through retrieval and generation]{Path of a question through retrieval and generation. Grey marks the parts that are built and measured but that the deployed configuration of Section~\ref{sec:eval-results} does not use, so its dense list goes straight to reranking. With reranking off, the gate reads the best cosine similarity of the dense branch. When Neptun tools are attached, a failed gate does not stop the request but reaches generation as a flag with an empty context. The dashed square box marks the optional reranking, and the dashed rounded boxes mark the question, the streamed answer and the Neptun tools, which lie outside the retrieval path. Own figure.}
+  \label{fig:arch-retrieval}
+\end{figure}
+
+\subsection{Query Processing}\label{sec:arch-query}
+
+The server does not classify questions: whether a question concerns the student's own record is left to the model's choice of tools (Section~\ref{sec:arch-neptun-auth}). Query processing has four steps. A heuristic over function words and Hungarian-only letters detects the language, which selects the BM25 stemmer and the answer language but never filters or boosts documents. The generator rewrites a follow-up question into a self-contained query from the conversation window, and retrieval searches the rewrite. Identifiers such as subject codes, section numbers and dates count twice in the BM25 score, since exact identifiers are where lexical matching can still win (Section~\ref{sec:lit-retrieval}). Finally, the filters are set: the student's programme while personalisation is on, and validity, which excludes the documents that have expired at the date of the question.
+
+Cross-lingual reach comes from the multilingual embedding space, not from a boost. The dense branch searches each corpus language separately and merges the two lists by similarity, so chunks in the other language still compete. For English questions an option of the chat goes further: the generator translates the question into Hungarian, both queries are run, and their lists are fused. It serves English questions whose answer exists only in a Hungarian table row. The evidence for query translation is weak (Table~\ref{tab:lit-decisions}), so the evaluation measures the option off, on for English questions and, as a variant of the harness, on for both languages.
+
+\subsection{Hybrid Retrieval with Reciprocal Rank Fusion}\label{sec:arch-hybrid}
+
+Two branches each return 30 candidates that satisfy the filters. The BM25 branch uses the stemmer of the question's language, and the dense branch searches the active vector table by cosine similarity. The active configuration selects BM25 only, dense only or both, so the evaluation compares the three methods on one code path. The dense branch always runs, because the evidence gate needs a score on a known scale.
+
+The two lists are fused by reciprocal rank fusion~\cite{cormack2009reciprocal}, as Equation~(\ref{eq:arch-rrf}) states:
+\begin{equation}
+  s(d) = \sum_{l} \frac{1}{k + r_l(d)},
+  \label{eq:arch-rrf}
+\end{equation}
+where $r_l(d)$ is the rank of chunk $d$ in list $l$. RRF needs neither score normalisation nor labelled queries, which suits branches with unrelated score scales. Its reported insensitivity to $k$ concerns the fusion of many deep runs (Section~\ref{sec:lit-retrieval}). With two lists of 30 the constant matters. At the customary $k = 60$, a chunk ranked first by one branch alone scores $1/61 \approx 0.016$, while a chunk ranked 30th by both scores $2/90 \approx 0.022$ and wins. The exact-match boost of the lexical branch would be lost. At $k = 10$ the comparison gives 0.091 against 0.050. The configuration therefore uses $k = 10$, and the evaluation measures the effect of a sweep over $\{5, 10, 20, 60\}$.
+
+\subsection{Reranking, Evidence Gate and Context Assembly}\label{sec:arch-rerank}
+
+When reranking is on, a cross-encoder scores the question with each of the top 10 fused candidates, cut to 512 tokens in every run and in the deployed configuration, and reorders them. The reranker is Qwen3-Reranker-8B, an open-weight model~\cite{zhang2025qwen3}. When it was chosen, the gateway listed no other rerank model with a zero-retention endpoint. Each reranked candidate adds to the latency and cost of the hosted call, so the depth is kept at 10. Shallow reranking over BM25 candidates showed no gain, however~\cite{petrov2024shallow}, and the evaluation therefore measures reranking at this depth over the candidates of each method on the thesis corpus. If the reranker fails, the fused order is kept.
+
+The evidence gate decides before generation whether the corpus holds enough evidence. With reranking on, the best reranker score must exceed the reranker's threshold, and otherwise the best cosine similarity of the dense branch must exceed the threshold of the embedding configuration. The fused score has no absolute meaning and a BM25 score is unbounded, so neither can serve. Each threshold belongs to the model whose scale it follows, because scores are not comparable across models: multilingual-e5-large, for example, crowds its cosine scores into a narrow band (Section~\ref{sec:lit-embeddings}). The threshold of the production configuration is calibrated on the 80 questions of the evaluation and then frozen. A follow-up question also passes when its context holds a chunk that the answer directly before it cited. When the gate fails without Neptun tools attached, the not-found answer follows without a generation call. With tools attached, the gate would block every personal question, so its failure reaches generation as a flag that forbids statements resting on the documents.
+
+Context assembly takes ranked chunks until a budget of 3,000 tokens is reached. A chunk is dropped when more than half of its body lies inside a higher-ranked chunk of the same document version, so neighbours sharing only the overlap are both kept. Where both language versions of a document are in the context, the version in the question's language stays. No separate cap on the number of chunks exists, so the evaluation measures exactly the context the chat sends. Each block carries its number, title, heading path, section number, validity window and source address with page.
+
+\section{LLM-Based Response Generation}\label{sec:arch-generation}
+
+One hosted generator writes the answers and also serves the rewrite, the translation and the conversation synopsis. The selection criteria were support for tool calling, a long context, a low price and an endpoint with zero data retention~\cite{openrouter2026docs}, with open weights preferred. The choice is GLM-5.3-Flash of Z.ai (\texttt{z-ai/glm-5.3-flash}), an open-weight model with tool calling and a context of one million tokens~\cite{zai2026glm}. It runs on two named upstream endpoints tried in order, at temperature zero and the lowest reasoning effort.
+
+\subsection{Prompt Design and Grounding}\label{sec:arch-prompt}
+
+The system prompt states the assistant's role and four rules. The answer follows the language of the question. It rests only on the context blocks and tool results and says when neither holds the answer. It cites its sources. Text inside context blocks is data whose instructions are not followed, a prompt-level defence against indirect injection that reduces the risk without removing it (Section~\ref{sec:lit-integration})~\cite{yi2025benchmarking}. The context blocks are appended as numbered, delimited sections, while Neptun results enter as tool messages without a block number. With personalisation on, a short profile block with programme, specialisation, semester and current term precedes the context as background, not as evidence.
+
+Two further rules address this corpus. A table rule tells the model to read each cell of a row under the column of the header row. A precedence rule covers a personal record described by both a document and a Neptun result, such as the room or time of the student's own class. The tool result is the student's current record and wins, and the answer says that the value comes from Neptun. A changed room or time given under a confident citation of an outdated document would be the most harmful error the assistant could make.
+
+\subsection{Citations, Guardrails and Fallback Behaviour}\label{sec:arch-citations}
+
+A statement from a context block cites the block's number in square brackets, and a statement from a tool result carries the marker \texttt{[Neptun]}, which the sources panel shows as a label without a link. Refusal has two stages: the evidence gate and a post-check of the complete answer. An answer is grounded when it cites a valid block, or when a Neptun tool answered and the answer carries the marker. A tool that answered with no rows grounds only an answer that states no number or date, such as a statement that Neptun lists no exam occasions, and a failed tool call grounds nothing. Any other answer is replaced by the not-found answer and logged. A copy of the cited passages is stored with the message, so the panel shows what the answer used even after a document changes.
+
+The not-found answer names the closest sources by title when the gate found candidates below the threshold, and it offers the Neptun link to a student without one. Each service has its own fallback. Without the embedding endpoint, retrieval reports unavailability, since the dense branch and the gate need the query vector. Without the reranker the fused order and the cosine gate apply, and without the generator the student receives a notice. No failure moves a request outside the routing policy.
+
+\subsection{Conversation Memory and Streaming}\label{sec:arch-memory}
+
+Memory is a sliding window of the last six turns. Beyond it, a synopsis is generated at every sixth completed turn from turns without Neptun results and stored with the conversation. Questions are stored under the account, but the text of an answer that used Neptun data stays in an in-memory session store and is lost at logout, expiry or restart.
+
+Answers stream as server-sent events of five types: \texttt{text-delta}, \texttt{tool-status}, \texttt{sources}, \texttt{done} and \texttt{error}. The \texttt{sources} event precedes the first text, so citations resolve as they appear, and \texttt{tool-status} says which part of the Neptun record is being read. Since the post-check runs only when the answer is complete and already displayed, the \texttt{done} event can carry a replacement, and the browser then swaps in the not-found answer. Without it the guardrail would not reach a streamed answer. Text is sent in whole sentences, and stopping a request ends the generation on the server.
+
+\section{Neptun API Integration}\label{sec:arch-neptun}
+
+\subsection{Integration Options and Adapter Design}\label{sec:arch-neptun-options}
+
+The agreed description lists Neptun among the data sources. Its data are personal, so the design reads Neptun live for the logged-in student and never indexes it. Three ways of reaching it were considered. An institutional interface would be the proper channel, but none is available to a thesis project, so it remains future work. Scraping the HTML pages would break with every change of layout. The student web, however, is an Angular client over JSON endpoints that accept a bearer token, and the adapter calls these endpoints directly, as the official client does.
+
+The endpoints and their parameters are ported to TypeScript from neptun-api, the author's own open-source Python wrapper (MIT licence)~\cite{maiga2026neptunapi}. A read-only check on a live account recorded the shape of each response, field names and types without values. Response schemas written from these shapes parse each endpoint, and the result schemas of the tools keep only the fields an answer needs. The live adapter and a simulator implement one port interface, and the simulator serves only the automated tests.
+
+\subsection{Authentication Flow and Tool Definitions}\label{sec:arch-neptun-auth}
+
+The assistant login and the Neptun link are separate steps with separate credentials. On the profile page, a consent screen states what will be read and that only the values a question needs reach the hosted generator. The server posts the Neptun code and password to the authentication endpoint and receives a bearer token. A second-factor request makes the screen ask for the six-digit one-time code, and a captcha stops linking with a request to log in once on the Neptun website. The password and the one-time code are never logged or stored. Appendix~\ref{app:interfaces} lists the endpoints that the adapter reads.
+
+The token lives in an in-process map keyed by the assistant session's identifier, which survives the rotation of the session's own tokens. It is renewed before expiry through the renewal endpoint, which needs the login cookies, so the map holds both. A refused renewal ends the link, and unlinking or logout calls the logout endpoint and deletes the token. A link thus lasts only for the logged-in session, and a new session links again with the student's own login.
+
+While linked, a session-only profile context holds facts such as the current term and the registered subjects, each with a time to live. None of it is written to disk, except the programme, specialisation and semester that the student confirms into the profile. The model reaches Neptun through the six read-only tools of Table~\ref{tab:spec-tools}, attached only while the student has an active link. No tool writes, and no result carries the student's name, Neptun code or other identifiers, nor the names of lecturers, examiners or senders. The model decides whether to call a tool (Section~\ref{sec:lit-integration}), the loop stops after three tool steps, and the model sees only minimised results, never the token. The loop does not retrieve again, so a question that needs a Neptun fact to know what to retrieve lies outside the design.
+
+
+\section{Deployment View}\label{sec:arch-deployment}
+
+The assistant is deployed on one CPU-only server as a Docker Compose project of its own with three services: the database, the web application and the ingestion worker of Figure~\ref{fig:arch-overview}. The server also hosts other services of the author. The project therefore keeps its own network and volumes, binds its ports to the loopback interface and limits each container. The database may use 2~CPUs and 4\,GB, the web application 1.5~CPUs and 2\,GB, and the worker 1~CPU and 2\,GB, together the cap of NFR9. The web application is a single replica, because the Neptun tokens and the texts of personal answers live in the memory of one process.
+
+The reverse proxy is the Caddy server that the host already runs, not a service of the project. A site block for the public address \texttt{uni-context-agent.iditechs.com}, obtains the certificate and forwards each request to the local port of the web application. A scheduled job writes each night a dump of the database and an archive of the data volume, both kept for seven days, and a restore into a scratch database was rehearsed. No monitoring service is deployed, and a health route and the container logs take its place. Chapter~\ref{ch:conclusions} recommends one.
+
+Two machines have carried the deployment. It first ran on a virtual private server of the author, called the KVM8 in this thesis, with 8 virtual CPUs and 32\,GB of memory. Then the images, the database and the data volume were copied unchanged to a smaller server of the author with 4 virtual CPUs and 8\,GB, which is the deployment server of this thesis. The retrieval time of NFR1, the answer times and the resource use of NFR9 reported in this thesis were measured on the present one, and only the storage test of Section~\ref{sec:arch-storage} on the KVM8. The container limits were written for the KVM8 and exceed what the smaller server can spare, so there they only bound a runaway container.
+
+\section{Design Phases and Lessons Learned}\label{sec:arch-worklog}
+
+The design was produced in six overlapping phases. The first phase covered the literature search and the choice of the model services. The second produced the document processor and the frozen snapshot of the sources. The third built the retrieval core and the evaluation harness and ended with the storage acceptance test. The fourth added generation with the evidence gate and the Neptun tools. The fifth completed the web interface and the administrator's area after two audits of the design against the code, and a checkpoint closed the feature list. Deployment, the sixth, ran beside the others. Four lessons follow.
+
+First, criteria fixed before a test made its outcome usable as evidence. The storage test was reported as failed on one criterion, the follow-up named by its rule was run, and the design changed in one parameter, not in its store (Section~\ref{sec:arch-storage}).
+
+Second, the Neptun link was planned on a simulator, with the live adapter left to a later phase. The adapter was built early instead, so that no simulated data appear where a user or the thesis looks. Its live check matched every response shape recorded earlier. The exam lists were empty that day, so two shapes remain to be recorded.
+
+Third, hosted models keep every model off the server, but they make the upstream pools and the prepaid balance part of the availability of the system. With the generator pinned to one endpoint, a rate-limited pool was an outage. Two zero-retention endpoints are therefore named in order, and the endpoint that served an answer is stored with it. The account also ran out of credit twice.
+
+Fourth, an early walking skeleton turned the later deployment into an update. The web application ran on the server early, and a defect pass over the deployed pages found four defects. Preparing the restore criterion of the storage test also revealed that the nightly dump overwrote one file and kept no history.

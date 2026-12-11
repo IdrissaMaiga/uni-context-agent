@@ -1,0 +1,253 @@
+/* The sources of the admin area (architecture.md, Section 3.1): the flat list with its type icons,
+   the read-only lock and the "found on" note, the "Add source" dialog and a source's own page. Flat
+   surfaces, the navy primary and the amber accent of the tokens; no gradient. */
+
+.source-type-icon {
+  flex: none;
+  color: var(--primary);
+}
+
+.source-type-website {
+  color: var(--accent);
+}
+
+.source-type-text {
+  color: var(--text-muted);
+}
+
+.source-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.source-cell .source-type-icon {
+  margin-top: 0.1rem;
+}
+
+.source-cell-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.source-counts {
+  margin: 0 0 0.25rem;
+}
+
+.source-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.source-group {
+  padding: 0.75rem 1rem;
+}
+
+.source-group > .admin-card-head {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.source-title-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.source-lock {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-subtle);
+}
+
+.source-found-on a {
+  font-weight: 600;
+}
+
+.source-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.source-section-title {
+  margin: 0.5rem 0;
+  font-size: 1.05rem;
+}
+
+.source-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.source-guide {
+  border-left: 3px solid var(--primary);
+}
+
+.source-guide .admin-card-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.source-guide-body p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+  max-width: 75ch;
+}
+
+.source-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.source-topics li {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+  border-radius: var(--radius-full);
+}
+
+.source-visibility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.source-visibility .field-hint {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.source-kind-choice .admin-check {
+  margin-bottom: 0.35rem;
+}
+
+/* The "Add source" dialog: a modal on a flat surface, the three ways as tabs with large targets */
+
+.add-source-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+}
+
+.add-source-dialog::backdrop {
+  background: rgb(12 18 40 / 0.55);
+}
+
+.add-source-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0.75rem;
+  background: var(--surface);
+}
+
+.add-source-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.add-source-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0 1.25rem;
+}
+
+.add-source-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.add-source-tab:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.add-source-tab[aria-selected='true'] {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.add-source-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.add-source-panel {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.add-source-panel > .admin-form > .field-hint:first-of-type {
+  margin-top: 0;
+}
+
+.add-source-panel textarea[name='text'] {
+  min-height: 12rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.add-source-panel .admin-details summary {
+  font-size: 0.85rem;
+}
+
+.add-source-panel .admin-details > .admin-form {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 699px) {
+  .add-source-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .add-source-tab {
+    font-size: 0.8rem;
+    padding: 0.7rem 0.35rem;
+  }
+
+  .source-group {
+    padding: 0.6rem 0.75rem;
+  }
+}

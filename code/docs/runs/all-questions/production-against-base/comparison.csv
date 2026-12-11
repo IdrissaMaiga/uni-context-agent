@@ -1,0 +1,3 @@
+configuration,mean,leader,difference,lower,upper,interval_method,standard_error,degenerate_resamples,better,worse,tied,sign_p,distinguished
+fixed-384-0-e5_large-dense,0.6,false,-0.3,-0.45909428725854673,-0.168362700679274,paired cluster bootstrap-t,0.0692737365436039,0,0,13,17,0.000244140625,true
+semantic-512-records-qwen3_4b-dense-rerank512,0.9,true,,,,,,,0,0,0,,false

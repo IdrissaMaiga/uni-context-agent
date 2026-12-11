@@ -1,0 +1,13 @@
+# latexmkrc: build configuration for the thesis (pdflatex + biber)
+# Works with MiKTeX (local) and TeX Live / Overleaf alike.
+
+$pdf_mode = 1;                      # pdflatex -> PDF
+$bibtex_use = 2;                    # run biber/bibtex whenever needed, delete .bbl on clean
+$biber = 'biber %O %S';
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 %O %S';
+$max_repeat = 6;
+
+@default_files = ('main.tex');
+
+# extra files removed by  latexmk -c / -C
+$clean_ext = 'bbl run.xml synctex.gz synctex(busy) lol bbl-SAVE-ERROR bcf-SAVE-ERROR';

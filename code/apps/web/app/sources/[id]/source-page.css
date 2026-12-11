@@ -1,0 +1,18 @@
+/* The readable page of a pasted text: one column of text on the page background, nothing else */
+
+.source-text-page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.source-text-page h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
+
+.source-text-page p {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}

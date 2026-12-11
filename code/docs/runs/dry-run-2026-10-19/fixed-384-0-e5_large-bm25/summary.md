@@ -1,0 +1,15 @@
+# Run fixed-384-0-e5_large-bm25
+
+Stage dry-run. Chunk configuration fixed-384-0, embedding e5_large, method bm25, reranking off, k = 10, N = 30, budget 3000 tokens.
+Question set 5cd5fc4d4df8 (10 answerable, 4 refusal), snapshot 2026-10-15 (9c5e1802904a), code 5e7f13820830 with uncommitted changes.
+Machine: Intel(R) Core(TM) i7-14650HX, 24 logical CPUs, 64 GB, win32 10.0.26200, Node.js 24.21.0.
+
+| Questions | recall@1 | recall@3 | recall@5 | recall@10 | mrr | ndcg@10 | recall@budget |
+|---|---|---|---|---|---|---|---|
+| All (10) | 0.300 | 0.450 | 0.450 | 0.650 | 0.368 | 0.441 | 0.450 |
+| administrative_processes (4) | 0.750 | 0.750 | 0.750 | 1.000 | 0.775 | 0.822 | 0.750 |
+| courses (2) | 0.000 | 0.250 | 0.250 | 0.250 | 0.042 | 0.158 | 0.250 |
+| deadlines (2) | 0.000 | 0.000 | 0.000 | 0.500 | 0.056 | 0.151 | 0.000 |
+| requirements (2) | 0.000 | 0.500 | 0.500 | 0.500 | 0.194 | 0.250 | 0.500 |
+
+Retrieval latency: median 2683 ms, interquartile range 2191 to 4251 ms, p95 6696 ms.

@@ -1,0 +1,13 @@
+# The sources are edited on Windows, compiled on Overleaf (Linux) and read by
+# the tools in tools/, so every text file is stored and checked out with LF
+# endings whatever the machine's core.autocrlf happens to be.  Without this
+# file a clone on a differently configured machine would rewrite every line
+# of every .tex file on checkout.
+* text=auto eol=lf
+
+# Scans, figures and the compiled PDF are byte streams: no end-of-line
+# translation, no diff, no merge attempted.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

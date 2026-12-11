@@ -1,0 +1,16 @@
+{
+  "name": "@rag/retrieval",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@rag/shared": "workspace:*",
+    "multilingual-stemmer": "2.1.1",
+    "zod": "4.6.6"
+  }
+}

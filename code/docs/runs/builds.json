@@ -1,0 +1,196 @@
+{
+  "measuredAt": "2026-10-28T19:48:29.623Z",
+  "tables": [
+    {
+      "embedding": "bge_m3",
+      "table": "chunk_embedding_bge_m3",
+      "dimensions": 1024,
+      "vectors": 2517,
+      "heapBytes": 212992,
+      "totalBytes": 34562048,
+      "indexes": [
+        {
+          "name": "chunk_embedding_bge_m3_chunk_configuration_id_idx",
+          "method": "btree",
+          "bytes": 32768
+        },
+        {
+          "name": "chunk_embedding_bge_m3_embedding_hnsw",
+          "method": "hnsw",
+          "bytes": 20209664
+        },
+        {
+          "name": "chunk_embedding_bge_m3_pkey",
+          "method": "btree",
+          "bytes": 106496
+        }
+      ],
+      "hnswBytes": 20209664
+    },
+    {
+      "embedding": "qwen3_4b",
+      "table": "chunk_embedding_qwen3_4b",
+      "dimensions": 2560,
+      "vectors": 2517,
+      "heapBytes": 212992,
+      "totalBytes": 35545088,
+      "indexes": [
+        {
+          "name": "chunk_embedding_qwen3_4b_chunk_configuration_id_idx",
+          "method": "btree",
+          "bytes": 32768
+        },
+        {
+          "name": "chunk_embedding_qwen3_4b_embedding_hnsw",
+          "method": "hnsw",
+          "bytes": 20209664
+        },
+        {
+          "name": "chunk_embedding_qwen3_4b_pkey",
+          "method": "btree",
+          "bytes": 106496
+        }
+      ],
+      "hnswBytes": 20209664
+    },
+    {
+      "embedding": "e5_large",
+      "table": "chunk_embedding_e5_large",
+      "dimensions": 1024,
+      "vectors": 7987,
+      "heapBytes": 679936,
+      "totalBytes": 103677952,
+      "indexes": [
+        {
+          "name": "chunk_embedding_e5_large_chunk_configuration_id_idx",
+          "method": "btree",
+          "bytes": 81920
+        },
+        {
+          "name": "chunk_embedding_e5_large_embedding_hnsw",
+          "method": "hnsw",
+          "bytes": 58228736
+        },
+        {
+          "name": "chunk_embedding_e5_large_pkey",
+          "method": "btree",
+          "bytes": 360448
+        }
+      ],
+      "hnswBytes": 58228736
+    }
+  ],
+  "builds": [
+    {
+      "chunk": "fixed-256-64",
+      "embedding": "e5_large",
+      "vectors": 2147,
+      "vectorBytes": 8802700,
+      "hnswBytesEstimate": 15652572
+    },
+    {
+      "chunk": "fixed-384-0",
+      "embedding": "bge_m3",
+      "vectors": 1053,
+      "vectorBytes": 4317300,
+      "hnswBytesEstimate": 8454818
+    },
+    {
+      "chunk": "fixed-384-0",
+      "embedding": "e5_large",
+      "vectors": 1053,
+      "vectorBytes": 4317300,
+      "hnswBytesEstimate": 7676832
+    },
+    {
+      "chunk": "fixed-384-0",
+      "embedding": "qwen3_4b",
+      "vectors": 1053,
+      "vectorBytes": 5395572,
+      "hnswBytesEstimate": 8454818
+    },
+    {
+      "chunk": "fixed-512-64",
+      "embedding": "e5_large",
+      "vectors": 899,
+      "vectorBytes": 3685900,
+      "hnswBytesEstimate": 6554105
+    },
+    {
+      "chunk": "semantic-512",
+      "embedding": "e5_large",
+      "vectors": 2424,
+      "vectorBytes": 9938400,
+      "hnswBytesEstimate": 17672024
+    },
+    {
+      "chunk": "structure-512-64",
+      "embedding": "bge_m3",
+      "vectors": 1464,
+      "vectorBytes": 6002400,
+      "hnswBytesEstimate": 11754846
+    },
+    {
+      "chunk": "structure-512-64",
+      "embedding": "e5_large",
+      "vectors": 1464,
+      "vectorBytes": 6002400,
+      "hnswBytesEstimate": 10673203
+    },
+    {
+      "chunk": "structure-512-64",
+      "embedding": "qwen3_4b",
+      "vectors": 1464,
+      "vectorBytes": 7501536,
+      "hnswBytesEstimate": 11754846
+    }
+  ],
+  "bm25": [
+    {
+      "chunk": "fixed-256-64",
+      "files": [
+        {
+          "generation": 1,
+          "bytes": 353684
+        }
+      ]
+    },
+    {
+      "chunk": "fixed-384-0",
+      "files": [
+        {
+          "generation": 1,
+          "bytes": 227442
+        }
+      ]
+    },
+    {
+      "chunk": "fixed-512-64",
+      "files": [
+        {
+          "generation": 1,
+          "bytes": 225341
+        }
+      ]
+    },
+    {
+      "chunk": "semantic-512",
+      "files": [
+        {
+          "generation": 1,
+          "bytes": 295581
+        }
+      ]
+    },
+    {
+      "chunk": "structure-512-64",
+      "files": [
+        {
+          "generation": 1,
+          "bytes": 252909
+        }
+      ]
+    }
+  ],
+  "note": "One HNSW index per vector table serves every chunk configuration, so hnswBytesEstimate is the share of the table index by vector count; vectorBytes is the measured size of the build's vector values."
+}

@@ -1,0 +1,83 @@
+{
+  "answerable": 10,
+  "refusal": 4,
+  "means": {
+    "recall@1": 0.35,
+    "recall@3": 0.5,
+    "recall@5": 0.6,
+    "recall@10": 0.8,
+    "mrr": 0.4567663817663818,
+    "ndcg@10": 0.5479131179758541,
+    "recall@budget": 0.8
+  },
+  "byKind": {
+    "administrative_processes": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.75,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 1,
+        "mrr": 0.7777777777777778,
+        "ndcg@10": 0.8252574989159953,
+        "recall@budget": 1
+      }
+    },
+    "courses": {
+      "count": 2,
+      "means": {
+        "recall@1": 0.25,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr": 0.25925925925925924,
+        "ndcg@10": 0.4077324383928644,
+        "recall@budget": 0.5
+      }
+    },
+    "deadlines": {
+      "count": 2,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr": 0.28846153846153844,
+        "ndcg@10": 0.31546487678572877,
+        "recall@budget": 0.5
+      }
+    },
+    "requirements": {
+      "count": 2,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 0,
+        "recall@5": 0.5,
+        "recall@10": 1,
+        "mrr": 0.18055555555555555,
+        "ndcg@10": 0.3658532768686871,
+        "recall@budget": 1
+      }
+    }
+  },
+  "latency": {
+    "median": 2686.2359500000002,
+    "q1": 2220.1362749999994,
+    "q3": 3224.35925,
+    "p95": 9017.2575
+  },
+  "usage": {
+    "startedAt": "2026-10-19T13:52:24.859Z",
+    "finishedAt": "2026-10-19T13:53:17.311Z",
+    "seconds": 52.45,
+    "queryEmbedding": {
+      "requests": 14,
+      "tokens": 394,
+      "usd": 0.0000039399999999999995,
+      "servedBy": [
+        "DeepInfra"
+      ]
+    },
+    "rerankServedBy": []
+  }
+}

@@ -1,0 +1,46 @@
+# The assistant's site block for the server's own Caddy (architecture.md, Section 11; the `proxy`
+# row of its table), as it is in /etc/caddy/Caddyfile on iditechs-2-hetzner since Thu 12 Nov 2026
+# (deploy/README.md, "The proxy site block"). The host name is the student's choice of Mon 19 Oct 2026,
+# a subdomain of the student's own domain; its DNS record at Cloudflare is DNS-only, never proxied
+# (VPS.md).
+#
+# What the block does: Caddy obtains and renews the TLS certificate for the host name, terminates
+# HTTPS, compresses responses, caps the request body, and forwards every request to the web
+# container's localhost port (compose.yaml binds it to 127.0.0.1:3100). Server-sent events of the
+# chat stream pass through unbuffered, because Caddy flushes a text/event-stream response as it
+# arrives. The per-request limits stay in the application (PUBLIC_RATE_LIMIT and
+# PUBLIC_DAILY_MODEL_CALLS of Section 11).
+#
+# It is the block that ran on the KVM8 from Mon 19 Oct to Thu 12 Nov 2026, with one change: the
+# upstream is the localhost port instead of the container's name on a shared network.
+
+uni-context-agent.iditechs.com {
+    encode zstd gzip
+
+    # Uploads of the admin page may be up to 50 MB; every other request at most 2 MB
+    @upload path /api/admin/sources /api/admin/documents/*/versions /api/admin/uploads*
+    @other not path /api/admin/sources /api/admin/documents/*/versions /api/admin/uploads*
+    request_body @upload {
+        max_size 52MB
+    }
+    request_body @other {
+        max_size 2MB
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        # same-origin, not no-referrer: with no-referrer browsers send "Origin: null" on form posts,
+        # which the CSRF origin check of the application refuses
+        Referrer-Policy same-origin
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:3100 {
+        # The chat answers stream for up to a few minutes on the personal branch (Section 10.5)
+        transport http {
+            response_header_timeout 300s
+        }
+    }
+}

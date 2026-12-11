@@ -1,0 +1,15 @@
+{
+  "name": "@rag/profile",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@rag/neptun": "workspace:*",
+    "ai": "^7.0.128"
+  }
+}

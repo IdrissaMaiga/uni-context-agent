@@ -1,0 +1,184 @@
+{
+  "answerable": 12,
+  "refusal": 10,
+  "means": {
+    "recall@1": 0.375,
+    "recall@3": 0.5416666666666666,
+    "recall@5": 0.7083333333333334,
+    "recall@10": 0.7083333333333334,
+    "mrr@10": 0.4444444444444445,
+    "ndcg@10": 0.5410235724765203,
+    "recall@budget": 0.7083333333333334
+  },
+  "byKind": {
+    "administrative_processes": {
+      "count": 2,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.41666666666666663,
+        "ndcg@10": 0.5654648767857288,
+        "recall@budget": 1
+      }
+    },
+    "courses": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.375,
+        "recall@3": 0.375,
+        "recall@5": 0.375,
+        "recall@10": 0.375,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.375,
+        "recall@budget": 0.375
+      }
+    },
+    "deadlines": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "mrr@10": 0.5625,
+        "ndcg@10": 0.6076691395183482,
+        "recall@budget": 0.75
+      }
+    },
+    "requirements": {
+      "count": 2,
+      "means": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.625,
+        "ndcg@10": 0.7153382790366966,
+        "recall@budget": 1
+      }
+    }
+  },
+  "byStratum": {
+    "both-language": {
+      "count": 4,
+      "means": {
+        "recall@1": 0.25,
+        "recall@3": 0.75,
+        "recall@5": 1,
+        "recall@10": 1,
+        "mrr@10": 0.5208333333333333,
+        "ndcg@10": 0.6404015779112127,
+        "recall@budget": 1
+      }
+    },
+    "one-language": {
+      "count": 8,
+      "means": {
+        "recall@1": 0.4375,
+        "recall@3": 0.4375,
+        "recall@5": 0.5625,
+        "recall@10": 0.5625,
+        "mrr@10": 0.40625,
+        "ndcg@10": 0.4913345697591741,
+        "recall@budget": 0.5625
+      }
+    },
+    "other-language-only": {
+      "count": 4,
+      "means": {
+        "recall@1": 0,
+        "recall@3": 0,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "mrr@10": 0.0625,
+        "ndcg@10": 0.10766913951834826,
+        "recall@budget": 0.25
+      }
+    }
+  },
+  "byLanguage": {
+    "hu": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.5833333333333334,
+        "recall@3": 0.75,
+        "recall@5": 0.9166666666666666,
+        "recall@10": 0.9166666666666666,
+        "mrr@10": 0.5972222222222222,
+        "ndcg@10": 0.7384460930122322,
+        "recall@budget": 0.9166666666666666
+      }
+    },
+    "en": {
+      "count": 6,
+      "means": {
+        "recall@1": 0.16666666666666666,
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.2916666666666667,
+        "ndcg@10": 0.3436010519408084,
+        "recall@budget": 0.5
+      }
+    }
+  },
+  "hitLanguage": {
+    "budget": {
+      "same": 7,
+      "other": 1,
+      "both": 0,
+      "none": 4
+    },
+    "at5": {
+      "same": 7,
+      "other": 1,
+      "both": 0,
+      "none": 4
+    }
+  },
+  "latency": {
+    "median": 2314.1929499999997,
+    "q1": 2165.7110000000007,
+    "q3": 2439.6141749999997,
+    "p95": 3020.0964249999965
+  },
+  "branchLatency": {
+    "bm25": {
+      "median": 0.3396500000017113,
+      "q1": 0.2751249999960237,
+      "q3": 0.6397750000005544,
+      "p95": 1.3264350000014926
+    },
+    "dense": {
+      "median": 1910.928899999999,
+      "q1": 1744.4892500000005,
+      "q3": 2025.6108750000008,
+      "p95": 2346.712110000005
+    },
+    "rerank": {
+      "median": 0,
+      "q1": 0,
+      "q3": 0,
+      "p95": 0
+    },
+    "translate": null
+  },
+  "identicalTranslations": null,
+  "usage": {
+    "startedAt": "2026-10-28T11:28:50.639Z",
+    "finishedAt": "2026-10-28T11:29:44.646Z",
+    "seconds": 54.01,
+    "queryEmbedding": {
+      "requests": 22,
+      "tokens": 661,
+      "usd": 0.00000661,
+      "servedBy": [
+        "DeepInfra"
+      ]
+    },
+    "rerankServedBy": [],
+    "rerankRetries": []
+  }
+}

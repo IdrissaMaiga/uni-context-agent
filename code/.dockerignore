@@ -1,0 +1,14 @@
+# Build context of apps/web/Dockerfile: the workspace sources only
+**/node_modules
+**/.next
+packages/db/generated
+.cache
+.env
+.env.*
+*.key
+VPS.md
+corpus
+docs
+deploy
+tools
+**/*.log

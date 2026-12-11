@@ -1,0 +1,16 @@
+%% Abstract in English.  Written last, when the thesis is finished: an
+%% abstract summarises the whole work, so it cannot be written before the
+%% work exists.  The keywords come from \thesisKeywords in thesis.sty.
+\clearpage
+\thispagestyle{empty}
+\pdfbookmark[0]{Abstract}{fm:abstract-en}
+\frontmattertitle{Abstract}
+
+\textbf{\thesisTitleEN}
+
+\vspace{6pt}
+Students of the John von Neumann Faculty of Informatics of Óbuda University find the rules of their studies in long documents published in two languages, while their own records are kept in the Neptun system. This thesis designs, implements and evaluates a web-based assistant built on retrieval-augmented generation. The assistant answers in Hungarian and English from the official public documents, cites its sources, refuses questions that the documents do not support and reads the student's own Neptun record through read-only tools. The implementation covers document processing, a frozen bilingual corpus, lexical, dense and hybrid retrieval with optional reranking, and a web application deployed on one server. A search over five chunk configurations, three embedding models and the retrieval methods varied one factor at a time on 30 Hungarian and English question pairs and named a winner for each: semantic chunks, Qwen3-Embedding-4B, and dense retrieval with reranking. Qwen3-Embedding-4B was distinguished from multilingual-e5-large on the English questions and on those answered only in the other language, BM25 could not cross languages, and hybrid retrieval did not outperform dense retrieval. The three winners, with the curriculum rows read as records and a gate on the reranker score, form the overall winner and production configuration. It reaches a Recall@budget of 0.900 over the 60 answerable questions and answers 48 of them correctly. Its gate decides rightly on 70 of the 80 questions, retrieval stays within its limit of 2\,s, and the configuration runs in the deployed assistant.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} \thesisKeywords
+\clearpage

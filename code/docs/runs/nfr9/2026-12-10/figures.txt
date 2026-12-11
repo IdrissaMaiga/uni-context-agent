@@ -1,0 +1,65 @@
+rounds: 745, 2026-12-10T14:30:54Z to 2026-12-10T14:55:52Z; gaps longer than 4 s: []
+
+whole window: 745 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.001    0.083     0.499       4096       213.3     271.7
+rag-web           1.50       0.000    0.004     1.227       2048       341.9     391.1
+rag-worker        1.00       0.003    0.615     1.059       2048       708.5    1021.0
+together          4.50       0.019    0.801     1.245       8192      1258.3    1593.4
+peak of the sum at 2026-12-10T14:31:28Z: rag-db 0.018, rag-web 1.227, rag-worker 0.000
+
+idle before the builds: 10 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.000    0.077     0.077       4096       210.6     217.3
+rag-web           1.50       0.000    0.000     0.000       2048       131.4     131.4
+rag-worker        1.00       0.000    0.111     0.111       2048       168.2     187.6
+together          4.50       0.000    0.112     0.112       8192       510.2     529.6
+peak of the sum at 2026-12-10T14:31:12Z: rag-db 0.000, rag-web 0.000, rag-worker 0.111
+
+chat answers during the chunk stage of semantic-512-records: 105 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.001    0.080     0.162       4096       221.3     227.0
+rag-web           1.50       0.001    0.103     1.227       2048       326.8     391.1
+rag-worker        1.00       0.012    0.525     1.059       2048       585.8     631.9
+together          4.50       0.035    0.893     1.245       8192      1134.3    1180.4
+peak of the sum at 2026-12-10T14:31:28Z: rag-db 0.018, rag-web 1.227, rag-worker 0.000
+
+chunk stage of semantic-512-records alone: 355 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.001    0.070     0.192       4096       186.6     227.5
+rag-web           1.50       0.000    0.000     0.009       2048       355.8     364.4
+rag-worker        1.00       0.003    0.160     1.006       2048       707.6     831.6
+together          4.50       0.018    0.211     1.013       8192      1253.7    1389.1
+peak of the sum at 2026-12-10T14:36:18Z: rag-db 0.007, rag-web 0.000, rag-worker 1.006
+
+embedding, index and switch of semantic-512-records: 121 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.001    0.260     0.488       4096       210.6     238.8
+rag-web           1.50       0.000    0.000     0.009       2048       341.9     357.5
+rag-worker        1.00       0.002    0.442     0.870       2048       856.3    1021.0
+together          4.50       0.005    0.801     1.044       8192      1412.1    1593.4
+peak of the sum at 2026-12-10T14:50:42Z: rag-db 0.174, rag-web 0.000, rag-worker 0.870
+
+builds of structure-512-64-records and fixed-256-64-records: 117 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.002    0.178     0.499       4096       248.2     271.7
+rag-web           1.50       0.000    0.000     0.006       2048       335.6     357.1
+rag-worker        1.00       0.052    0.989     1.010       2048       775.5     888.6
+together          4.50       0.059    1.031     1.084       8192      1356.6    1508.0
+peak of the sum at 2026-12-10T14:52:37Z: rag-db 0.347, rag-web 0.000, rag-worker 0.737
+
+idle after the builds: 37 rounds (0 with a container missing)
+container    limit CPU  median CPU  p95 CPU  peak CPU  limit MiB  median MiB  peak MiB
+rag-db            2.00       0.002    0.077     0.307       4096       261.3     268.2
+rag-web           1.50       0.000    0.000     0.000       2048       347.7     347.7
+rag-worker        1.00       0.000    0.001     0.006       2048       128.1     128.1
+together          4.50       0.002    0.077     0.307       8192       737.1     744.0
+peak of the sum at 2026-12-10T14:55:28Z: rag-db 0.307, rag-web 0.000, rag-worker 0.000
+
+host (every tenth round):
+  load average 1 min: min 0.85, median 1.41, max 2.57
+  memory used MiB: min 5105, median 6338, max 6919
+  memory available MiB: min 831, median 1413, max 2645
+  swap used MiB: min 2006, median 2047, max 2047
+
+chat: 12 questions, 2026-12-10T14:31:28Z to 2026-12-10T14:34:41Z; 8 document, 4 personal; question sent to answer stored, s: median 7.5, max 19

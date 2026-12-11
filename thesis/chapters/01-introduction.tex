@@ -1,0 +1,60 @@
+\chapter{Introduction}\label{ch:introduction}
+
+This chapter introduces the problem that the thesis addresses, its aims and research questions, its scope and its method.
+
+\section{Background and Motivation}\label{sec:intro-background}
+
+Large language models (LLMs) have made it practical to ask a computer a question in ordinary language and receive a fluent answer. Their use in institutional settings is limited, however. A model answers from knowledge stored in its parameters during training, and this knowledge is fixed at that point and weak on rare, long-tail facts~\cite{mallen2023trust}. Models also hallucinate: they produce statements that the given source does not support or that are simply false~\cite{ji2023survey,huang2025survey}. For a question about the rules of one university, both weaknesses matter at once, because the facts are local, change from term to term and must be correct.
+
+Retrieval-augmented generation (RAG) addresses these limits. It retrieves documents from a controlled collection and asks the model to answer from them~\cite{lewis2020retrieval}. The knowledge then sits in a replaceable index rather than in the model, so it can be updated without training, and each answer can point to the passages on which it rests~\cite{gao2023enabling}. Because the institution chooses the knowledge base, the approach suits settings in which answers must follow official documents.
+
+University administration is such a setting. At the John von Neumann Faculty of Informatics of Óbuda University, students need information that is spread over many sources. They range from the academic regulations, the curricula and the calendar to the Neptun student information system, which holds each student's own courses, grades and exams. The documents are published in Hungarian and, in part, in English, and the faculty teaches students in both languages. Finding an answer can mean reading several long documents, comparing versions and checking dates, and an answer found in this way may already be out of date. A question that combines a rule with the student's own situation is harder still, because the rule and the record are kept in different places.
+
+An assistant that answers such questions in the student's language from the official documents, and says so when the documents do not contain the answer, would save time and lower the risk of acting on wrong information. The literature reviewed in Chapter~\ref{ch:literature} contains no system that combines a bilingual official corpus with read-only access to the student's own records. None of the reviewed systems compares chunking strategies and embedding models on one such corpus either. This gap motivates the thesis.
+
+\section{Problem Statement}\label{sec:intro-problem}
+
+The problem has a practical side and a methodological side. On the practical side, the information that students need is scattered across documents of different formats, two languages and changing validity, and across a separate information system for personal data. A grounded assistant must therefore ingest the documents and retrieve the passages relevant to a question. It must answer only from them, with references to its sources, and decline when the evidence is insufficient.
+
+On the methodological side, every stage of a RAG system involves choices whose effect on a particular corpus cannot be read off published results. Documents can be chunked in several ways, several multilingual embedding models are available, and retrieval can be lexical, dense or fused, with or without reranking. Most published evidence comes from English benchmarks, and Hungarian is rarely covered (Chapter~\ref{ch:literature}). A student may also ask in one language about a document that exists only in the other. Which configuration retrieves the right passages from a bilingual university corpus is therefore an open question that has to be answered by measurement.
+
+The thesis therefore designs and implements a web-based assistant for the students of the faculty and evaluates the retrieval options on the faculty's own documents.
+
+\section{Aims, Objectives and Research Questions}\label{sec:intro-aims}
+
+The aim of the thesis is to design and implement a web-based intelligent assistant for university students based on retrieval-augmented generation. The assistant builds a searchable knowledge base from university data sources and uses a large language model to answer questions about courses, requirements, deadlines and administrative processes. The aim is divided into six objectives, which follow the required contents of the agreed thesis description:
+\begin{enumerate}[label=O\arabic*, leftmargin=*]
+  \item Review the literature on retrieval-augmented generation, vector databases, embedding models and LLM integration architectures.
+  \item Analyse and specify the requirements of the university assistant.
+  \item Design the system architecture: the document ingestion pipeline, the vector storage, the retrieval mechanism, the LLM-based response generation and the integration with the Neptun student information system.
+  \item Implement the web-based user interface and the backend services, and record the key design decisions and technologies.
+  \item Test the system through functional and user acceptance testing, and compare RAG strategies (chunking, embedding models and retrieval methods) by retrieval accuracy.
+  \item Draw conclusions and give recommendations for future development and deployment.
+\end{enumerate}
+
+Objective O5 contains the research part of the thesis. The comparison of RAG strategies is framed by three research questions:
+\begin{enumerate}[label=RQ\arabic*, leftmargin=*]
+  \item Which chunking strategy gives the highest retrieval accuracy on the bilingual corpus for each retrieval method (BM25, dense and hybrid) under multilingual-e5-large and a 3,000-token context budget?
+  \item On a common chunk configuration, how do three multilingual embedding models that differ in size, input length and dimensionality compare on Hungarian and English questions, and on questions whose answer exists only in the other language?
+  \item On a common chunk configuration and embedding model, does hybrid retrieval with reciprocal rank fusion (RRF) outperform BM25-only and dense-only retrieval, with and without cross-encoder reranking?
+\end{enumerate}
+
+The questions are answered by a search for the best configuration. Each comparison varies one factor, holds the others at a common base, the simplest configuration, and names a winner. The search then pairs the winning embedding model with every chunk configuration, and the overall winner serves students. All three questions are answered by retrieval accuracy, measured against marked answer passages. The quality of the generated answers is not a research question of the thesis.
+
+\section{Scope and Limitations}\label{sec:intro-scope}
+
+The assistant is intended for the students of the faculty. Its knowledge base is built from official documents of the university and the faculty, centred on the Computer Science Engineering BSc programme. They comprise the academic regulations, the curricula and subject pages, the academic calendar, the thesis guides and the administrative pages. As no timetable file was public, the timetables of the agreed description are covered by the student's live Neptun timetable and by the parser's support for timetable spreadsheets. The assistant answers in Hungarian and English, in the language of the question. Personal questions are answered through read-only access to the student's own Neptun record, which the assistant reads only with the student's consent, and this Neptun part is a prototype tested on the author's own record only. It never changes anything in Neptun.
+
+The system is a prototype that runs on a single server. The language models, the embedding models and the reranker are used as hosted services and are not trained or fine-tuned. The evaluation uses a snapshot of the documents frozen on a fixed date, so its results describe that snapshot and not the documents as they change afterwards.
+
+The evaluation has further limits that later chapters state in full. The question set is small and written by the author. Comparing one factor at a time does not examine every interaction of chunking and embedding. The user acceptance test is the one that the resources of a thesis prototype allow: it accepts the prototype against its scenarios on one test account and is not a usability study. A test by a group of students belongs to a production deployment, since it would read their own Neptun records, which a prototype may not process before an agreement with the university. The generated answers are graded once against reference answers, and the thesis makes no claim about other faculties, universities or languages.
+
+\section{Methodology}\label{sec:intro-method}
+
+The thesis follows a build-and-evaluate approach in five steps. A structured literature review, whose method opens Chapter~\ref{ch:literature}, is followed by the requirements, derived from the agreed task and the source documents. The approach is then selected, the architecture designed, and the web interface and the backend services implemented. The fifth step is the evaluation.
+
+The evaluation has three parts. Functional testing checks the system against its requirements with automated tests. The comparison of RAG strategies runs on a frozen snapshot of official documents, with answerable questions written as cross-lingual pairs in Hungarian and English and their answer passages marked. These questions form a fixed benchmark on which configurations are compared with paired statistical tests, and the overall winner becomes the production configuration. A user acceptance test in a light form scores eight task scenarios on the deployed build as pass or fail, covering the four kinds of question, both languages and the Neptun integration.
+
+\section{Structure of the Thesis}\label{sec:intro-structure}
+
+The thesis has ten chapters, one for each item of the faculty's guide. Chapter~\ref{ch:requirements} specifies the requirements, Chapter~\ref{ch:literature} reviews the possible approaches and Chapter~\ref{ch:selection} selects the solution approach. Chapter~\ref{ch:specification} gives the detailed specification, Chapter~\ref{ch:architecture} the architecture and the design process, and Chapter~\ref{ch:implementation} the implementation. Chapter~\ref{ch:testing} sets out the testing methods, Chapter~\ref{ch:results} reports the results and compares the system with similar systems, and Chapter~\ref{ch:conclusions} analyses the implementation and gives recommendations. The summaries, the bibliography and an appendix follow.

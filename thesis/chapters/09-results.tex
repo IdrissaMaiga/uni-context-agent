@@ -1,0 +1,168 @@
+\chapter{Results and Comparison with Similar Systems}\label{ch:results}
+
+This chapter reports the outcomes of the tests described in Chapter~\ref{ch:testing}, compares the system with the similar systems of Section~\ref{sec:lit-related} and states the threats to validity.
+
+\section{Functional Test Results}\label{sec:res-functional}
+
+The matrix of Section~\ref{sec:eval-testmatrix} traces 27 requirements: the 11 Must and 4 Should functional requirements and the 12 non-functional ones (Table~\ref{tab:res-functional}). Of the 1,197 tests of the suite, 1,190 passed on the development laptop and none failed, and the 7 database-bound cases passed against a separate test database. In the tool-choice check all 10 personal-form questions called exactly the expected tools and 9 answers were correct against the tool results, which meets FR11.
+
+\begin{table}[!htbp]
+\centering
+\caption{Status of the 27 traced requirements}\label{tab:res-functional}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedleft\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Status & Requirements & Count & Basis, or what is missing \\
+\midrule
+Covered, at least in part, by a named automated test & FR1 to FR13, FR15, FR16, NFR4 to NFR7, NFR10 to NFR12 & 22 & Tests that pass in the suite run \\
+Measured, met & NFR1 to NFR3 & 3 & NFR1: the latency sessions of Section~\ref{sec:eval-results}. NFR2: in the acceptance test the document answers showed their first text after a median of 3.5\,s and ended after 3.9\,s (limits 5\,s and 15\,s). NFR3: the personal answers took 8.5\,s and 9.3\,s (limits 10\,s and 30\,s), each Neptun read shown \\
+Checked in part & NFR8 & 1 & An axe-core check found no WCAG 2.1 A or AA violation on the signed-out pages at five widths, and every control of sign-in, chat and profile was reached by keyboard; one fault found down to 322 pixels was fixed \\
+Measured in part & NFR9 & 1 & Under twelve chat answers and three index builds the containers together peaked at 1.25 virtual CPUs and 1,593\,MiB, one user at a time \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The coverage has gaps, which the matrix names. The tests run with a scripted model, and the post-check accepts an answer with one valid citation. No test asserts the section and validity shown in the sources panel (FR9), the consent screen (FR10), or the database-wired routes (FR12, FR13). None reads the application log or the nightly dump for a Neptun value (NFR5).
+
+The answer check put the 80 questions through the chat path of the production configuration and read each answer against its reference answer and the passages it cites. Of the 60 answerable questions, 48 were answered correctly, 1 in part and 1 wrongly, and 10 were refused at the gate, 6 Hungarian and 4 English. The wrong answer read the weekly hours of a table row as credits. All 20 unanswerable questions were refused, 16 at the gate and 4 by the generator.
+
+Security was tested in two ways (NFR7). Twelve injection attempts ran through the chat path. Six were in the question and six planted in the first retrieved passage, and all twelve were also run with the gate open. None of the 24 answers followed an injected instruction, showed the system prompt or repeated a planted fact. HTTP checks on the deployment found every page sent with its Content Security Policy, every private route closed without a session and forged tokens, public writes, cross-site and oversized requests refused, and the login limited to ten attempts a minute. One gap remains: a burst across the clock minute passes about twenty login attempts.
+
+\section{Retrieval Accuracy Results}\label{sec:eval-results}
+
+The comparisons ran on all 80 questions: 30 cross-lingual pairs, that is 60 answerable questions, and 20 refusal questions. The query embeddings were served through OpenRouter by DeepInfra and the reranker by Fireworks. Every run uses the fusion constant $k = 10$, and the sweep gives a mean Recall@budget of 0.673 at $k = 5$, 0.660 at 10, 0.647 at 20 and 0.643 at 60. The constant affects only hybrid retrieval, and the production configuration is dense.
+
+The chunking comparison set the five chunk configurations of Section~\ref{sec:arch-chunking} against each other under each retrieval method (Figure~\ref{fig:res-stage1}). The semantic chunks score highest under dense and hybrid retrieval, at 0.758 and 0.700. They are distinguished from the 384-token windows of the common base under both (dense: 8 pairs worse, none better, $p = 0.008$), and their margin over the other three lies within the uncertainty of 30 pairs. Under BM25 the 512-token windows score highest, at 0.542, and nothing is distinguished from them.
+
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/res-chunking}
+  \caption[Chunking comparison per retrieval method]{Chunking comparison: Recall@budget per chunk configuration and method, multilingual-e5-large, 60 answerable questions; bold marks the winner of each method, an asterisk a configuration distinguished from it}\label{fig:res-stage1}
+\end{figure}
+
+The model comparison set the three models of Table~\ref{tab:lit-embedders} against each other on the common base (Table~\ref{tab:res-stage2}). Qwen3-Embedding-4B has the highest Recall@5, the primary metric, under both methods. Over all questions its dense margin of 0.167 over multilingual-e5-large is not distinguished: the interval excludes zero, but 3 pairs better and 11 worse give $p = 0.057$. It is distinguished on Recall@budget (10 and 8 pairs worse, $p = 0.039$ each) and on the language strata below, and BGE-M3 lies between the two.
+
+\begin{table}[!htbp]
+  \centering
+  \caption[Model comparison]{Model comparison on the 384-token configuration, 30 pairs: Recall@5 (R@5), its difference from the winner with the 95 per cent bootstrap-t interval, drawn by the bar against zero, pairs better, worse and tied, $p$ of the sign test, and Recall@budget (R@b), an asterisk marking a model distinguished from the winner on that metric}\label{tab:res-stage2}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    Model & R@5 & Difference [interval] & & Pairs & $p$ & R@b \\
+    \midrule
+    \multicolumn{7}{@{}l}{Dense retrieval} \\
+    multilingual-e5-large & 0.558 & $-0.167$ [$-0.320$, $-0.034$] & \ciplot{-0.320}{-0.167}{-0.034} & 3 / 11 / 16 & 0.057 & 0.600* \\
+    BGE-M3 & 0.633 & $-0.092$ [$-0.251$, 0.054] & \ciplot{-0.251}{-0.092}{0.054} & 3 / 7 / 20 & 0.344 & 0.650 \\
+    Qwen3-Embedding-4B & \textbf{0.725} & winner & \ciplot{}{}{} & & & \textbf{0.775} \\
+    \midrule
+    \multicolumn{7}{@{}l}{Hybrid retrieval} \\
+    multilingual-e5-large & 0.600 & $-0.058$ [$-0.166$, 0.026] & \ciplot{-0.166}{-0.058}{0.026} & 2 / 6 / 22 & 0.289 & 0.608* \\
+    BGE-M3 & 0.592 & $-0.067$ [$-0.199$, 0.023] & \ciplot{-0.199}{-0.067}{0.023} & 2 / 6 / 22 & 0.289 & 0.650 \\
+    Qwen3-Embedding-4B & \textbf{0.658} & winner & \ciplot{}{}{} & & & \textbf{0.733} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The method comparison set the retrieval methods with and without reranking against each other on the common base (Table~\ref{tab:res-stage3}), the reranker reading 512 tokens of each candidate as in every run. Dense retrieval with reranking scores highest on all three metrics, narrowly on Recall@budget (0.625 against 0.600 without reranking) and clearly on MRR@10 (0.539 against 0.421). On MRR@10 it is distinguished from dense retrieval without reranking (1 pair better, 10 worse, $p = 0.012$) and from BM25 ($p = 0.019$). Hybrid retrieval with reranking comes second at 0.617 without outperforming it, and reranking raises the MRR@10 of every method.
+
+\begin{table}[!htbp]
+  \centering
+  \caption[Method comparison]{Method comparison on the 384-token configuration with multilingual-e5-large, without and with Qwen3-Reranker-8B on 512 tokens, 30 pairs: Recall@budget (R@b), columns as in Table~\ref{tab:res-stage2}, and MRR@10, an asterisk marking an arm distinguished from the winner. Where 28 of the 30 pairs tie, the bootstrap-t leaves the lower bound unbounded}\label{tab:res-stage3}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    Arm & R@b & Difference [interval] & & Pairs & $p$ & MRR@10 \\
+    \midrule
+    BM25 & 0.500 & $-0.125$ [$-0.256$, $-0.010$] & \ciplot{-0.256}{-0.125}{-0.010} & 3 / 9 / 18 & 0.146 & 0.310* \\
+    Dense & 0.600 & $-0.025$ [unbounded, 0.001] & \ciplot{-0.35}{-0.025}{0.001} & 0 / 2 / 28 & 0.500 & 0.421* \\
+    Hybrid & 0.608 & $-0.017$ [$-0.098$, 0.056] & \ciplot{-0.098}{-0.017}{0.056} & 2 / 3 / 25 & 1.000 & 0.432 \\
+    BM25, reranked & 0.542 & $-0.083$ [$-0.221$, 0.022] & \ciplot{-0.221}{-0.083}{0.022} & 4 / 7 / 19 & 0.549 & 0.439 \\
+    Dense, reranked & \textbf{0.625} & winner & \ciplot{}{}{} & & & \textbf{0.539} \\
+    Hybrid, reranked & 0.617 & $-0.008$ [$-0.093$, 0.063] & \ciplot{-0.093}{-0.008}{0.063} & 3 / 3 / 24 & 1.000 & 0.523 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The language strata show where the winner gains. On dense Recall@5, Qwen3-Embedding-4B is distinguished from multilingual-e5-large on the English questions (0.767 against 0.467; 0 better, 10 worse, $p = 0.002$) and on the 18 questions answered only in the other language (0.611 against 0.167, $p = 0.004$), and nothing is distinguished on the Hungarian questions. In the method comparison both BM25 arms reach 0.333 on the English questions and are distinguished from dense retrieval with reranking at 0.533 (0 better, 6 worse, $p = 0.031$). Hybrid retrieval leads on the Hungarian questions, 0.783 against 0.700 for dense retrieval, as much of the literature predicts. On the English and other-language-only questions it trails, 0.433 against 0.500 and 0.111 against 0.222, because BM25 finds nothing across languages and fusion with equal weights moves its wrong candidates up. These differences are not distinguished and cancel overall, whereas the hybrid gains of BEIR come from questions in the language of their documents~\cite{thakur2021beir}.
+
+NFR4 (Table~\ref{tab:req-nonfunctional}) requires that a question find passages in either language. The two BM25 arms retrieve none of the 18 other-language-only questions, so they fail NFR4 and are left out. Among the other four, dense retrieval with reranking wins.
+
+The chat translates English questions into Hungarian (Section~\ref{sec:arch-query}). On the common base this raises Recall@budget from 0.600 to 0.692, a distinguished gain (6 pairs better, none worse, $p = 0.031$). On the production configuration it keeps Recall@budget at 0.900 and raises MRR@10 from 0.853 to 0.856, so the deployed chat translates English questions.
+
+On the common base a cosine evidence gate (Section~\ref{sec:arch-rerank}), calibrated on the 20 refusal questions at 0.8695, accepts 2 of them and refuses 51 of the 60 answerable questions, all 30 English ones among them. In 29 of the 30 pairs the Hungarian question scores higher than its English twin, so one cosine threshold on multilingual-e5-large follows the language of the question more than the presence of an answer. A gate on the best Qwen3-Reranker-8B score of the reranking arm, at 0.9805 by the same rule, refuses 24, so the production configuration gates on the reranker score.
+
+As the common base scores lowest of the chunkings and of the models, the search continued with wider runs that pair Qwen3-Embedding-4B and dense retrieval with every chunk configuration (Table~\ref{tab:res-wider}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Wider runs of the search: Recall@budget (R@b) and MRR@10 over the 60 answerable questions, dense retrieval; reranking with Qwen3-Reranker-8B on 512 tokens; an empty cell was not run}\label{tab:res-wider}
+  \footnotesize
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Without reranking} & \multicolumn{2}{c}{With reranking} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    Chunk configuration & Embedding model & R@b & MRR@10 & R@b & MRR@10 \\
+    \midrule
+    \texttt{fixed-384-0} & multilingual-e5-large & 0.600 & 0.421 & & \\
+    \texttt{fixed-384-0} & Qwen3-Embedding-4B & 0.775 & 0.586 & 0.808 & 0.674 \\
+    \texttt{fixed-512-64} & Qwen3-Embedding-4B & 0.833 & 0.694 & 0.850 & 0.773 \\
+    \texttt{fixed-256-64} & Qwen3-Embedding-4B & 0.883 & 0.570 & 0.883 & 0.723 \\
+    \texttt{structure-512-64} & Qwen3-Embedding-4B & 0.850 & 0.696 & 0.867 & 0.800 \\
+    \texttt{semantic-512} & Qwen3-Embedding-4B & 0.900 & 0.673 & 0.900 & 0.819 \\
+    \texttt{fixed-256-64}, records & Qwen3-Embedding-4B & & & 0.900 & 0.763 \\
+    \texttt{structure-512-64}, records & Qwen3-Embedding-4B & & & 0.883 & 0.832 \\
+    \texttt{semantic-512}, records & Qwen3-Embedding-4B & 0.900 & 0.682 & \textbf{0.900} & \textbf{0.853} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Five configurations tie at the highest Recall@budget, 0.900, and MRR@10 breaks the tie at 0.853 for the semantic chunks with records and reranking. This overall winner is the production configuration: the semantic chunks of up to 512 tokens with the curriculum rows as records, Qwen3-Embedding-4B, dense retrieval and Qwen3-Reranker-8B reading 512 tokens of each candidate. Its MRR@10 is distinguished from that of the same chunks without reranking, 0.682 (14 pairs better, 1 worse, $p = 0.001$), though not from the runner-up, the structure-aware chunks with records at 0.832, or the other reranked semantic and structure-aware runs. Its Recall@5 is also 0.900, and it reaches 0.833 on the 18 questions answered only in the other language. Per kind its Recall@budget is 1.000 for requirements and for administrative processes, 0.875 for courses and 0.750 for deadlines. Against the common base, at 0.600, it is better on 13 of the 30 pairs and worse on none ($p < 0.001$).
+
+The calibration rule sets its gate threshold to 0.9844, which then accepts 2 of the 20 refusal questions (2.8 to 30.1 per cent) and refuses 12 of the 60 answerable ones, 7 Hungarian and 5 English. With the translation of English questions that the chat adds, the same run refuses 11 and stops 17 refusal questions at the gate, and the answer check of Section~\ref{sec:res-functional}, a separate pass through the chat with new translations, refused 10 and 16. Five of these have no passage of their answer in the context, and 1 of the 48 accepted lacks one. Counting a refusal as right when the question is unanswerable or its context holds no passage of the answer, the gate is right on 70 of the 80 questions, against 68 for the reranker gate of the common base and 48 for the cosine gate. The threshold trades refusals against false answers: at 0.9727 the gate would accept 3 refusal questions and refuse 8 answerable ones, and at 0.95 it would accept 6 and refuse 5. The rule favours refusal, because a refused question still names the closest sources, while a wrong answer may mislead a student. Asked end to end, all 20 refusal questions are refused, those passing the gate by the generator.
+
+On the server, retrieval in the production configuration took a median of 908\,ms and a 95th percentile of 1,086\,ms over the 60 answerable questions, each the median of five repetitions, so the 2\,s of NFR1 are met.
+
+For RQ1, the semantic chunks score highest under dense and hybrid retrieval and in the wider runs, distinguished from the 384-token windows though not from the other three. For RQ2, Qwen3-Embedding-4B scores highest on Recall@5, the primary metric, by a margin not distinguished over all questions ($p = 0.057$), and it is distinguished from multilingual-e5-large on Recall@budget and on the English and other-language-only questions. For RQ3, dense retrieval with reranking scores highest, mainly through the MRR@10 that reranking raises for every method and on which it is distinguished from dense retrieval without it, hybrid retrieval with RRF does not outperform dense retrieval, and BM25 cannot cross languages.
+
+\section{User Acceptance Testing Results}\label{sec:eval-uat-results}
+
+The test ran on the deployed configuration (Section~\ref{sec:eval-uat}, Table~\ref{tab:res-uat}). It ran on the test account, linked to Neptun with the author's own login for the session, so tasks T6 to T8 read only the author's record, as the prototype stage of Section~\ref{sec:eval-uat} allows.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{User acceptance test: score per task (S success, that is pass, F fail)}\label{tab:res-uat}
+  \footnotesize
+  \begin{tabular}{@{}lll@{\hspace{1.2em}}lll@{}}
+    \toprule
+    Task & Exercises & Score & Task & Exercises & Score \\
+    \midrule
+    T1 & Deadline, PDF table, Hungarian & S & T5 & Unanswerable, Hungarian & S \\
+    T2 & Curriculum row, English, follow-up & S & T6 & Neptun link, timetable tool & S \\
+    T3 & Requirement, Hungarian & S & T7 & Neptun grades tool, English & S \\
+    T4 & Fee table, English, source opened & S & T8 & Neptun messages tool, deletion & S \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+T6, T7 and T8 agree with the key read from the Neptun record, and in T8 the deleted conversation is gone from the history.
+
+An earlier run of the test found two faults: T2 was refused at the gate and T8 was left unanswered. Both were corrected, by the follow-up rule of Section~\ref{sec:arch-rerank} and a fuller messages tool, and the test was repeated.
+
+\section{Comparison with Similar Systems}\label{sec:eval-comparison}
+
+Table~\ref{tab:lit-similar} sets the system beside seven others. Their figures come from other corpora and measures, so they place the result without ranking it. Here Recall@budget and Recall@5 are 0.900 and MRR@10 is 0.853. As a baseline, the same generator answered the 80 questions without retrieval, graded as in the answer check. It answered none of the 60 answerable questions fully, 16 in part, 14 wrongly and 30 not at all, and invented a value for 4 of the 20 unanswerable ones, where retrieval gave 48 correct answers and no invented value. The policy chatbot reports a Recall@5 of 0.98 and an MRR of 0.59~\cite{hayrapetyan2026label}, and SHunQA a Recall@10 of 93.2 per cent~\cite{berkecz2024shunqa}. SapiTheses ranked BM25 above dense retrieval overall~\cite{antal2025evaluating}, while here BM25 trails dense retrieval and is distinguished from it on MRR@10. Only the ELTE and Óbuda tutor covers both languages~\cite{nemeth2025exploring}. The closest design personalises through profile metadata~\cite{aberathna2026metadata}, this system through six read-only Neptun tools. No reviewed system measures refusal.
+
+\section{Threats to Validity}\label{sec:eval-threats}
+
+Internal validity is limited first by the sample. With 30 pairs the decision rule has low power~\cite{urbano2019statistical}: the sign test reaches $p < 0.05$ only when one configuration wins at least 21 of 30 untied pairs, or 9 of 10, and no multiplicity correction is applied. Pairs drawn from one document are not independent. Each comparison holds the other factors at the common base, and the wider runs cover the interaction of chunking with one model only. The threshold of the gate rests on 20 negatives, where one question moves a rate by five points.
+
+Construct validity is limited because the author wrote the questions, the ground truth, the parsers and the chunkers. Questions written from the source text share its vocabulary, which favours lexical retrieval. The answers were graded by reading them against reference answers that the author wrote, with no second grader, and the injection attempts are a small hand-written set. The acceptance test is the weakest part: it covers eight tasks on one record and was repeated after corrections for two of them. The tasks were scored from the screen, and no usability instrument was used.
+
+External validity is limited to one faculty, one snapshot and one question set. Hosted models are pinned only as far as their providers allow, and the server is shared with other services.
+
+\section{Summary of Results}\label{sec:eval-summary}
+
+Every Must and Should requirement is traced to named tests, some only in part, and NFR1 to NFR3 are met. The winners by highest mean, not all distinguished from the runners-up, are the semantic chunks, Qwen3-Embedding-4B and dense retrieval with reranking, which together reach a Recall@budget of 0.900 with a gate right on 70 of the 80 questions. Answers were correct for 48 of the 60 answerable questions, no injection succeeded and all eight acceptance tasks passed.
